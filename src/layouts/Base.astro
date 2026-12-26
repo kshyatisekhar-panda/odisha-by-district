@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { author } from '../data/author';
+import T from '../components/T.astro';
 
 interface Props {
   title?: string;
@@ -11,9 +12,11 @@ interface Props {
   jsonLd?: object;
   /** Keep this page out of search results. */
   noindex?: boolean;
+  /** Show the English and Odia switch. Only pages with Odia text use it. */
+  languages?: boolean;
 }
 
-const { title, description, tone = 'home', jsonLd, noindex = false } = Astro.props;
+const { title, description, tone = 'home', jsonLd, noindex = false, languages = false } = Astro.props;
 const ogImage = Astro.site ? new URL('/og.png', Astro.site).href : '/og.png';
 const themeColor = { northern: '#0f766e', central: '#b4432a', southern: '#4338ca', food: '#1d4d34' }[tone] ?? '#8c2f1d';
 const site = 'Odisha, district by district';
@@ -26,6 +29,12 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    {languages && (
+      <script is:inline>
+        // Show the language chosen last time before the page paints.
+        try { if (localStorage.getItem('lang') === 'or') document.documentElement.dataset.lang = 'or'; } catch {}
+      </script>
+    )}
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
@@ -49,7 +58,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Hanken+Grotesk:wght@400;500;600&family=Noto+Sans+Oriya:wght@500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Hanken+Grotesk:wght@400;500;600&family=Noto+Sans+Oriya:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
@@ -57,16 +66,26 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
   <body class={tone}>
     <header class="site-header">
       <div class="wrap header-row">
-        <a href="/" class="wordmark">Odisha<span>, district by district</span></a>
+        {languages ? (
+          <a href="/" class="wordmark"><span data-en>Odisha<span>, district by district</span></span><span data-or lang="or">ଓଡ଼ିଶା<span>, ଜିଲ୍ଲା ପରେ ଜିଲ୍ଲା</span></span></a>
+        ) : (
+          <a href="/" class="wordmark">Odisha<span>, district by district</span></a>
+        )}
         <nav class="site-nav" aria-label="Main">
-          <a href="/#start">Places to start</a>
-          <a href="/#browse">Districts</a>
-          <a href="/food/">Food</a>
-          <a href="/#about">About Odisha</a>
+          <a href="/#start">{languages ? <T en="Places to start" or="ଆରମ୍ଭ ପାଇଁ ସ୍ଥାନ" /> : 'Places to start'}</a>
+          <a href="/#browse">{languages ? <T en="Districts" or="ଜିଲ୍ଲା" /> : 'Districts'}</a>
+          <a href="/food/">{languages ? <T en="Food" or="ଖାଦ୍ୟ" /> : 'Food'}</a>
+          <a href="/#about">{languages ? <T en="About Odisha" or="ଓଡ଼ିଶା ବିଷୟରେ" /> : 'About Odisha'}</a>
           <a href="/#search-input" class="nav-search" aria-label="Search">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
-            <span>Search</span>
+            <span>{languages ? <T en="Search" or="ଖୋଜନ୍ତୁ" /> : 'Search'}</span>
           </a>
+          {languages && (
+            <div class="lang-switch" role="group" aria-label="Language">
+              <button type="button" data-set-lang="en" aria-pressed="true">English</button>
+              <button type="button" data-set-lang="or" aria-pressed="false" lang="or">ଓଡ଼ିଆ</button>
+            </div>
+          )}
         </nav>
       </div>
     </header>
@@ -88,6 +107,23 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
       </p>
       </div>
     </footer>
+    {languages && (
+      <script is:inline>
+        (() => {
+          const root = document.documentElement;
+          const input = document.getElementById('search-input');
+          const enHint = input && input.getAttribute('placeholder');
+          const apply = (lang) => {
+            if (lang === 'or') root.dataset.lang = 'or'; else delete root.dataset.lang;
+            document.querySelectorAll('[data-set-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)));
+            if (input) input.setAttribute('placeholder', lang === 'or' ? input.dataset.placeholderOr : enHint);
+            try { localStorage.setItem('lang', lang); } catch {}
+          };
+          apply(root.dataset.lang === 'or' ? 'or' : 'en');
+          document.querySelectorAll('[data-set-lang]').forEach((b) => b.addEventListener('click', () => apply(b.dataset.setLang)));
+        })();
+      </script>
+    )}
     {import.meta.env.PROD && (
       <script is:inline>
         if ('serviceWorker' in navigator) {

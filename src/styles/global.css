@@ -25,8 +25,8 @@
   --southern: #4338ca;
   --southern-tint: #dedcfb;
 
-  --serif: 'Bricolage Grotesque', system-ui, sans-serif;
-  --sans: 'Hanken Grotesk', system-ui, sans-serif;
+  --serif: 'Bricolage Grotesque', 'Noto Sans Oriya', system-ui, sans-serif;
+  --sans: 'Hanken Grotesk', 'Noto Sans Oriya', system-ui, sans-serif;
   --odia: 'Noto Sans Oriya', var(--sans);
 
   /* One spacing scale for the whole site. */
@@ -345,7 +345,7 @@ a:focus-visible, summary:focus-visible, input:focus-visible {
   line-height: 1.2;
   color: #fff;
 }
-.facts-strip dd span {
+.facts-strip dd .fact-note {
   display: block;
   font-family: var(--sans);
   font-size: 13px;
@@ -1009,6 +1009,41 @@ a:focus-visible, summary:focus-visible, input:focus-visible {
 .pager-link:hover .pager-dir::after,
 .pager-link:hover .pager-dir::before { width: 28px; }
 
+
+/* English and Odia: only the chosen language shows. */
+.wordmark > [data-en], .wordmark > [data-or] { opacity: 1; font-family: var(--serif); font-size: inherit; font-weight: inherit; }
+html:not([data-lang='or']) [data-or] { display: none; }
+html[data-lang='or'] [data-en] { display: none; }
+[lang='or'] { letter-spacing: 0; }
+html[data-lang='or'] .hero h1 { line-height: 1.25; font-size: clamp(40px, 4.8vw, 66px); }
+html[data-lang='or'] .lede { line-height: 1.75; }
+/* Odia letters need more size than English capitals at the same setting. */
+html[data-lang='or'] .search-label,
+html[data-lang='or'] .facts-strip dt { font-size: 15px; letter-spacing: 0; text-transform: none; }
+html[data-lang='or'] .facts-strip dd { font-size: 23px; line-height: 1.35; }
+html[data-lang='or'] .search-count,
+html[data-lang='or'] .hero-map-hint { font-size: 14px; }
+
+.lang-switch {
+  display: inline-flex;
+  margin-left: var(--s-2);
+  border: 1px solid rgba(251, 244, 230, 0.4);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.lang-switch button {
+  min-height: 38px;
+  padding: 0 var(--s-3);
+  border: 0;
+  background: transparent;
+  color: rgba(251, 244, 230, 0.85);
+  font: 600 14px var(--sans);
+  cursor: pointer;
+}
+.lang-switch button[lang='or'] { font-family: var(--odia); }
+.lang-switch button[aria-pressed='true'] { background: var(--cream); color: var(--laterite); }
+.lang-switch button:focus-visible { outline: 3px solid var(--turmeric); outline-offset: -3px; }
+
 /* ---------------------------------------------------------------
    Smaller screens
    --------------------------------------------------------------- */
@@ -1053,7 +1088,7 @@ a:focus-visible, summary:focus-visible, input:focus-visible {
 
 @media (max-width: 600px) {
   body { font-size: 16.5px; }
-  .wordmark span { display: none; }
+  .wordmark span span { display: none; }
   .header-row { min-height: 60px; }
   .lede { font-size: 17.5px; }
   .search input { height: 52px; font-size: 16px; }

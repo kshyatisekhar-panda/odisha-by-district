@@ -7,15 +7,17 @@ import { faqLd, homeFaq } from '../data/faq';
 import { divisions, districts, districtsIn } from '../data/districts';
 import { placeNamed } from '../data/places';
 import { author } from '../data/author';
+import T from '../components/T.astro';
+import { odiaDigits, divisionOdia } from '../data/odia';
 import PaperScene from '../components/PaperScene.astro';
 
 const facts = [
-  { label: 'Capital', value: 'Bhubaneswar' },
-  { label: 'Language', value: 'Odia' },
-  { label: 'Districts', value: '30' },
-  { label: 'Area', value: '155,707 km²' },
-  { label: 'Population', value: '4.2 crore', note: '2011 census' },
-  { label: 'State since', value: '1 April 1936' },
+  { label: 'Capital', labelOr: 'ରାଜଧାନୀ', value: 'Bhubaneswar', valueOr: 'ଭୁବନେଶ୍ୱର' },
+  { label: 'Language', labelOr: 'ଭାଷା', value: 'Odia', valueOr: 'ଓଡ଼ିଆ' },
+  { label: 'Districts', labelOr: 'ଜିଲ୍ଲା', value: '30', valueOr: odiaDigits(30) },
+  { label: 'Area', labelOr: 'ଆୟତନ', value: '155,707 km²', valueOr: `${odiaDigits('1,55,707')} ବର୍ଗ କି.ମି.` },
+  { label: 'Population', labelOr: 'ଜନସଂଖ୍ୟା', value: '4.2 crore', valueOr: `${odiaDigits('4.2')} କୋଟି`, note: '2011 census', noteOr: `${odiaDigits(2011)} ଜନଗଣନା` },
+  { label: 'State since', labelOr: 'ରାଜ୍ୟ ଗଠନ', value: '1 April 1936', valueOr: `${odiaDigits(1)} ଏପ୍ରିଲ ${odiaDigits(1936)}` },
 ];
 
 // A first trip: well known places spread across the state, each linked to its spot on the district page.
@@ -34,6 +36,7 @@ const starters = await Promise.all(
 ---
 
 <Base
+  languages
   title="Odisha, district by district: a travel guide to all 30 districts"
   description="A guide to Odisha and all 30 of its districts: where the state is, its language, and the places worth visiting in every district."
   jsonLd={{
@@ -66,11 +69,13 @@ const starters = await Promise.all(
   <div class="band hero-band">
     <section class="hero">
       <div class="hero-text">
-        <p class="native" lang="or">ଓଡ଼ିଶା</p>
-        <h1>Odisha, district by district</h1>
+        <p class="native"><span data-en lang="or">ଓଡ଼ିଶା</span><span data-or>Odisha</span></p>
+        <h1><T en="Odisha, district by district" or="ଓଡ଼ିଶା, ଜିଲ୍ଲା ପରେ ଜିଲ୍ଲା" /></h1>
         <p class="lede">
-          A state on the east coast of India, between the Eastern Ghats and the Bay of Bengal. Find the places worth
-          visiting in each of its 30 districts, their history, and when to go.
+          <T
+            en="A state on the east coast of India, between the Eastern Ghats and the Bay of Bengal. Find the places worth visiting in each of its 30 districts, their history, and when to go."
+            or="ଭାରତର ପୂର୍ବ ଉପକୂଳରେ, ପୂର୍ବଘାଟ ପର୍ବତମାଳା ଓ ବଙ୍ଗୋପସାଗର ମଝିରେ ଥିବା ଏକ ରାଜ୍ୟ। ଏହାର ୩୦ଟି ଜିଲ୍ଲାରେ ଦେଖିବା ଭଳି ସ୍ଥାନ, ସେଗୁଡ଼ିକର ଇତିହାସ ଓ ବୁଲିବା ପାଇଁ ଭଲ ସମୟ ଜାଣନ୍ତୁ।"
+          />
         </p>
         <Search />
         <ul class="hero-divisions" aria-label="Browse by division">
@@ -78,7 +83,7 @@ const starters = await Promise.all(
             <li>
               <a href={`#${v.id}`} class={v.id}>
                 <span aria-hidden="true" class="dot"></span>
-                {v.name}
+                <T en={v.name} or={divisionOdia[v.id]} />
               </a>
             </li>
           ))}
@@ -86,17 +91,17 @@ const starters = await Promise.all(
       </div>
       <div class="hero-map">
         <OdishaMap variant="stamp" />
-        <p class="hero-map-hint">Choose a district on the map</p>
+        <p class="hero-map-hint"><T en="Choose a district on the map" or="ମାନଚିତ୍ରରେ ଏକ ଜିଲ୍ଲା ବାଛନ୍ତୁ" /></p>
       </div>
     </section>
 
     <dl class="facts-strip">
       {facts.map((f) => (
         <div>
-          <dt>{f.label}</dt>
+          <dt><T en={f.label} or={f.labelOr} /></dt>
           <dd>
-            {f.value}
-            {f.note && <span>{f.note}</span>}
+            <T en={f.value} or={f.valueOr} />
+            {f.note && <span class="fact-note"><T en={f.note} or={f.noteOr!} /></span>}
           </dd>
         </div>
       ))}
