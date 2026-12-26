@@ -1,0 +1,78 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import OdishaMap from '../../components/OdishaMap.astro';
+import { districts, divisionOf, districtsIn, type District } from '../../data/districts';
+
+export function getStaticPaths() {
+  return districts.map((d) => ({ params: { slug: d.slug }, props: { district: d } }));
+}
+
+const { district } = Astro.props as { district: District };
+const division = divisionOf(district.division);
+const entry = await getEntry('districts', district.slug);
+const content = entry ? await render(entry) : null;
+const others = districtsIn(district.division).filter((d) => d.slug !== district.slug);
+---
+
+<Base
+  title={district.name}
+  description={entry?.data.intro ?? `${district.name} district in ${division.name}, Odisha. Places to visit, history and when to go.`}
+>
+  <article class:list={['district-page', district.division]}>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Odisha</a>
+      <span aria-hidden="true">/</span>
+      <a href={`/#${division.id}`}>{division.name}</a>
+    </nav>
+
+    <div class="district-head">
+      <div>
+        <h1>{district.name}</h1>
+        {entry && <p class="lede">{entry.data.intro}</p>}
+        <dl class="facts">
+          <div>
+            <dt>Headquarters</dt>
+            <dd>{district.headquarters}</dd>
+          </div>
+          <div>
+            <dt>Division</dt>
+            <dd>{division.name}</dd>
+          </div>
+          {entry?.data.bestTime && (
+            <div>
+              <dt>Best time to go</dt>
+              <dd>{entry.data.bestTime}</dd>
+            </div>
+          )}
+          {entry?.data.gettingThere && (
+            <div>
+              <dt>Getting there</dt>
+              <dd>{entry.data.gettingThere}</dd>
+            </div>
+          )}
+        </dl>
+      </div>
+      <OdishaMap focus={district.slug} labels={false} class="locator" />
+    </div>
+
+    {content ? (
+      <div class="prose">
+        <content.Content />
+      </div>
+    ) : (
+      <p class="pending">The guide to {district.name} is still being written.</p>
+    )}
+
+    <aside class="more">
+      <h2>More in the {division.name}</h2>
+      <ul>
+        {others.map((d) => (
+          <li>
+            <a href={`/districts/${d.slug}/`}>{d.name}</a>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  </article>
+</Base>

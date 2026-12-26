@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import OdishaMap from '../components/OdishaMap.astro';
+import { divisions, districtsIn } from '../data/districts';
+
+const written = new Set((await getCollection('districts')).map((e) => e.id));
+---
+
+<Base description="A guide to all 30 districts of Odisha: the places worth visiting, their history, and when to go.">
+  <section class="intro">
+    <h1>Odisha, district by district</h1>
+    <p class="lede">
+      All 30 districts of Odisha, from the Mayurbhanj forests to the Koraput hills: the places worth visiting, their
+      history, and when to go.
+    </p>
+  </section>
+
+  <section class="map-section" aria-label="Map">
+    <OdishaMap />
+    <ul class="legend">
+      {divisions.map((v) => (
+        <li class={v.id}>
+          <span class="swatch" aria-hidden="true" />
+          {v.name}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="divisions">
+    {divisions.map((v) => (
+      <section class:list={['division', v.id]} id={v.id}>
+        <h2>{v.name}</h2>
+        <p class="division-meta">
+          {districtsIn(v.id).length} districts, seat at {v.seat}
+        </p>
+        <ul class="district-list">
+          {districtsIn(v.id).map((d) => (
+            <li>
+              <a href={`/districts/${d.slug}/`}>
+                <span class="name">{d.name}</span>
+                {d.headquarters !== d.name && <span class="hq">{d.headquarters}</span>}
+                {written.has(d.slug) && <span class="written" title="Guide written">Guide</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </section>
+</Base>
