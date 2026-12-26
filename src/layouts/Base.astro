@@ -78,8 +78,8 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
       <div class="wrap">
       <p class="footer-note">
         A personal travel project by <a href={author.website} rel="me">{author.name}</a>. My own travels and opinions,
-        nothing sponsored. Feedback is welcome: <a href={`mailto:${author.email}?subject=Odisha%20guide`}>email me</a>
-        or find me on <a href={author.linkedin} rel="me">LinkedIn</a>.
+        nothing sponsored. Feedback is welcome at
+        <a href={`mailto:${author.email}?subject=Odisha%20guide`}>{author.email}</a>.
       </p>
       <p>
         Population and language figures: Census of India 2011.
