@@ -1,17 +1,25 @@
 :root {
-  --paper: #f7f4ee;
-  --ink: #1f1d19;
-  --muted: #6d675c;
-  --line: #ddd6c9;
-  --card: #fffdf9;
+  --paper: #f7f2e8;
+  --ink: #1e1a16;
+  --muted: #625b50;
+  --line: #ddd4c4;
+  --card: #fffdf8;
+  --cream: #fbf4e6;
 
-  /* One colour per division, taken from the land: sal forest, laterite, the southern hills. */
-  --northern: #46704f;
-  --northern-tint: #cfdfca;
-  --central: #ad4f2b;
-  --central-tint: #f0d2c1;
-  --southern: #3b5f7d;
-  --southern-tint: #cbd8e4;
+  /* Colours taken from the state: laterite stone, turmeric, the night sky over the sea. */
+  --laterite: #8c2f1d;
+  --laterite-deep: #6e2214;
+  --turmeric: #e8a93a;
+  --turmeric-soft: #f3cf84;
+  --night: #1c2430;
+
+  /* One colour per division: sal forest, laterite, the southern hills. */
+  --northern: #3d6b45;
+  --northern-tint: #c3dabb;
+  --central: #b04a26;
+  --central-tint: #f2c5ac;
+  --southern: #2e5c84;
+  --southern-tint: #bccfe2;
 
   --serif: 'Newsreader', Georgia, serif;
   --sans: 'Public Sans', system-ui, sans-serif;
@@ -21,6 +29,7 @@
 .northern { --c: var(--northern); --tint: var(--northern-tint); }
 .central { --c: var(--central); --tint: var(--central-tint); }
 .southern { --c: var(--southern); --tint: var(--southern-tint); }
+.home { --c: var(--laterite); }
 
 * { box-sizing: border-box; }
 
@@ -30,27 +39,54 @@ body {
   margin: 0;
   font: 400 17px/1.6 var(--sans);
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
+
+main { flex: 1; width: 100%; }
+.site-footer { margin-top: auto; }
+main { padding-bottom: 112px; }
 
 a { color: inherit; }
 
 h1, h2, h3 {
   font-family: var(--serif);
   font-weight: 500;
-  line-height: 1.15;
+  line-height: 1.12;
   letter-spacing: -0.01em;
   margin: 0;
 }
 
-main, .site-header, .site-footer {
+main, .wrap {
   max-width: var(--width);
   margin: 0 auto;
   padding: 0 24px;
 }
 
+/* A section that runs the full width of the window, whatever its parent. */
+.band {
+  margin-inline: calc(50% - 50vw);
+  padding-inline: calc(50vw - 50%);
+}
+
+/* The Sambalpuri style border: a row of ikat diamonds. */
+.ikat {
+  height: 14px;
+  background-color: var(--laterite-deep);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M14 1 26 7 14 13 2 7Z' fill='%23e8a93a'/%3E%3Cpath d='M14 4.5 19 7 14 9.5 9 7Z' fill='%23fbf4e6'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
 /* Header and footer */
 
-.site-header { padding-top: 28px; padding-bottom: 28px; }
+.site-header {
+  background: var(--c, var(--paper));
+  color: var(--cream);
+}
+.site-header .wrap { padding-top: 24px; padding-bottom: 24px; }
 
 .wordmark {
   font-family: var(--serif);
@@ -58,26 +94,33 @@ main, .site-header, .site-footer {
   font-weight: 500;
   text-decoration: none;
 }
-.wordmark span { color: var(--muted); font-weight: 400; }
+.wordmark span { opacity: 0.75; font-weight: 400; }
 
 .site-footer {
-  margin-top: 96px;
-  padding-bottom: 40px;
-  color: var(--muted);
+  background: var(--night);
+  color: #c9c3b8;
   font-size: 14px;
 }
-.site-footer p { margin: 0; padding-top: 24px; border-top: 1px solid var(--line); }
+.site-footer .wrap { padding-top: 32px; padding-bottom: 40px; }
+.site-footer p { margin: 0; }
+.site-footer a { color: var(--turmeric-soft); }
 
-/* Home */
+/* Home: hero */
 
-.hero { max-width: 880px; padding: 40px 0 48px; }
-.hero h1 { font-size: clamp(40px, 6vw, 68px); }
+.hero-band {
+  background: var(--laterite);
+  color: var(--cream);
+}
+
+.hero { max-width: 1000px; padding: 48px 0 56px; }
+.hero h1 { font-size: clamp(42px, 6.4vw, 76px); }
 .native {
   font-family: 'Noto Serif Oriya', var(--serif);
-  font-size: 22px;
-  color: var(--central);
-  margin: 0 0 12px;
+  font-size: 24px;
+  color: var(--turmeric);
+  margin: 0 0 14px;
 }
+.hero .lede { color: #f1dcc9; }
 
 .lede {
   font-size: 20px;
@@ -92,140 +135,107 @@ main, .site-header, .site-footer {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   margin: 0;
-  border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--line);
+  border-top: 1px solid rgba(251, 244, 230, 0.35);
 }
-.facts-strip > div { padding: 18px 16px 20px 0; }
-.facts-strip > div + div { padding-left: 16px; border-left: 1px solid var(--line); }
+.facts-strip > div { padding: 20px 16px 28px 0; }
+.facts-strip > div + div { padding-left: 18px; border-left: 1px solid rgba(251, 244, 230, 0.2); }
 .facts-strip dt {
   font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--muted);
+  letter-spacing: 0.08em;
+  color: var(--turmeric-soft);
 }
 .facts-strip dd {
   margin: 6px 0 0;
   font-family: var(--serif);
-  font-size: 22px;
+  font-size: 24px;
   line-height: 1.2;
+  color: #fff;
 }
 .facts-strip dd span {
   display: block;
   font-family: var(--sans);
   font-size: 13px;
-  color: var(--muted);
+  color: #ecd2bd;
   margin-top: 2px;
 }
 
-/* About and language */
+/* About */
 
 .about {
   display: grid;
   grid-template-columns: 260px minmax(0, 1fr);
   gap: 48px;
-  padding: 72px 0;
+  padding: 80px 0;
 }
-.about h2, .language h2, .map-head h2 { font-size: 34px; }
+.section-title { font-size: 36px; }
+.eyebrow {
+  display: block;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--laterite);
+  margin-bottom: 10px;
+}
 .about-text { max-width: 680px; }
 .about-text p { margin: 0 0 18px; }
-.about-text p:first-child { font-size: 20px; line-height: 1.55; }
+.about-text p:first-child {
+  font-family: var(--serif);
+  font-size: 24px;
+  line-height: 1.45;
+}
+.about-text strong { color: var(--laterite); font-weight: 600; }
+
+/* Map */
+
+.map-section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 36px;
+  box-shadow: 0 1px 0 rgba(30, 26, 22, 0.04), 0 18px 40px -24px rgba(30, 26, 22, 0.25);
+}
 
 .map-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: end;
   justify-content: space-between;
   gap: 8px 24px;
   margin-bottom: 24px;
 }
 .map-head p { margin: 0; color: var(--muted); font-size: 15px; }
 
-.language {
-  display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
-  gap: 48px;
-  align-items: center;
-  padding: 72px 0 8px;
-}
-.language p { max-width: 680px; margin: 14px 0 0; }
-.script {
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  background: var(--central);
-  color: var(--paper);
-  border-radius: 6px;
-  font-family: 'Noto Serif Oriya', var(--serif);
-  font-size: 72px;
-  line-height: 1;
-}
-
-.map-section {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 32px;
-}
-
 .legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 28px;
+  gap: 10px 12px;
   list-style: none;
   margin: 24px 0 0;
   padding: 0;
-  font-size: 15px;
-}
-.legend li { display: flex; align-items: center; gap: 10px; }
-.swatch {
-  width: 14px;
-  height: 14px;
-  border-radius: 3px;
-  background: var(--tint);
-  border: 1.5px solid var(--c);
-}
-
-.divisions {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px;
-  margin-top: 64px;
-}
-
-.division { border-top: 3px solid var(--c); padding-top: 18px; }
-.division h2 { font-size: 28px; }
-.division-meta { color: var(--muted); font-size: 15px; margin: 6px 0 18px; }
-
-.district-list { list-style: none; margin: 0; padding: 0; }
-.district-list a {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  padding: 9px 0;
-  border-bottom: 1px solid var(--line);
-  text-decoration: none;
-}
-.district-list a:hover .name { color: var(--c); }
-.district-list .name { font-weight: 500; }
-.district-list .hq { color: var(--muted); font-size: 14px; }
-.district-list .written {
-  margin-left: auto;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
-  color: var(--c);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
 }
-
-/* Map */
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 10px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--ink);
+}
+.swatch { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
 
 .odisha-map { display: block; width: 100%; height: auto; }
 
 .odisha-map .district path {
   fill: var(--tint);
   stroke: var(--card);
-  stroke-width: 1.2;
+  stroke-width: 1.4;
   stroke-linejoin: round;
   transition: fill 0.15s;
 }
@@ -234,13 +244,13 @@ main, .site-header, .site-footer {
 .odisha-map .district:focus-visible { outline: none; }
 
 .odisha-map .labels text {
-  font: 500 11px var(--sans);
+  font: 600 11px var(--sans);
   fill: var(--ink);
   text-anchor: middle;
   dominant-baseline: middle;
   pointer-events: none;
   paint-order: stroke;
-  stroke: var(--card);
+  stroke: rgba(255, 253, 248, 0.85);
   stroke-width: 3px;
   stroke-linejoin: round;
 }
@@ -253,69 +263,154 @@ main, .site-header, .site-footer {
 }
 .odisha-map .neighbours .start { text-anchor: start; }
 .odisha-map .neighbours .end { text-anchor: end; }
-.odisha-map .neighbours .sea { fill: var(--southern); font-size: 18px; letter-spacing: 0.08em; }
+.odisha-map .neighbours .sea { fill: var(--southern); font-size: 19px; letter-spacing: 0.1em; }
 
-/* On a district page the map is a locator: everything quiet except the district. */
-.odisha-map.has-focus .district path { fill: #e8e3d8; }
-.odisha-map.has-focus .district:hover path { fill: var(--tint); }
-.odisha-map.has-focus .district.focus path { fill: var(--c); }
+/* Home: language */
+
+.language-band {
+  background: var(--night);
+  color: #e9e3d8;
+  margin-top: 96px;
+}
+.language {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+  padding: 72px 0;
+}
+.language .eyebrow { color: var(--turmeric); }
+.language .section-title { color: #fff; }
+.language p { max-width: 640px; margin: 16px 0 0; }
+.script {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(232, 169, 58, 0.45);
+  border-radius: 10px;
+  color: var(--turmeric);
+  font-family: 'Noto Serif Oriya', var(--serif);
+  font-size: 84px;
+  line-height: 1;
+  background: radial-gradient(circle at 50% 45%, rgba(232, 169, 58, 0.14), transparent 65%);
+}
+
+/* Home: divisions */
+
+.divisions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 88px;
+}
+
+.division {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.division-top {
+  background: var(--c);
+  color: var(--cream);
+  padding: 22px 24px 20px;
+}
+.division h2 { font-size: 28px; }
+.division-meta { color: rgba(251, 244, 230, 0.85); font-size: 14px; margin: 4px 0 0; }
+
+.district-list { list-style: none; margin: 0; padding: 8px 24px 16px; }
+.district-list li + li a { border-top: 1px solid var(--line); }
+.district-list a {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 0;
+  text-decoration: none;
+}
+.district-list a:hover .name { color: var(--c); text-decoration: underline; text-underline-offset: 3px; }
+.district-list .name { font-weight: 600; }
+.district-list .hq { color: var(--muted); font-size: 14px; }
+.district-list .written {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--cream);
+  background: var(--c);
+  padding: 2px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
 
 /* District page */
+
+.district-band {
+  --page: var(--c);
+  background: var(--c);
+  color: var(--cream);
+}
 
 .crumbs {
   display: flex;
   gap: 10px;
-  color: var(--muted);
   font-size: 15px;
-  padding-top: 16px;
+  padding-top: 8px;
+  color: rgba(251, 244, 230, 0.8);
 }
 .crumbs a { text-decoration: none; }
-.crumbs a:hover { color: var(--ink); text-decoration: underline; }
+.crumbs a:hover { color: #fff; text-decoration: underline; }
 
 .district-head {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
+  grid-template-columns: minmax(0, 1fr) 300px;
   gap: 56px;
-  align-items: start;
-  padding: 20px 0 48px;
-  border-bottom: 1px solid var(--line);
+  align-items: center;
+  padding: 16px 0 56px;
 }
-.district-head h1 { font-size: clamp(44px, 7vw, 72px); }
+.district-head h1 { font-size: clamp(48px, 7.5vw, 84px); color: #fff; }
+.district-band .lede { color: rgba(251, 244, 230, 0.88); }
 
 .facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px 32px;
   margin: 32px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid rgba(251, 244, 230, 0.3);
 }
 .facts dt {
   font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--muted);
+  letter-spacing: 0.08em;
+  color: var(--turmeric-soft);
 }
-.facts dd { margin: 4px 0 0; }
+.facts dd { margin: 4px 0 0; font-size: 18px; color: #fff; }
 
-.locator { max-width: 320px; }
+/* On a district page the map is a locator: everything quiet except the district. */
+.locator { max-width: 300px; justify-self: end; }
+.odisha-map.has-focus .district path { fill: rgba(251, 244, 230, 0.2); stroke: var(--page); }
+.odisha-map.has-focus .district:hover path { fill: rgba(251, 244, 230, 0.4); }
+.odisha-map.has-focus .district.focus path { fill: var(--turmeric); }
 
-.prose { max-width: 680px; padding-top: 40px; }
-.prose h2 { font-size: 32px; margin: 48px 0 12px; }
-.prose h3 { font-size: 22px; margin: 32px 0 8px; }
+.prose { max-width: 680px; padding-top: 48px; }
+.prose h2 { font-size: 34px; margin: 48px 0 12px; color: var(--c); }
+.prose h3 { font-size: 23px; margin: 32px 0 8px; }
 .prose p { margin: 0 0 16px; }
 
 .pending {
   max-width: 680px;
-  margin: 40px 0 0;
-  padding: 20px 24px;
+  margin: 56px 0 0;
+  padding: 22px 24px;
   background: var(--card);
-  border: 1px dashed var(--line);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--c);
   border-radius: 6px;
   color: var(--muted);
 }
 
 .more { margin-top: 72px; }
-.more h2 { font-size: 22px; margin-bottom: 16px; }
+.more h2 { font-size: 24px; margin-bottom: 16px; }
 .more ul {
   display: flex;
   flex-wrap: wrap;
@@ -326,24 +421,32 @@ main, .site-header, .site-footer {
 }
 .more a {
   display: block;
-  padding: 6px 14px;
-  border: 1px solid var(--line);
+  padding: 7px 16px;
   border-radius: 999px;
   font-size: 15px;
+  font-weight: 500;
   text-decoration: none;
-  background: var(--card);
+  background: var(--tint);
+  color: var(--ink);
+  transition: background 0.15s, color 0.15s;
 }
-.more a:hover { border-color: var(--c); color: var(--c); }
+.more a:hover { background: var(--c); color: var(--cream); }
 
 @media (max-width: 860px) {
-  .divisions { grid-template-columns: 1fr; gap: 48px; }
   .facts-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .facts-strip > div { padding-left: 0 !important; border-left: 0 !important; border-bottom: 1px solid var(--line); }
-  .about, .language { grid-template-columns: 1fr; gap: 20px; padding: 48px 0; }
-  .script { aspect-ratio: auto; padding: 28px; font-size: 56px; }
-  .odisha-map .neighbours text { font-size: 22px; }
-  .map-section { padding: 16px; }
+  .facts-strip > div,
+  .facts-strip > div + div { padding: 16px 0; border-left: 0; border-bottom: 1px solid rgba(251, 244, 230, 0.2); }
+  .about, .language { grid-template-columns: 1fr; gap: 24px; padding: 56px 0; }
+  .about-text p:first-child { font-size: 21px; }
+  .script { aspect-ratio: auto; padding: 32px; font-size: 60px; }
+  .map-section { padding: 18px; }
   .odisha-map .labels text { font-size: 20px; }
+  .odisha-map .neighbours text { font-size: 22px; }
+  .divisions { grid-template-columns: 1fr; }
   .district-head { grid-template-columns: 1fr; gap: 32px; }
-  .locator { max-width: 240px; }
+  .locator { max-width: 220px; justify-self: start; }
 }
+
+/* On the division coloured bands, gold is too weak for small text: use near white. */
+.district-band .facts dt { color: rgba(255, 255, 255, 0.85); }
+.district-band .crumbs { color: rgba(255, 255, 255, 0.9); }

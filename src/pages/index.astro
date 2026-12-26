@@ -17,6 +17,7 @@ const facts = [
 ---
 
 <Base description="A guide to Odisha and all 30 of its districts: where the state is, its language, and the places worth visiting in every district.">
+  <div class="band hero-band">
   <section class="hero">
     <p class="native" lang="or">ଓଡ଼ିଶା</p>
     <h1>Odisha, district by district</h1>
@@ -37,16 +38,18 @@ const facts = [
       </div>
     ))}
   </dl>
+  </div>
+  <div class="band ikat" aria-hidden="true"></div>
 
   <section class="about">
-    <h2>About the state</h2>
+    <h2 class="section-title"><span class="eyebrow">Where it is</span>About the state</h2>
     <div class="about-text">
       <p>
         Odisha lies on the eastern coast of India. It borders West Bengal to the north east, Jharkhand to the north,
         Chhattisgarh to the west and Andhra Pradesh to the south, with the Bay of Bengal along its whole eastern edge.
       </p>
       <p>
-        The capital is Bhubaneswar, often called the temple city. Cuttack, the older capital on the Mahanadi, is still
+        The capital is <strong>Bhubaneswar</strong>, often called the temple city. Cuttack, the older capital on the Mahanadi, is still
         home to the High Court. Puri, on the coast, is one of the holiest places in India and the home of the Jagannath
         temple.
       </p>
@@ -64,7 +67,7 @@ const facts = [
 
   <section class="map-section" aria-label="Map of the districts">
     <div class="map-head">
-      <h2>The 30 districts</h2>
+      <h2 class="section-title"><span class="eyebrow">Explore</span>The 30 districts</h2>
       <p>Grouped into three revenue divisions. Choose a district to open its page.</p>
     </div>
     <OdishaMap />
@@ -78,12 +81,13 @@ const facts = [
     </ul>
   </section>
 
+  <div class="band language-band">
   <section class="language">
     <div class="script" lang="or" aria-hidden="true">
       <span>ଓଡ଼ିଆ</span>
     </div>
     <div>
-      <h2>The language</h2>
+      <h2 class="section-title"><span class="eyebrow">Odia</span>The language</h2>
       <p>
         Odia is the official language of the state and the mother tongue of most people who live here, about 3.7 crore
         speakers in the 2011 census. In 2014 it became the sixth Indian language to be declared classical, in
@@ -95,14 +99,17 @@ const facts = [
       </p>
     </div>
   </section>
+  </div>
 
   <section class="divisions">
     {divisions.map((v) => (
       <section class:list={['division', v.id]} id={v.id}>
-        <h2>{v.name}</h2>
-        <p class="division-meta">
-          {districtsIn(v.id).length} districts, seat at {v.seat}
-        </p>
+        <div class="division-top">
+          <h2>{v.name}</h2>
+          <p class="division-meta">
+            {districtsIn(v.id).length} districts, seat at {v.seat}
+          </p>
+        </div>
         <ul class="district-list">
           {districtsIn(v.id).map((d) => (
             <li>

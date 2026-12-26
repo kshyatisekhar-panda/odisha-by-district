@@ -4,9 +4,11 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description: string;
+  /** Colour of the top of the page: 'home', or a division id. */
+  tone?: string;
 }
 
-const { title, description } = Astro.props;
+const { title, description, tone = 'home' } = Astro.props;
 const site = 'Odisha, district by district';
 const fullTitle = title ? `${title}, ${site}` : site;
 ---
@@ -29,20 +31,24 @@ const fullTitle = title ? `${title}, ${site}` : site;
       rel="stylesheet"
     />
   </head>
-  <body>
+  <body class={tone}>
     <header class="site-header">
-      <a href="/" class="wordmark">Odisha<span>, district by district</span></a>
+      <div class="wrap">
+        <a href="/" class="wordmark">Odisha<span>, district by district</span></a>
+      </div>
     </header>
     <main>
       <slot />
     </main>
     <footer class="site-footer">
+      <div class="wrap">
       <p>
         Population and language figures: Census of India 2011.
         <br />
         District boundaries: <a href="https://www.geoboundaries.org/">geoBoundaries</a>, from the Local Government
         Directory (2021), under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>.
       </p>
+      </div>
     </footer>
   </body>
 </html>

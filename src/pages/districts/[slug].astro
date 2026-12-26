@@ -16,10 +16,12 @@ const others = districtsIn(district.division).filter((d) => d.slug !== district.
 ---
 
 <Base
+  tone={district.division}
   title={district.name}
   description={entry?.data.intro ?? `${district.name} district in ${division.name}, Odisha. Places to visit, history and when to go.`}
 >
   <article class:list={['district-page', district.division]}>
+    <div class="band district-band">
     <nav class="crumbs" aria-label="Breadcrumb">
       <a href="/">Odisha</a>
       <span aria-hidden="true">/</span>
@@ -55,6 +57,8 @@ const others = districtsIn(district.division).filter((d) => d.slug !== district.
       </div>
       <OdishaMap focus={district.slug} labels={false} class="locator" />
     </div>
+    </div>
+    <div class="band ikat" aria-hidden="true"></div>
 
     {content ? (
       <div class="prose">
