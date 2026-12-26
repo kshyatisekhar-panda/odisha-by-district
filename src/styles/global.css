@@ -399,7 +399,7 @@ a:focus-visible, summary:focus-visible, input:focus-visible {
   font-size: 14px;
   font-weight: 600;
 }
-.starter-district::after { content: ' \2192'; color: var(--c); }
+.starter-district::after { content: ''; color: var(--c); }
 
 /* ---------------------------------------------------------------
    Home: divisions
@@ -708,8 +708,8 @@ a:focus-visible, summary:focus-visible, input:focus-visible {
 .pager-link:hover { border-color: var(--ink); box-shadow: var(--shadow); }
 .pager-next { text-align: right; }
 .pager-dir { font-size: 13px; color: var(--muted); }
-.pager-link:not(.pager-next) .pager-dir::before { content: '\2190  '; color: var(--c); }
-.pager-next .pager-dir::after { content: '  \2192'; color: var(--c); }
+.pager-link:not(.pager-next) .pager-dir::before { content: ''; color: var(--c); }
+.pager-next .pager-dir::after { content: ''; color: var(--c); }
 .pager-name { font-family: var(--serif); font-size: 26px; line-height: 1.15; }
 
 .more { margin-top: var(--s-7); }
@@ -866,7 +866,7 @@ a:focus-visible, summary:focus-visible, input:focus-visible {
   text-decoration: none;
 }
 .dish-where:hover { text-decoration: underline; }
-.dish-where::after { content: ' \2192'; }
+.dish-where::after { content: ''; }
 
 /* Cards fold open like a sheet of paper when they scroll into view. */
 .fold-ready .fold {
@@ -922,7 +922,7 @@ a:focus-visible, summary:focus-visible, input:focus-visible {
   text-decoration: none;
   transition: transform 0.15s, background 0.15s;
 }
-.button::after { content: '\2192'; }
+.button::after { content: ''; }
 .button:hover { background: var(--laterite-deep); }
 .food-teaser .button { background: #fff; color: var(--ink); }
 .food-teaser .button:hover { background: var(--turmeric-soft); }
@@ -980,6 +980,34 @@ a:focus-visible, summary:focus-visible, input:focus-visible {
 @media (max-width: 900px) {
   .maker { grid-template-columns: 1fr; gap: var(--s-5); }
 }
+
+
+/* The link mark used instead of arrows: a short line ending in an ikat diamond,
+   drawn in the text colour. It stretches a little when the link is pointed at. */
+.starter-district::after,
+.dish-where::after,
+.button::after,
+.pager-next .pager-dir::after,
+.pager-link:not(.pager-next) .pager-dir::before {
+  display: inline-block;
+  width: 18px;
+  height: 9px;
+  margin-left: 8px;
+  vertical-align: 0.05em;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 10' preserveAspectRatio='none'%3E%3Crect y='4' width='24' height='2'/%3E%3Cpath d='M25 0 30 5 25 10 20 5Z'/%3E%3C/svg%3E") right center / auto 100% no-repeat,
+    linear-gradient(#000, #000) left center / calc(100% - 6px) 2px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 10' preserveAspectRatio='none'%3E%3Crect y='4' width='24' height='2'/%3E%3Cpath d='M25 0 30 5 25 10 20 5Z'/%3E%3C/svg%3E") right center / auto 100% no-repeat,
+    linear-gradient(#000, #000) left center / calc(100% - 6px) 2px no-repeat;
+  transition: width 0.2s ease;
+}
+/* Pointing back: the same mark, mirrored, before the text. */
+.pager-link:not(.pager-next) .pager-dir::before { margin: 0 8px 0 0; transform: scaleX(-1); }
+.starter-grid a:hover .starter-district::after,
+.dish-where:hover::after,
+.button:hover::after,
+.pager-link:hover .pager-dir::after,
+.pager-link:hover .pager-dir::before { width: 28px; }
 
 /* ---------------------------------------------------------------
    Smaller screens
