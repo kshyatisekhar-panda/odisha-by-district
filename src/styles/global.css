@@ -976,7 +976,6 @@ a:focus-visible, summary:focus-visible, input:focus-visible {
 }
 .maker-links li:first-child a { background: var(--ink); color: var(--paper); }
 .maker-links a:hover { background: var(--laterite); border-color: var(--laterite); color: #fff; }
-.maker-sign { margin-top: var(--s-5) !important; font-family: var(--serif); font-weight: 600; color: var(--laterite); }
 .footer-note { margin-bottom: var(--s-3) !important; color: #eef4f2; }
 @media (max-width: 900px) {
   .maker { grid-template-columns: 1fr; gap: var(--s-5); }

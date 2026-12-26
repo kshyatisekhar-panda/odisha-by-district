@@ -16,7 +16,7 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     '> A travel guide to all 30 districts of Odisha, a state on the east coast of India: the places worth visiting in each district, their history, the best time to go and how to get there.',
     '',
-    `A personal, independent travel project by ${author.name} (${author.website}): written from personal travels and reading, with personal opinions. Nothing is sponsored and there are no affiliate links.`,
+    `A personal, independent travel project, written from personal travels and reading, with personal opinions. Nothing is sponsored and there are no affiliate links. Feedback: ${author.email}`,
     '',
     '## Odisha in brief',
     '',

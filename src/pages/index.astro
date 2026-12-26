@@ -45,7 +45,6 @@ const starters = await Promise.all(
         url: Astro.site?.href,
         inLanguage: 'en',
         about: { '@type': 'State', name: 'Odisha' },
-        author: { '@type': 'Person', name: author.name, url: author.website, sameAs: [author.github] },
       },
       {
         '@type': 'State',
@@ -246,7 +245,6 @@ const starters = await Promise.all(
         <li><a href={`mailto:${author.email}?subject=Odisha%20guide`}>Email me</a></li>
         <li><a href={author.website} rel="me">My other work</a></li>
       </ul>
-      <p class="maker-sign">{author.name}</p>
     </div>
   </section>
 
