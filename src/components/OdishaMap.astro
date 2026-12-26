@@ -1,6 +1,7 @@
 ---
 import map from '../data/map.json';
 import { districts, type DivisionId } from '../data/districts';
+import MapJourney from './MapJourney.astro';
 
 interface Props {
   /** Slug of a district to highlight. The others are drawn quietly. */
@@ -67,13 +68,14 @@ const title = focus
       <path d={small ? shapes[d.boundary].small : shapes[d.boundary].d} />
     </a>
   ))}
+  {variant === 'stamp' && <MapJourney />}
   {neighbours && (
     <g class="neighbours" aria-hidden="true">
       <text x="500" y="26">Jharkhand</text>
       <text x="790" y="26" class="end">West Bengal</text>
       <text x="20" y="150" class="start">Chhattisgarh</text>
       <text x="340" y="610">Andhra Pradesh</text>
-      <text x="660" y="530" class="sea">Bay of Bengal</text>
+      <text x="700" y="470" class="sea">Bay of Bengal</text>
     </g>
   )}
   {labels && (

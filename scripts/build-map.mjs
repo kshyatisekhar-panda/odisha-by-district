@@ -75,8 +75,22 @@ for (const f of geo.features) {
   districts[f.properties.name] = { d, small: small || d, x: r(biggest.x), y: r(biggest.y), lat: +lat.toFixed(3), lon: +lon.toFixed(3) };
 }
 
+// Towns used on the map, such as the stops of the first trip route. Longitude, latitude.
+const towns = {
+  bhubaneswar: [85.82, 20.3],
+  konark: [86.09, 19.89],
+  puri: [85.83, 19.81],
+  satapada: [85.44, 19.67],
+};
+const points = Object.fromEntries(
+  Object.entries(towns).map(([name, ll]) => {
+    const [x, y] = project(ll);
+    return [name, { x: r(x), y: r(y) }];
+  }),
+);
+
 writeFileSync(
   new URL('../src/data/map.json', import.meta.url),
-  JSON.stringify({ width: WIDTH, height: HEIGHT, districts }),
+  JSON.stringify({ width: WIDTH, height: HEIGHT, districts, points }),
 );
 console.log(`map.json: ${Object.keys(districts).length} districts, ${WIDTH}x${HEIGHT}`);
