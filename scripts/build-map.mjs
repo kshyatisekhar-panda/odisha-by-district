@@ -30,15 +30,18 @@ const r = (n) => Math.round(n * 10) / 10;
 
 // Drops points closer than MIN_STEP pixels to the last one kept. At this size the
 // map looks the same, and each page gets much lighter.
+// The small maps (division cards, district locators) use a coarser version.
 const MIN_STEP = 1.5;
-function simplify(pts) {
+const MIN_STEP_SMALL = 7;
+function simplify(pts, step = MIN_STEP) {
   const out = [pts[0]];
   for (const p of pts.slice(1)) {
     const q = out[out.length - 1];
-    if (Math.hypot(p[0] - q[0], p[1] - q[1]) >= MIN_STEP) out.push(p);
+    if (Math.hypot(p[0] - q[0], p[1] - q[1]) >= step) out.push(p);
   }
   return out;
 }
+const pathOf = (pts) => 'M' + pts.map(([x, y]) => `${Math.round(x)},${Math.round(y)}`).join('L') + 'Z';
 
 // Area weighted centroid of a ring, used to place labels.
 function centroid(ring) {
@@ -54,19 +57,22 @@ function centroid(ring) {
 const districts = {};
 for (const f of geo.features) {
   let d = '';
+  let small = '';
   let biggest = { area: 0 };
   for (const poly of polygonsOf(f.geometry)) {
     for (const ring of poly) {
-      const pts = simplify(ring.map(project));
-      if (pts.length < 3) continue;
-      d += 'M' + pts.map(([x, y]) => `${Math.round(x)},${Math.round(y)}`).join('L') + 'Z';
+      const projected = ring.map(project);
+      const pts = simplify(projected);
+      if (pts.length >= 3) d += pathOf(pts);
+      const coarse = simplify(projected, MIN_STEP_SMALL);
+      if (coarse.length >= 4) small += pathOf(coarse);
     }
     const c = centroid(poly[0].map(project));
     if (c.area > biggest.area) biggest = c;
   }
   const lon = minLon + (biggest.x - PAD) / (k * scale);
   const lat = maxLat - (biggest.y - PAD) / scale;
-  districts[f.properties.name] = { d, x: r(biggest.x), y: r(biggest.y), lat: +lat.toFixed(3), lon: +lon.toFixed(3) };
+  districts[f.properties.name] = { d, small: small || d, x: r(biggest.x), y: r(biggest.y), lat: +lat.toFixed(3), lon: +lon.toFixed(3) };
 }
 
 writeFileSync(

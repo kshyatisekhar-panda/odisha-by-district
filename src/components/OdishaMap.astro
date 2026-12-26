@@ -24,7 +24,9 @@ const {
   variant = 'colour',
   class: className,
 } = Astro.props;
-const shapes = map.districts as Record<string, { d: string; x: number; y: number }>;
+const shapes = map.districts as Record<string, { d: string; small: string; x: number; y: number }>;
+// Highlight maps are shown small, so they use the lighter outlines.
+const small = Boolean(focus || division);
 const titleId = `map-title-${focus ?? division ?? variant}`;
 
 // A few labels sit better slightly off their centroid, where a district is
@@ -62,7 +64,7 @@ const title = focus
       data-slug={d.slug}
     >
       <title>{d.name}</title>
-      <path d={shapes[d.boundary].d} />
+      <path d={small ? shapes[d.boundary].small : shapes[d.boundary].d} />
     </a>
   ))}
   {neighbours && (
