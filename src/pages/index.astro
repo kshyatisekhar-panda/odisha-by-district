@@ -5,18 +5,68 @@ import OdishaMap from '../components/OdishaMap.astro';
 import { divisions, districtsIn } from '../data/districts';
 
 const written = new Set((await getCollection('districts')).map((e) => e.id));
+
+const facts = [
+  { label: 'Capital', value: 'Bhubaneswar' },
+  { label: 'Language', value: 'Odia' },
+  { label: 'Districts', value: '30' },
+  { label: 'Area', value: '155,707 km²' },
+  { label: 'Population', value: '4.2 crore', note: '2011 census' },
+  { label: 'State since', value: '1 April 1936' },
+];
 ---
 
-<Base description="A guide to all 30 districts of Odisha: the places worth visiting, their history, and when to go.">
-  <section class="intro">
+<Base description="A guide to Odisha and all 30 of its districts: where the state is, its language, and the places worth visiting in every district.">
+  <section class="hero">
+    <p class="native" lang="or">ଓଡ଼ିଶା</p>
     <h1>Odisha, district by district</h1>
     <p class="lede">
-      All 30 districts of Odisha, from the Mayurbhanj forests to the Koraput hills: the places worth visiting, their
-      history, and when to go.
+      A state on the east coast of India, between the Eastern Ghats and the Bay of Bengal. This is a guide to all 30 of
+      its districts: the places worth visiting, their history, and when to go.
     </p>
   </section>
 
-  <section class="map-section" aria-label="Map">
+  <dl class="facts-strip">
+    {facts.map((f) => (
+      <div>
+        <dt>{f.label}</dt>
+        <dd>
+          {f.value}
+          {f.note && <span>{f.note}</span>}
+        </dd>
+      </div>
+    ))}
+  </dl>
+
+  <section class="about">
+    <h2>About the state</h2>
+    <div class="about-text">
+      <p>
+        Odisha lies on the eastern coast of India. It borders West Bengal to the north east, Jharkhand to the north,
+        Chhattisgarh to the west and Andhra Pradesh to the south, with the Bay of Bengal along its whole eastern edge.
+      </p>
+      <p>
+        The capital is Bhubaneswar, often called the temple city. Cuttack, the older capital on the Mahanadi, is still
+        home to the High Court. Puri, on the coast, is one of the holiest places in India and the home of the Jagannath
+        temple.
+      </p>
+      <p>
+        On 1 April 1936 Odisha became the first Indian state formed on the basis of language. The day is celebrated
+        every year as Utkal Divas. The state was called Orissa until 2011.
+      </p>
+      <p>
+        The land changes a lot from one end to the other: about 480 km of coastline and the Chilika lagoon, the rice
+        fields of the Mahanadi delta, the hills and tribal villages of the Eastern Ghats in the south, and the forests
+        and mines of the north.
+      </p>
+    </div>
+  </section>
+
+  <section class="map-section" aria-label="Map of the districts">
+    <div class="map-head">
+      <h2>The 30 districts</h2>
+      <p>Grouped into three revenue divisions. Choose a district to open its page.</p>
+    </div>
     <OdishaMap />
     <ul class="legend">
       {divisions.map((v) => (
@@ -26,6 +76,24 @@ const written = new Set((await getCollection('districts')).map((e) => e.id));
         </li>
       ))}
     </ul>
+  </section>
+
+  <section class="language">
+    <div class="script" lang="or" aria-hidden="true">
+      <span>ଓଡ଼ିଆ</span>
+    </div>
+    <div>
+      <h2>The language</h2>
+      <p>
+        Odia is the official language of the state and the mother tongue of most people who live here, about 3.7 crore
+        speakers in the 2011 census. In 2014 it became the sixth Indian language to be declared classical, in
+        recognition of a written literature that goes back more than a thousand years.
+      </p>
+      <p>
+        The Odia script is easy to recognise by its rounded letters. They are usually traced to the old practice of
+        writing on palm leaves with an iron stylus, where long straight lines would split the leaf.
+      </p>
+    </div>
   </section>
 
   <section class="divisions">

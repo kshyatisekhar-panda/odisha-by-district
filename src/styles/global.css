@@ -70,13 +70,95 @@ main, .site-header, .site-footer {
 
 /* Home */
 
-.intro { max-width: 880px; padding: 32px 0 40px; }
-.intro h1 { font-size: clamp(40px, 6vw, 64px); }
+.hero { max-width: 880px; padding: 40px 0 48px; }
+.hero h1 { font-size: clamp(40px, 6vw, 68px); }
+.native {
+  font-family: 'Noto Serif Oriya', var(--serif);
+  font-size: 22px;
+  color: var(--central);
+  margin: 0 0 12px;
+}
 
 .lede {
   font-size: 20px;
   color: var(--muted);
-  margin: 16px 0 0;
+  margin: 20px 0 0;
+  max-width: 720px;
+}
+
+/* Quick facts */
+
+.facts-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+.facts-strip > div { padding: 18px 16px 20px 0; }
+.facts-strip > div + div { padding-left: 16px; border-left: 1px solid var(--line); }
+.facts-strip dt {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.facts-strip dd {
+  margin: 6px 0 0;
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1.2;
+}
+.facts-strip dd span {
+  display: block;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* About and language */
+
+.about {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 48px;
+  padding: 72px 0;
+}
+.about h2, .language h2, .map-head h2 { font-size: 34px; }
+.about-text { max-width: 680px; }
+.about-text p { margin: 0 0 18px; }
+.about-text p:first-child { font-size: 20px; line-height: 1.55; }
+
+.map-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 24px;
+}
+.map-head p { margin: 0; color: var(--muted); font-size: 15px; }
+
+.language {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+  padding: 72px 0 8px;
+}
+.language p { max-width: 680px; margin: 14px 0 0; }
+.script {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: var(--central);
+  color: var(--paper);
+  border-radius: 6px;
+  font-family: 'Noto Serif Oriya', var(--serif);
+  font-size: 72px;
+  line-height: 1;
 }
 
 .map-section {
@@ -163,6 +245,16 @@ main, .site-header, .site-footer {
   stroke-linejoin: round;
 }
 
+.odisha-map .neighbours text {
+  font: italic 400 15px var(--serif);
+  fill: var(--muted);
+  text-anchor: middle;
+  letter-spacing: 0.02em;
+}
+.odisha-map .neighbours .start { text-anchor: start; }
+.odisha-map .neighbours .end { text-anchor: end; }
+.odisha-map .neighbours .sea { fill: var(--southern); font-size: 18px; letter-spacing: 0.08em; }
+
 /* On a district page the map is a locator: everything quiet except the district. */
 .odisha-map.has-focus .district path { fill: #e8e3d8; }
 .odisha-map.has-focus .district:hover path { fill: var(--tint); }
@@ -245,6 +337,11 @@ main, .site-header, .site-footer {
 
 @media (max-width: 860px) {
   .divisions { grid-template-columns: 1fr; gap: 48px; }
+  .facts-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts-strip > div { padding-left: 0 !important; border-left: 0 !important; border-bottom: 1px solid var(--line); }
+  .about, .language { grid-template-columns: 1fr; gap: 20px; padding: 48px 0; }
+  .script { aspect-ratio: auto; padding: 28px; font-size: 56px; }
+  .odisha-map .neighbours text { font-size: 22px; }
   .map-section { padding: 16px; }
   .odisha-map .labels text { font-size: 20px; }
   .district-head { grid-template-columns: 1fr; gap: 32px; }

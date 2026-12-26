@@ -36,6 +36,15 @@ const nudge: Record<string, [number, number]> = {
     </a>
   ))}
   {labels && (
+    <g class="neighbours" aria-hidden="true">
+      <text x="545" y="26">Jharkhand</text>
+      <text x="790" y="26" class="end">West Bengal</text>
+      <text x="20" y="150" class="start">Chhattisgarh</text>
+      <text x="340" y="610">Andhra Pradesh</text>
+      <text x="660" y="530" class="sea">Bay of Bengal</text>
+    </g>
+  )}
+  {labels && (
     <g class="labels" aria-hidden="true">
       {districts.map((d) => {
         const s = shapes[d.boundary];
