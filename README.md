@@ -13,7 +13,7 @@ npm run dev
 
 1. Copy `src/content/districts/_template.md` to a file named after the district, for example `puri.md`.
 2. Fill in the intro, the best time to go, how to get there, the places and the history.
-3. The district page shows it straight away, and the home page marks the district as written.
+3. The district page shows it straight away, with its contents list and Quick answers built from it.
 
 The district names, headquarters and divisions live in `src/data/districts.ts`.
 
