@@ -6,13 +6,13 @@ import Faq from '../components/Faq.astro';
 import { faqLd, homeFaq } from '../data/faq';
 import { divisions, districts, districtsIn } from '../data/districts';
 import { placeNamed } from '../data/places';
-import PaperScene from '../components/PaperScene.astro';
+import FoldFrieze from '../components/FoldFrieze.astro';
 
 const facts = [
   { label: 'Capital', value: 'Bhubaneswar' },
   { label: 'Language', value: 'Odia' },
   { label: 'Districts', value: '30' },
-  { label: 'Area', value: '155,707 km²' },
+  { label: 'Area', value: '155,707 sq km' },
   { label: 'Population', value: '4.2 crore', note: '2011 census' },
   { label: 'State since', value: '1 April 1936' },
 ];
@@ -101,7 +101,7 @@ const starters = await Promise.all(
       ))}
     </dl>
   </div>
-  <div class="band ikat" aria-hidden="true"></div>
+  <div class="band patta-border" aria-hidden="true"></div>
 
   <section class="section starters" id="start" aria-labelledby="starters-title">
     <header class="section-head">
@@ -113,6 +113,7 @@ const starters = await Promise.all(
       {starters.map((s) => (
         <li class={s.place.district.division}>
           <a href={s.place.href}>
+            <span class="leaf-holes" aria-hidden="true"></span>
             <span class="starter-kind">{s.kind}</span>
             <span class="starter-name">{s.p}</span>
             <span class="starter-line">{s.line}</span>
@@ -134,7 +135,7 @@ const starters = await Promise.all(
         </p>
         <a class="button" href="/food/">Explore Odia food</a>
       </div>
-      <PaperScene />
+      <FoldFrieze count={4} />
     </section>
   </div>
 

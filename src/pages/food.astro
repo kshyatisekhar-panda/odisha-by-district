@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import PaperScene from '../components/PaperScene.astro';
-import PaperIcon from '../components/PaperIcon.astro';
+import FoldFrieze from '../components/FoldFrieze.astro';
+import FoodIcon from '../components/FoodIcon.astro';
 import Faq from '../components/Faq.astro';
 import { foodGroups, allDishes, dishSlug } from '../data/food';
 import { faqLd, type QA } from '../data/faq';
@@ -76,10 +76,10 @@ const page = Astro.site ? new URL('/food/', Astro.site).href : undefined;
           ))}
         </ul>
       </div>
-      <PaperScene />
     </section>
+    <FoldFrieze />
   </div>
-  <div class="band ikat" aria-hidden="true"></div>
+  <div class="band patta-border" aria-hidden="true"></div>
 
   <section class="section food-basics" aria-labelledby="basics-title">
     <header class="section-head">
@@ -107,7 +107,7 @@ const page = Astro.site ? new URL('/food/', Astro.site).href : undefined;
   {foodGroups.map((g) => (
     <section class="section food-group" id={g.id} aria-labelledby={`${g.id}-title`}>
       <header class="food-group-head">
-        <PaperIcon name={g.icon} />
+        <FoodIcon name={g.icon} />
         <div>
           <h2 id={`${g.id}-title`} class="section-title">{g.title}</h2>
           <p>{g.intro}</p>

@@ -2,6 +2,10 @@
 
 A guide to all 30 districts of Odisha: the places worth visiting, their history, and when to go. The home page has a map of the districts, coloured by the state's three revenue divisions (Northern, Central and Southern). Every district has its own page.
 
+## Look
+
+The design follows Pattachitra painting and palm leaf manuscripts: flat traditional colours (vermilion, yellow ochre, lamp black, conch white), bold black outlines, hard shadows, painted border bands and condensed Indian display type (Khand with Hind). Places to start are drawn as palm leaf manuscript strips.
+
 ## Run it
 
 ```bash
@@ -19,7 +23,7 @@ The district names, headquarters and divisions live in `src/data/districts.ts`.
 
 ## Food
 
-The food page lists dishes from `src/data/food.ts`, grouped into everyday meals, street food, pitha, sweets, temple food and food from the hills. A dish with a `where` district also appears under Food to try here on that district's page. The paper picture at the top is `src/components/PaperScene.astro`, animated with CSS in `global.css`.
+The food page lists dishes from `src/data/food.ts`, grouped into everyday meals, street food, pitha, sweets, temple food and food from the hills. A dish with a `where` district also appears under Food to try here on that district's page. The folding strip of dishes is `src/components/FoldFrieze.astro`; it unfolds panel by panel when it scrolls into view.
 
 ## On phones and offline
 

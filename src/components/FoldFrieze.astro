@@ -1,0 +1,111 @@
+---
+// A strip of folded paper, like a Pattachitra scroll folded into panels, that
+// unfolds one panel at a time. Each panel holds one dish, drawn side on in the
+// Pattachitra way: flat colour inside a thick black outline.
+interface Props {
+  /** Fewer panels for smaller spaces. */
+  count?: number;
+}
+const { count = 5 } = Astro.props;
+
+const ink = '#17130f';
+const panels = [
+  { name: 'Pakhala', bg: '#fbf6ea' },
+  { name: 'Machha besara', bg: '#f0b429' },
+  { name: 'Rasagola', bg: '#fbf6ea' },
+  { name: 'Enduri pitha', bg: '#f0b429' },
+  { name: 'Mahaprasad', bg: '#fbf6ea' },
+].slice(0, count);
+---
+
+<div class="frieze" style={`--panels: ${panels.length}`} aria-label="Folded paper strip with Odia dishes">
+  {panels.map((p, i) => (
+    <figure class="frieze-panel" style={`--i: ${i}; background: ${p.bg}`}>
+      <svg viewBox="0 0 120 120" aria-hidden="true" stroke={ink} stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        {p.name === 'Pakhala' && (
+          <>
+            <path d="M18 60 C 22 98, 98 98, 102 60 Z" fill="#d99a2b" />
+            <path d="M28 76 C 46 86, 74 86, 92 76" fill="none" />
+            <ellipse cx="60" cy="60" rx="42" ry="11" fill="#fbf6ea" />
+            <path d="M40 58 h6 M52 63 h6 M66 57 h6 M78 62 h5" />
+            <circle cx="86" cy="48" r="9" fill="#a8c94a" />
+            <path d="M86 40 v16 M78 48 h16" stroke-width="2" />
+            <path d="M28 46 C 36 34, 52 32, 60 38" fill="none" stroke="#2f6b3a" stroke-width="6" />
+            <path d="M28 46 C 36 34, 52 32, 60 38" fill="none" stroke-width="1.5" />
+          </>
+        )}
+        {p.name === 'Machha besara' && (
+          <>
+            <path d="M14 62 C 30 38, 70 38, 88 58 L 108 44 L 104 62 L 108 80 L 88 66 C 70 86, 30 86, 14 62 Z" fill="#c8321f" />
+            <path d="M44 48 C 50 58, 50 68, 44 78 M58 46 C 64 56, 64 70, 58 80 M72 50 C 76 58, 76 66, 72 74" fill="none" />
+            <circle cx="28" cy="58" r="3.5" fill={ink} />
+            <path d="M14 96 C 40 90, 80 90, 106 96" fill="none" stroke="#fbf6ea" stroke-width="7" />
+            <path d="M14 96 C 40 90, 80 90, 106 96" fill="none" stroke-width="1.5" />
+          </>
+        )}
+        {p.name === 'Rasagola' && (
+          <>
+            <path d="M20 64 C 24 100, 96 100, 100 64 Z" fill="#23407a" />
+            <path d="M30 80 l6 6 l6 -6 l6 6 l6 -6 l6 6 l6 -6 l6 6 l6 -6 l6 6" fill="none" stroke="#fbf6ea" stroke-width="2.5" />
+            <ellipse cx="60" cy="64" rx="40" ry="10" fill="#f0b429" />
+            <circle cx="44" cy="56" r="13" fill="#fff" />
+            <circle cx="72" cy="54" r="13" fill="#fff" />
+            <circle cx="58" cy="64" r="12" fill="#fff" />
+          </>
+        )}
+        {p.name === 'Enduri pitha' && (
+          <>
+            <path d="M14 70 C 30 34, 90 30, 108 50 C 96 84, 40 96, 14 70 Z" fill="#2f6b3a" />
+            <path d="M18 68 C 50 58, 80 52, 104 50" fill="none" stroke="#a8c94a" stroke-width="3" />
+            <path d="M36 72 C 44 58, 76 54, 86 64 C 80 78, 48 84, 36 72 Z" fill="#fbf6ea" />
+            <path d="M50 68 q 10 -6 22 -2" fill="none" stroke="#c8321f" stroke-width="3" />
+          </>
+        )}
+        {p.name === 'Mahaprasad' && (
+          <>
+            <ellipse cx="60" cy="72" rx="36" ry="30" fill="#b5552e" />
+            <path d="M28 70 C 44 82, 76 82, 92 70" fill="none" />
+            <path d="M32 84 l6 -5 l6 5 l6 -5 l6 5 l6 -5 l6 5 l6 -5 l6 5 l6 -5" fill="none" stroke="#f0b429" stroke-width="2.5" />
+            <rect x="40" y="34" width="40" height="12" fill="#8c3a1e" />
+            <ellipse cx="60" cy="34" rx="24" ry="6" fill="#17130f" />
+            <path d="M24 18 l4 6 l4 -6 M88 18 l4 6 l4 -6" fill="none" stroke="#c8321f" />
+          </>
+        )}
+      </svg>
+      <figcaption>{p.name}</figcaption>
+    </figure>
+  ))}
+</div>
+
+<script>
+  // Unfold when the strip comes into view. Without JavaScript, or with reduced motion, it is simply open.
+  const strips = [...document.querySelectorAll<HTMLElement>('.frieze')];
+  const open = (s: HTMLElement) => {
+    if (!s.classList.contains('folded')) return;
+    s.classList.remove('folded');
+    s.classList.add('unfolding');
+  };
+  const inView = (s: HTMLElement) => {
+    const r = s.getBoundingClientRect();
+    return r.top < innerHeight * 0.9 && r.bottom > 0;
+  };
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    strips.forEach((s) => s.classList.add('folded'));
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            open(e.target as HTMLElement);
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { threshold: 0.12 },
+    );
+    strips.forEach((s) => io.observe(s));
+    // A backup, so a strip can never stay shut: check on scroll, and open anything already in view.
+    const check = () => strips.forEach((s) => inView(s) && open(s));
+    addEventListener('scroll', check, { passive: true });
+    setTimeout(check, 600);
+  }
+</script>
