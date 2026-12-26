@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { author } from '../data/author';
 
 interface Props {
   title?: string;
@@ -27,6 +28,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={author.name} />
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content={themeColor} />
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -74,6 +76,11 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     </main>
     <footer class="site-footer">
       <div class="wrap">
+      <p class="footer-note">
+        A personal travel project by <a href={author.website} rel="me">{author.name}</a>. My own travels and opinions,
+        nothing sponsored. Feedback is welcome: <a href={`mailto:${author.email}?subject=Odisha%20guide`}>email me</a>
+        or find me on <a href={author.linkedin} rel="me">LinkedIn</a>.
+      </p>
       <p>
         Population and language figures: Census of India 2011.
         <br />

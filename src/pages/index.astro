@@ -6,6 +6,7 @@ import Faq from '../components/Faq.astro';
 import { faqLd, homeFaq } from '../data/faq';
 import { divisions, districts, districtsIn } from '../data/districts';
 import { placeNamed } from '../data/places';
+import { author } from '../data/author';
 import PaperScene from '../components/PaperScene.astro';
 
 const facts = [
@@ -44,6 +45,7 @@ const starters = await Promise.all(
         url: Astro.site?.href,
         inLanguage: 'en',
         about: { '@type': 'State', name: 'Odisha' },
+        author: { '@type': 'Person', name: author.name, url: author.website, sameAs: [author.github, author.linkedin] },
       },
       {
         '@type': 'State',
@@ -221,6 +223,33 @@ const starters = await Promise.all(
       </div>
     </section>
   </div>
+
+  <section class="section maker" id="why" aria-labelledby="why-title">
+    <header class="section-head">
+      <span class="eyebrow">About this guide</span>
+      <h2 id="why-title" class="section-title">Why I made this</h2>
+    </header>
+    <div class="maker-text">
+      <p class="maker-lead">
+        Odisha is my home state. I build websites for a living and I love to travel, so this guide is where the two
+        meet.
+      </p>
+      <p>
+        It is a personal project, written from my own travels and reading, and the opinions in it are my own. Nothing
+        here is sponsored, no place has paid to be listed, and there are no affiliate links.
+      </p>
+      <p>
+        If something is wrong or missing, if you know a place I should add, or if you just want to say hello, I would be
+        glad to hear from you. Feedback is always welcome.
+      </p>
+      <ul class="maker-links">
+        <li><a href={`mailto:${author.email}?subject=Odisha%20guide`}>Email me</a></li>
+        <li><a href={author.linkedin} rel="me">LinkedIn</a></li>
+        <li><a href={author.website} rel="me">My other work</a></li>
+      </ul>
+      <p class="maker-sign">{author.name}</p>
+    </div>
+  </section>
 
   <div class="section home-faq">
     <Faq items={homeFaq} title="Quick answers about Odisha" />

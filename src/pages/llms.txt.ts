@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import { districts, divisions, districtsIn } from '../data/districts';
 import { homeFaq } from '../data/faq';
 import { foodGroups } from '../data/food';
+import { author } from '../data/author';
 
 // A plain text summary of the whole guide, following the llms.txt convention, so
 // AI assistants can read what the site covers in one request.
@@ -14,6 +15,8 @@ export const GET: APIRoute = async ({ site }) => {
     '# Odisha, district by district',
     '',
     '> A travel guide to all 30 districts of Odisha, a state on the east coast of India: the places worth visiting in each district, their history, the best time to go and how to get there.',
+    '',
+    `A personal, independent travel project by ${author.name} (${author.website}): written from personal travels and reading, with personal opinions. Nothing is sponsored and there are no affiliate links.`,
     '',
     '## Odisha in brief',
     '',
