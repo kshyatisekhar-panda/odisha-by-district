@@ -1060,14 +1060,33 @@ html[data-lang='or'] .hero-map-hint { font-size: 14px; }
 .route-stop { transform-box: fill-box; }
 .route-stop circle { transform-box: fill-box; transform-origin: center; animation: stop-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) backwards; animation-delay: calc(0.6s + var(--i) * 0.6s); }
 @keyframes stop-pop { from { transform: scale(0); } }
-.travellers { animation: travellers-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s backwards; }
-@keyframes travellers-in { from { opacity: 0; transform: translateX(40px); } }
-.traveller-a { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 1.6s ease-in-out 1.1s 2; }
-@keyframes sway { 50% { transform: rotate(-2.5deg); } }
+.travellers { animation: travellers-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s backwards; }
+@keyframes travellers-in { from { opacity: 0; transform: translateX(60px); } }
+
+/* The travellers' idle life: every part on its own slow loop, so it never looks mechanical. */
+.person g, .person path { transform-box: fill-box; }
+.point-arm { transform-origin: 100% 100%; animation: point 6s ease-in-out 1.4s infinite; }
+@keyframes point { 0%, 100% { transform: rotate(0deg); } 45% { transform: rotate(9deg); } 60% { transform: rotate(-3deg); } }
+.head-a { transform-origin: 50% 100%; animation: nod 6s ease-in-out 1.4s infinite; }
+@keyframes nod { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(3deg); } }
+.ponytail { transform-origin: 0% 0%; animation: swing 3.2s ease-in-out infinite; }
+@keyframes swing { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(6deg); } }
+.scarf { transform-origin: 50% 0%; animation: flutter-scarf 3.8s ease-in-out infinite; }
+@keyframes flutter-scarf { 0%, 100% { transform: rotate(-2deg) skewX(-2deg); } 50% { transform: rotate(3deg) skewX(3deg); } }
+.breathe { transform-origin: 50% 100%; animation: breathe 4.2s ease-in-out infinite; }
+.person-b .breathe { animation-duration: 4.8s; animation-delay: -1.5s; }
+@keyframes breathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.018); } }
+.blink { transform-origin: 50% 50%; animation: blink 5.2s linear infinite; }
+.blink-b { animation-duration: 6.6s; animation-delay: -2s; }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+.head-b { transform-origin: 40% 100%; animation: look-up 7s ease-in-out 2s infinite; }
+@keyframes look-up { 0%, 45%, 85%, 100% { transform: rotate(0deg); } 55%, 75% { transform: rotate(-12deg) translateY(-1px); } }
+.paper-map { transform-origin: 70% 50%; animation: rustle 2.6s ease-in-out infinite; }
+@keyframes rustle { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-2.5deg); } }
 .route-key { display: block; margin-top: var(--s-1); opacity: 0.85; }
 @media (prefers-reduced-motion: reduce) {
   .route-reveal { animation: none; stroke-dashoffset: 0; }
-  .route-stop circle, .travellers, .traveller-a { animation: none; }
+  .route-stop circle, .travellers, .person *, .person g { animation: none !important; }
 }
 
 /* ---------------------------------------------------------------
