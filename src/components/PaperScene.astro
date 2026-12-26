@@ -1,0 +1,112 @@
+---
+// A paper pop-up scene, seen from the side like an opened pop-up book: the curved
+// tower of an Odia temple and green hills at the back, a banana leaf in the middle,
+// and dishes at the front. The layers rise into place when the scene appears, then
+// shift by different amounts as the pointer moves, which gives the paper its depth.
+---
+
+<div class="popup" data-popup>
+  <svg viewBox="0 0 600 400" role="img" aria-labelledby="popup-title">
+    <title id="popup-title">Paper pop-up of an Odia meal: pakhala in a brass bowl, a clay pot, rasagola and chhena poda on a banana leaf, with a temple tower and hills behind</title>
+    <defs>
+      <filter id="lift" x="-10%" y="-10%" width="120%" height="130%">
+        <feDropShadow dx="0" dy="3" stdDeviation="1.6" flood-color="#10241b" flood-opacity="0.28"></feDropShadow>
+      </filter>
+    </defs>
+
+    <!-- Back: sun and hills -->
+    <g class="layer" data-depth="0.15" style="--n: 0">
+      <circle cx="455" cy="120" r="62" fill="#ee9a72" filter="url(#lift)"></circle>
+      <path d="M0 270 C 80 200, 150 210, 220 245 C 300 190, 400 180, 480 235 C 530 205, 570 205, 600 220 V 400 H 0 Z" fill="#a9d3c6" filter="url(#lift)"></path>
+    </g>
+
+    <!-- A curved temple tower, the rekha deula of Odia temples -->
+    <g class="layer" data-depth="0.3" style="--n: 1">
+      <g filter="url(#lift)">
+        <path d="M150 268 V 150 C 150 112, 168 86, 186 74 C 204 86, 222 112, 222 150 V 268 Z" fill="#e7a58c"></path>
+        <path d="M160 268 V 156 M174 268 V 150 M198 268 V 150 M212 268 V 156" stroke="#c97b62" stroke-width="2"></path>
+        <ellipse cx="186" cy="72" rx="20" ry="7" fill="#c97b62"></ellipse>
+        <path d="M186 64 V 44" stroke="#8c2f1d" stroke-width="2.5"></path>
+        <path d="M186 44 L 202 50 L 186 56 Z" fill="#b4432a"></path>
+        <rect x="134" y="262" width="104" height="14" fill="#c97b62"></rect>
+      </g>
+      <path d="M0 300 C 120 262, 240 268, 340 290 C 440 268, 520 266, 600 282 V 400 H 0 Z" fill="#6fb39e" filter="url(#lift)"></path>
+    </g>
+
+    <!-- Middle: the banana leaf -->
+    <g class="layer" data-depth="0.6" style="--n: 2">
+      <g filter="url(#lift)">
+        <path d="M40 330 C 140 296, 460 290, 566 318 C 470 352, 140 360, 40 330 Z" fill="#1d6b45"></path>
+        <path d="M58 328 C 160 302, 450 298, 548 318 C 450 344, 160 350, 58 328 Z" fill="#2f8a57"></path>
+        <path d="M50 330 C 220 316, 400 312, 556 318" stroke="#9fd4b0" stroke-width="2.5" fill="none" stroke-linecap="round"></path>
+      </g>
+    </g>
+
+    <!-- Front: the dishes -->
+    <g class="layer" data-depth="1" style="--n: 3">
+      <!-- clay pot -->
+      <g filter="url(#lift)">
+        <path d="M96 318 C 70 300, 70 250, 104 236 L 104 226 H 152 V 236 C 186 250, 186 300, 160 318 Z" fill="#b4552e"></path>
+        <rect x="100" y="220" width="56" height="10" rx="2" fill="#8c3a1e"></rect>
+        <path d="M86 280 C 110 292, 146 292, 170 280" stroke="#f8c4a6" stroke-width="2.5" fill="none" stroke-dasharray="5 5"></path>
+      </g>
+      <!-- brass bowl of pakhala -->
+      <g filter="url(#lift)">
+        <path d="M222 286 C 228 330, 342 330, 348 286 Z" fill="#c9952f"></path>
+        <ellipse cx="285" cy="286" rx="63" ry="13" fill="#e2b553"></ellipse>
+        <ellipse cx="285" cy="287" rx="54" ry="9" fill="#f3f4ee"></ellipse>
+        <path d="M262 286 h7 M280 289 h7 M298 285 h7" stroke="#d9dccf" stroke-width="2.5" stroke-linecap="round"></path>
+        <circle cx="326" cy="278" r="10" fill="#b9d36a"></circle>
+        <path d="M326 270 V 286 M318 278 H 334" stroke="#e8f2c0" stroke-width="1.5"></path>
+      </g>
+      <!-- rasagola -->
+      <g filter="url(#lift)">
+        <path d="M378 296 C 382 328, 452 328, 456 296 Z" fill="#ffffff"></path>
+        <path d="M384 308 C 404 318, 430 318, 450 308" stroke="#4338ca" stroke-width="2.5" fill="none"></path>
+        <circle cx="402" cy="290" r="11" fill="#fffaf2"></circle>
+        <circle cx="426" cy="288" r="11" fill="#fffaf2"></circle>
+        <circle cx="414" cy="298" r="10" fill="#ffffff"></circle>
+      </g>
+      <!-- chhena poda, a slice with its caramel crust -->
+      <g filter="url(#lift)">
+        <path d="M482 312 L 548 300 L 548 318 L 482 330 Z" fill="#f2d6a2"></path>
+        <path d="M482 312 L 548 300 L 532 292 L 470 304 Z" fill="#8c4a1e"></path>
+        <path d="M470 304 L 482 312 L 482 330 L 470 322 Z" fill="#a85a26"></path>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<script>
+  // Pointer parallax: each layer moves by its own depth, so the paper reads as stacked.
+  const scenes = document.querySelectorAll<HTMLElement>('[data-popup]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  scenes.forEach((scene) => {
+    const layers = [...scene.querySelectorAll<SVGGElement>('.layer')];
+    // Rise into place once the scene is on screen.
+    const rise = () => scene.classList.add('up');
+    if (still || !('IntersectionObserver' in window)) rise();
+    else {
+      scene.classList.add('armed');
+      const io = new IntersectionObserver((es) => es.some((e) => e.isIntersecting) && (rise(), io.disconnect()), { threshold: 0.2 });
+      io.observe(scene);
+      setTimeout(() => {
+        const r = scene.getBoundingClientRect();
+        if (r.top < innerHeight && r.bottom > 0) rise();
+      }, 800);
+    }
+    if (still) return;
+    const host = scene.parentElement ?? scene;
+    host.addEventListener('pointermove', (e) => {
+      const r = scene.getBoundingClientRect();
+      const x = (e.clientX - (r.left + r.width / 2)) / r.width;
+      const y = (e.clientY - (r.top + r.height / 2)) / r.height;
+      for (const l of layers) {
+        const d = Number(l.dataset.depth);
+        l.style.setProperty('--px', `${(-x * 18 * d).toFixed(1)}px`);
+        l.style.setProperty('--py', `${(-y * 10 * d).toFixed(1)}px`);
+      }
+    });
+    host.addEventListener('pointerleave', () => layers.forEach((l) => (l.style.setProperty('--px', '0px'), l.style.setProperty('--py', '0px'))));
+  });
+</script>

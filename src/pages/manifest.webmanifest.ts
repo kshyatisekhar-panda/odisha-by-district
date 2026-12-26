@@ -11,8 +11,8 @@ export const GET: APIRoute = () =>
       start_url: '/',
       scope: '/',
       display: 'standalone',
-      background_color: '#fbf6ea',
-      theme_color: '#c8321f',
+      background_color: '#f7f2e8',
+      theme_color: '#8c2f1d',
       categories: ['travel', 'education'],
       icons: [
         { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
