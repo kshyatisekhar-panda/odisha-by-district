@@ -6,11 +6,14 @@ interface Props {
   description: string;
   /** Colour of the top of the page: 'home', or a division id. */
   tone?: string;
+  /** Structured data for search engines. */
+  jsonLd?: object;
 }
 
-const { title, description, tone = 'home' } = Astro.props;
+const { title, description, tone = 'home', jsonLd } = Astro.props;
 const site = 'Odisha, district by district';
-const fullTitle = title ? `${title}, ${site}` : site;
+const fullTitle = title ?? site;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 ---
 
 <!doctype html>
@@ -20,6 +23,9 @@ const fullTitle = title ? `${title}, ${site}` : site;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -30,6 +36,7 @@ const fullTitle = title ? `${title}, ${site}` : site;
       href="https://fonts.googleapis.com/css2?family=Noto+Serif+Oriya:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Public+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body class={tone}>
     <header class="site-header">

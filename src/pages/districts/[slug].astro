@@ -13,56 +13,109 @@ const division = divisionOf(district.division);
 const entry = await getEntry('districts', district.slug);
 const content = entry ? await render(entry) : null;
 const others = districtsIn(district.division).filter((d) => d.slug !== district.slug);
+
+// The contents list: every section, with the places nested under "Places to visit".
+const headings = content?.headings.filter((h) => h.depth === 2 || h.depth === 3) ?? [];
+const places = headings.filter((h) => h.depth === 3).map((h) => h.text);
+
+const description =
+  entry?.data.intro ?? `${district.name} district in the ${division.name} of Odisha, India: places to visit, history and when to go.`;
+
+const page = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'TouristDestination',
+      name: `${district.name} district, Odisha`,
+      description,
+      url: page,
+      containedInPlace: { '@type': 'State', name: 'Odisha', containedInPlace: { '@type': 'Country', name: 'India' } },
+      includesAttraction: places.map((name) => ({ '@type': 'TouristAttraction', name })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Odisha', item: Astro.site?.href },
+        { '@type': 'ListItem', position: 2, name: district.name, item: page },
+      ],
+    },
+  ],
+};
 ---
 
 <Base
   tone={district.division}
-  title={district.name}
-  description={entry?.data.intro ?? `${district.name} district in ${division.name}, Odisha. Places to visit, history and when to go.`}
+  title={`${district.name} district, Odisha: places to visit and history`}
+  description={description}
+  jsonLd={jsonLd}
 >
   <article class:list={['district-page', district.division]}>
     <div class="band district-band">
-    <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="/">Odisha</a>
-      <span aria-hidden="true">/</span>
-      <a href={`/#${division.id}`}>{division.name}</a>
-    </nav>
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Odisha</a>
+        <span aria-hidden="true">/</span>
+        <a href={`/#${division.id}`}>{division.name}</a>
+      </nav>
 
-    <div class="district-head">
-      <div>
-        <h1>{district.name}</h1>
-        {entry && <p class="lede">{entry.data.intro}</p>}
-        <dl class="facts">
-          <div>
-            <dt>Headquarters</dt>
-            <dd>{district.headquarters}</dd>
-          </div>
-          <div>
-            <dt>Division</dt>
-            <dd>{division.name}</dd>
-          </div>
-          {entry?.data.bestTime && (
+      <div class="district-head">
+        <div>
+          <h1>{district.name}</h1>
+          {entry && <p class="lede">{entry.data.intro}</p>}
+          <dl class="facts">
             <div>
-              <dt>Best time to go</dt>
-              <dd>{entry.data.bestTime}</dd>
+              <dt>Headquarters</dt>
+              <dd>{district.headquarters}</dd>
             </div>
-          )}
-          {entry?.data.gettingThere && (
             <div>
-              <dt>Getting there</dt>
-              <dd>{entry.data.gettingThere}</dd>
+              <dt>Division</dt>
+              <dd>{division.name}</dd>
             </div>
-          )}
-        </dl>
+          </dl>
+        </div>
+        <OdishaMap focus={district.slug} labels={false} class="locator" />
       </div>
-      <OdishaMap focus={district.slug} labels={false} class="locator" />
-    </div>
     </div>
     <div class="band ikat" aria-hidden="true"></div>
 
     {content ? (
-      <div class="prose">
-        <content.Content />
+      <div class="district-body">
+        <aside class="toc" aria-label="On this page">
+          <p class="toc-title">On this page</p>
+          <ol>
+            {entry?.data.bestTime && <li><a href="#plan">Plan your visit</a></li>}
+            {headings.map((h) => (
+              <li class={`depth-${h.depth}`}>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ol>
+        </aside>
+
+        <div class="district-main">
+          {(entry?.data.bestTime || entry?.data.gettingThere) && (
+            <section class="plan" id="plan">
+              <h2>Plan your visit</h2>
+              <dl>
+                {entry?.data.bestTime && (
+                  <div>
+                    <dt>Best time to go</dt>
+                    <dd>{entry.data.bestTime}</dd>
+                  </div>
+                )}
+                {entry?.data.gettingThere && (
+                  <div>
+                    <dt>Getting there</dt>
+                    <dd>{entry.data.gettingThere}</dd>
+                  </div>
+                )}
+              </dl>
+            </section>
+          )}
+          <div class="prose">
+            <content.Content />
+          </div>
+        </div>
       </div>
     ) : (
       <p class="pending">The guide to {district.name} is still being written.</p>

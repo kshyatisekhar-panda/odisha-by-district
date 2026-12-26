@@ -1,10 +1,8 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import OdishaMap from '../components/OdishaMap.astro';
 import { divisions, districtsIn } from '../data/districts';
 
-const written = new Set((await getCollection('districts')).map((e) => e.id));
 
 const facts = [
   { label: 'Capital', value: 'Bhubaneswar' },
@@ -16,7 +14,16 @@ const facts = [
 ];
 ---
 
-<Base description="A guide to Odisha and all 30 of its districts: where the state is, its language, and the places worth visiting in every district.">
+<Base
+  title="Odisha, district by district: a travel guide to all 30 districts"
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Odisha, district by district',
+    url: Astro.site?.href,
+    about: { '@type': 'State', name: 'Odisha', containedInPlace: { '@type': 'Country', name: 'India' } },
+  }}
+  description="A guide to Odisha and all 30 of its districts: where the state is, its language, and the places worth visiting in every district.">
   <div class="band hero-band">
   <section class="hero">
     <p class="native" lang="or">ଓଡ଼ିଶା</p>
@@ -116,7 +123,6 @@ const facts = [
               <a href={`/districts/${d.slug}/`}>
                 <span class="name">{d.name}</span>
                 {d.headquarters !== d.name && <span class="hq">{d.headquarters}</span>}
-                {written.has(d.slug) && <span class="written" title="Guide written">Guide</span>}
               </a>
             </li>
           ))}
