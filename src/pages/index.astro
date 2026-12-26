@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import OdishaMap from '../components/OdishaMap.astro';
+import Search from '../components/Search.astro';
 import Faq from '../components/Faq.astro';
 import { faqLd, homeFaq } from '../data/faq';
 import { divisions, districts, districtsIn } from '../data/districts';
-
+import { placeNamed } from '../data/places';
 
 const facts = [
   { label: 'Capital', value: 'Bhubaneswar' },
@@ -14,10 +15,25 @@ const facts = [
   { label: 'Population', value: '4.2 crore', note: '2011 census' },
   { label: 'State since', value: '1 April 1936' },
 ];
+
+// A first trip: well known places spread across the state, each linked to its spot on the district page.
+const starters = await Promise.all(
+  [
+    { d: 'puri', p: 'Konark Sun Temple', kind: 'Temple', line: 'A 13th century temple built as a giant stone chariot.' },
+    { d: 'khordha', p: 'Old Bhubaneswar temples', kind: 'Temples', line: 'Hundreds of medieval temples in the state capital.' },
+    { d: 'puri', p: 'Satapada and Chilika Lake', kind: 'Lagoon', line: 'Go out by boat on India’s largest coastal lagoon to look for dolphins.' },
+    { d: 'kendrapara', p: 'Bhitarkanika National Park', kind: 'Wildlife', line: 'Mangrove creeks full of saltwater crocodiles.' },
+    { d: 'mayurbhanj', p: 'Similipal National Park', kind: 'Forest', line: 'Sal forest, waterfalls and tigers in the far north.' },
+    { d: 'koraput', p: 'Deomali', kind: 'Mountain', line: 'The highest peak in Odisha, above the coffee hills.' },
+    { d: 'sambalpur', p: 'Hirakud Dam', kind: 'River', line: 'One of the longest earthen dams in the world.' },
+    { d: 'kandhamal', p: 'Daringbadi', kind: 'Hill station', line: 'Pine forests and winter frost in the central hills.' },
+  ].map(async (s) => ({ ...s, place: await placeNamed(s.d, s.p) })),
+);
 ---
 
 <Base
   title="Odisha, district by district: a travel guide to all 30 districts"
+  description="A guide to Odisha and all 30 of its districts: where the state is, its language, and the places worth visiting in every district."
   jsonLd={{
     '@context': 'https://schema.org',
     '@graph': [
@@ -43,42 +59,119 @@ const facts = [
       faqLd(homeFaq),
     ],
   }}
-  description="A guide to Odisha and all 30 of its districts: where the state is, its language, and the places worth visiting in every district.">
+>
+  <!-- First screen: what this is, a way in, and the map you can click straight away. -->
   <div class="band hero-band">
-  <section class="hero">
-    <p class="native" lang="or">ଓଡ଼ିଶା</p>
-    <h1>Odisha, district by district</h1>
-    <p class="lede">
-      A state on the east coast of India, between the Eastern Ghats and the Bay of Bengal. This is a guide to all 30 of
-      its districts: the places worth visiting, their history, and when to go.
-    </p>
-  </section>
-
-  <dl class="facts-strip">
-    {facts.map((f) => (
-      <div>
-        <dt>{f.label}</dt>
-        <dd>
-          {f.value}
-          {f.note && <span>{f.note}</span>}
-        </dd>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="native" lang="or">ଓଡ଼ିଶା</p>
+        <h1>Odisha, district by district</h1>
+        <p class="lede">
+          A state on the east coast of India, between the Eastern Ghats and the Bay of Bengal. Find the places worth
+          visiting in each of its 30 districts, their history, and when to go.
+        </p>
+        <Search />
+        <ul class="hero-divisions" aria-label="Browse by division">
+          {divisions.map((v) => (
+            <li>
+              <a href={`#${v.id}`} class={v.id}>
+                <span aria-hidden="true" class="dot"></span>
+                {v.name}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
-    ))}
-  </dl>
+      <div class="hero-map">
+        <OdishaMap variant="stamp" />
+        <p class="hero-map-hint">Choose a district on the map</p>
+      </div>
+    </section>
+
+    <dl class="facts-strip">
+      {facts.map((f) => (
+        <div>
+          <dt>{f.label}</dt>
+          <dd>
+            {f.value}
+            {f.note && <span>{f.note}</span>}
+          </dd>
+        </div>
+      ))}
+    </dl>
   </div>
   <div class="band ikat" aria-hidden="true"></div>
 
-  <section class="about">
-    <h2 class="section-title"><span class="eyebrow">Where it is</span>About the state</h2>
+  <section class="section starters" id="start" aria-labelledby="starters-title">
+    <header class="section-head">
+      <span class="eyebrow">First time in Odisha</span>
+      <h2 id="starters-title" class="section-title">Places to start</h2>
+      <p>Eight places that show how different the state is, from temples to tiger forest.</p>
+    </header>
+    <ol class="starter-grid">
+      {starters.map((s) => (
+        <li class={s.place.district.division}>
+          <a href={s.place.href}>
+            <span class="starter-kind">{s.kind}</span>
+            <span class="starter-name">{s.p}</span>
+            <span class="starter-line">{s.line}</span>
+            <span class="starter-district">{s.place.district.name}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section" id="browse" aria-labelledby="divisions-title">
+    <header class="section-head">
+      <span class="eyebrow">All 30 districts</span>
+      <h2 id="divisions-title" class="section-title">Browse by division</h2>
+      <p>The state groups its districts into three revenue divisions, each run from a different city.</p>
+    </header>
+    <div class="divisions">
+      {divisions.map((v) => (
+        <section class:list={['division', v.id]} id={v.id} aria-labelledby={`${v.id}-title`}>
+          <div class="division-top">
+            <div>
+              <h3 id={`${v.id}-title`}>{v.name}</h3>
+              <p class="division-meta">
+                {districtsIn(v.id).length} districts, seat at {v.seat}
+              </p>
+            </div>
+            <OdishaMap division={v.id} labels={false} class="division-map" />
+          </div>
+          <ul class="district-list">
+            {districtsIn(v.id).map((d) => (
+              <li>
+                <a href={`/districts/${d.slug}/`}>
+                  <span class="name">{d.name}</span>
+                  {d.headquarters !== d.name && <span class="hq">{d.headquarters}</span>}
+                  <span class="arrow" aria-hidden="true">
+                    <svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section class="section about" id="about" aria-labelledby="about-title">
+    <header class="section-head">
+      <span class="eyebrow">Where it is</span>
+      <h2 id="about-title" class="section-title">About the state</h2>
+    </header>
     <div class="about-text">
       <p>
         Odisha lies on the eastern coast of India. It borders West Bengal to the north east, Jharkhand to the north,
         Chhattisgarh to the west and Andhra Pradesh to the south, with the Bay of Bengal along its whole eastern edge.
       </p>
       <p>
-        The capital is <strong>Bhubaneswar</strong>, often called the temple city. Cuttack, the older capital on the Mahanadi, is still
-        home to the High Court. Puri, on the coast, is one of the holiest places in India and the home of the Jagannath
-        temple.
+        The capital is <strong>Bhubaneswar</strong>, often called the temple city. Cuttack, the older capital on the
+        Mahanadi, is still home to the High Court. Puri, on the coast, is one of the holiest places in India and the home
+        of the Jagannath temple.
       </p>
       <p>
         On 1 April 1936 Odisha became the first Indian state formed on the basis of language. The day is celebrated
@@ -92,65 +185,28 @@ const facts = [
     </div>
   </section>
 
-  <section class="map-section" aria-label="Map of the districts">
-    <div class="map-head">
-      <h2 class="section-title"><span class="eyebrow">Explore</span>The 30 districts</h2>
-      <p>Grouped into three revenue divisions. Choose a district to open its page.</p>
-    </div>
-    <OdishaMap />
-    <ul class="legend">
-      {divisions.map((v) => (
-        <li class={v.id}>
-          <span class="swatch" aria-hidden="true" />
-          {v.name}
-        </li>
-      ))}
-    </ul>
-  </section>
-
   <div class="band language-band">
-  <section class="language">
-    <div class="script" lang="or" aria-hidden="true">
-      <span>ଓଡ଼ିଆ</span>
-    </div>
-    <div>
-      <h2 class="section-title"><span class="eyebrow">Odia</span>The language</h2>
-      <p>
-        Odia is the official language of the state and the mother tongue of most people who live here, about 3.7 crore
-        speakers in the 2011 census. In 2014 it became the sixth Indian language to be declared classical, in
-        recognition of a written literature that goes back more than a thousand years.
-      </p>
-      <p>
-        The Odia script is easy to recognise by its rounded letters. They are usually traced to the old practice of
-        writing on palm leaves with an iron stylus, where long straight lines would split the leaf.
-      </p>
-    </div>
-  </section>
+    <section class="language" aria-labelledby="language-title">
+      <div class="script" lang="or" aria-hidden="true">
+        <span>ଓଡ଼ିଆ</span>
+      </div>
+      <div>
+        <span class="eyebrow">Odia</span>
+        <h2 id="language-title" class="section-title">The language</h2>
+        <p>
+          Odia is the official language of the state and the mother tongue of most people who live here, about 3.7 crore
+          speakers in the 2011 census. In 2014 it became the sixth Indian language to be declared classical, in
+          recognition of a written literature that goes back more than a thousand years.
+        </p>
+        <p>
+          The Odia script is easy to recognise by its rounded letters. They are usually traced to the old practice of
+          writing on palm leaves with an iron stylus, where long straight lines would split the leaf.
+        </p>
+      </div>
+    </section>
   </div>
 
-  <section class="divisions">
-    {divisions.map((v) => (
-      <section class:list={['division', v.id]} id={v.id}>
-        <div class="division-top">
-          <h2>{v.name}</h2>
-          <p class="division-meta">
-            {districtsIn(v.id).length} districts, seat at {v.seat}
-          </p>
-        </div>
-        <ul class="district-list">
-          {districtsIn(v.id).map((d) => (
-            <li>
-              <a href={`/districts/${d.slug}/`}>
-                <span class="name">{d.name}</span>
-                {d.headquarters !== d.name && <span class="hq">{d.headquarters}</span>}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))}
-  </section>
-  <div class="home-faq">
+  <div class="section home-faq">
     <Faq items={homeFaq} title="Quick answers about Odisha" />
   </div>
 </Base>

@@ -16,6 +16,9 @@ const division = divisionOf(district.division);
 const entry = await getEntry('districts', district.slug);
 const content = entry ? await render(entry) : null;
 const others = districtsIn(district.division).filter((d) => d.slug !== district.slug);
+const at = districts.findIndex((d) => d.slug === district.slug);
+const prev = districts[(at - 1 + districts.length) % districts.length];
+const next = districts[(at + 1) % districts.length];
 
 // The contents list: every section, with the places nested under "Places to visit".
 const headings = content?.headings.filter((h) => h.depth === 2 || h.depth === 3) ?? [];
@@ -146,6 +149,17 @@ const jsonLd = {
       // On phones, fold the contents list away so the guide starts straight after the header.
       if (matchMedia('(max-width: 860px)').matches) document.querySelector('.toc')?.removeAttribute('open');
     </script>
+
+    <nav class="pager" aria-label="Previous and next district">
+      <a href={`/districts/${prev.slug}/`} class:list={['pager-link', prev.division]} rel="prev">
+        <span class="pager-dir">Previous district</span>
+        <span class="pager-name">{prev.name}</span>
+      </a>
+      <a href={`/districts/${next.slug}/`} class:list={['pager-link', 'pager-next', next.division]} rel="next">
+        <span class="pager-dir">Next district</span>
+        <span class="pager-name">{next.name}</span>
+      </a>
+    </nav>
 
     <aside class="more">
       <h2>More in the {division.name}</h2>

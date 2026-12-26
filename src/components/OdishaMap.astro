@@ -1,43 +1,73 @@
 ---
 import map from '../data/map.json';
-import { districts } from '../data/districts';
+import { districts, type DivisionId } from '../data/districts';
 
 interface Props {
   /** Slug of a district to highlight. The others are drawn quietly. */
   focus?: string;
+  /** A division to highlight. Its districts are coloured, the rest are quiet. */
+  division?: DivisionId;
   /** Show district names on the map. */
   labels?: boolean;
+  /** Show the neighbouring states and the sea around the map. */
+  neighbours?: boolean;
+  /** 'colour' uses the division colours, 'stamp' draws the map in cream for a dark background. */
+  variant?: 'colour' | 'stamp';
   class?: string;
 }
 
-const { focus, labels = true, class: className } = Astro.props;
+const {
+  focus,
+  division,
+  labels = true,
+  neighbours = labels,
+  variant = 'colour',
+  class: className,
+} = Astro.props;
 const shapes = map.districts as Record<string, { d: string; x: number; y: number }>;
+const titleId = `map-title-${focus ?? division ?? variant}`;
 
 // A few labels sit better slightly off their centroid, where a district is
 // narrow or its neighbours are small.
 const nudge: Record<string, [number, number]> = {
-  jagatsinghpur: [4, 4],
   khordha: [-6, 0],
-  kendrapara: [4, 0],
+  deogarh: [6, -4],
+  bargarh: [12, 0],
+  nuapada: [6, 0],
+  nabarangpur: [10, 0],
+  kendrapara: [-10, 0],
+  jagatsinghpur: [-16, 2],
+  balasore: [-8, 0],
+  sambalpur: [-6, 0],
 };
+
+const title = focus
+  ? `Map of Odisha with ${districts.find((d) => d.slug === focus)?.name} highlighted`
+  : division
+    ? `Map of Odisha with the ${division} division highlighted`
+    : 'Map of the 30 districts of Odisha';
 ---
 
 <svg
-  class:list={['odisha-map', className, { 'has-focus': focus }]}
+  class:list={['odisha-map', `map-${variant}`, className, { 'has-focus': focus || division }]}
   viewBox={`0 0 ${map.width} ${map.height}`}
   role="img"
-  aria-labelledby="map-title"
+  aria-labelledby={titleId}
 >
-  <title id="map-title">{focus ? `Map of Odisha with ${districts.find((d) => d.slug === focus)?.name} highlighted` : 'Map of the 30 districts of Odisha, coloured by division'}</title>
+  <title id={titleId}>{title}</title>
   {districts.map((d) => (
-    <a href={`/districts/${d.slug}/`} class:list={['district', d.division, { focus: d.slug === focus }]}>
+    <a
+      href={`/districts/${d.slug}/`}
+      class:list={['district', d.division, { focus: d.slug === focus || d.division === division }]}
+      data-slug={d.slug}
+    >
       <title>{d.name}</title>
       <path d={shapes[d.boundary].d} />
     </a>
   ))}
-  {labels && (
+  {neighbours && (
     <g class="neighbours" aria-hidden="true">
-      <text x="545" y="26">Jharkhand</text>
+      <text x="500" y="26">Jharkhand</text>
       <text x="790" y="26" class="end">West Bengal</text>
       <text x="20" y="150" class="start">Chhattisgarh</text>
       <text x="340" y="610">Andhra Pradesh</text>
@@ -49,7 +79,7 @@ const nudge: Record<string, [number, number]> = {
       {districts.map((d) => {
         const s = shapes[d.boundary];
         const [dx, dy] = nudge[d.slug] ?? [0, 0];
-        return <text x={s.x + dx} y={s.y + dy} class:list={{ focus: d.slug === focus }}>{d.name}</text>;
+        return <text x={s.x + dx} y={s.y + dy}>{d.name}</text>;
       })}
     </g>
   )}

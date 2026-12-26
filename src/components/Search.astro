@@ -1,0 +1,167 @@
+---
+import { districts, divisionOf } from '../data/districts';
+import { getPlaces } from '../data/places';
+
+// A search box that finds districts and places as you type. The list of
+// everything it can find is built at build time and sent with the page.
+const places = await getPlaces();
+
+// Other spellings people often type.
+const alias: Record<string, string> = {
+  khordha: 'Bhubaneshwar Bhubaneswar Khurda',
+  puri: 'Jagannath Jaganath Konarak',
+  balasore: 'Baleshwar',
+  keonjhar: 'Kendujhar',
+  angul: 'Anugul',
+  jajpur: 'Jajapur',
+  deogarh: 'Debagarh',
+  boudh: 'Baudh',
+  subarnapur: 'Sonepur Sonpur',
+  ganjam: 'Berhampur Brahmapur Gopalpur',
+  mayurbhanj: 'Baripada Simlipal',
+};
+const index = [
+  ...districts.map((d) => ({
+    t: d.name,
+    s: `District, ${divisionOf(d.division).name}`,
+    h: `/districts/${d.slug}/`,
+    k: `${d.name} ${d.headquarters} ${alias[d.slug] ?? ''}`,
+    d: d.division,
+  })),
+  ...places.map((p) => ({
+    t: p.name,
+    s: `${p.district.name} district`,
+    h: p.href,
+    k: `${p.name} ${p.district.name} ${p.keywords.join(' ')}`,
+    d: p.district.division,
+  })),
+];
+---
+
+<div class="search" data-search>
+  <label for="search-input" class="search-label">Find a district or place</label>
+  <div class="search-box">
+    <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle>
+      <path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+    <input
+      id="search-input"
+      type="search"
+      placeholder="Try Konark, Chilika or waterfall"
+      autocomplete="off"
+      spellcheck="false"
+      role="combobox"
+      aria-expanded="false"
+      aria-controls="search-results"
+      aria-autocomplete="list"
+    />
+    <ul id="search-results" class="search-results" role="listbox" hidden></ul>
+  </div>
+  <p class="search-count">{districts.length} districts and {places.length} places</p>
+  <script type="application/json" data-search-index set:html={JSON.stringify(index)} />
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-search]');
+  if (root) {
+    type Item = { t: string; s: string; h: string; k: string; d: string };
+    const index: Item[] = JSON.parse(root.querySelector('[data-search-index]')!.textContent!);
+    const input = root.querySelector<HTMLInputElement>('input')!;
+    const list = root.querySelector<HTMLUListElement>('.search-results')!;
+    let active = -1;
+    let results: Item[] = [];
+
+    // Lower case without accents, so "chilka" and "Chilika" are close and "é" matches "e".
+    const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const items = index.map((i) => ({ ...i, n: norm(i.k), nt: norm(i.t) }));
+
+    // Letters typed in order, allowing gaps: "chilka" finds "chilika".
+    function inOrder(word: string, q: string) {
+      let i = 0;
+      for (const ch of word) if (ch === q[i]) i++;
+      return i === q.length;
+    }
+
+    function score(item: { n: string; nt: string }, q: string) {
+      if (item.nt.startsWith(q)) return 0;
+      if (item.nt.includes(' ' + q)) return 1;
+      if (item.nt.includes(q)) return 2;
+      if (item.n.includes(q)) return 3;
+      if (q.length >= 4 && item.n.split(' ').some((w) => w.length <= q.length + 2 && inOrder(w, q))) return 4;
+      return -1;
+    }
+
+    function render() {
+      list.replaceChildren(
+        ...results.map((r, i) => {
+          const li = document.createElement('li');
+          li.id = `search-option-${i}`;
+          li.setAttribute('role', 'option');
+          li.setAttribute('aria-selected', String(i === active));
+          li.className = r.d;
+          const a = document.createElement('a');
+          a.href = r.h;
+          a.tabIndex = -1;
+          const t = document.createElement('span');
+          t.className = 'r-title';
+          t.textContent = r.t;
+          const s = document.createElement('span');
+          s.className = 'r-sub';
+          s.textContent = r.s;
+          a.append(t, s);
+          li.append(a);
+          return li;
+        }),
+      );
+      if (!results.length && input.value.trim()) {
+        const li = document.createElement('li');
+        li.className = 'r-empty';
+        li.textContent = 'Nothing found. Try a district name.';
+        list.append(li);
+      }
+      const open = input.value.trim().length > 0;
+      list.hidden = !open;
+      input.setAttribute('aria-expanded', String(open));
+      if (active >= 0) input.setAttribute('aria-activedescendant', `search-option-${active}`);
+      else input.removeAttribute('aria-activedescendant');
+    }
+
+    input.addEventListener('input', () => {
+      const q = norm(input.value.trim());
+      active = -1;
+      results = q
+        ? items
+            .map((i) => ({ i, s: score(i, q) }))
+            .filter((x) => x.s >= 0)
+            .sort((a, b) => a.s - b.s || a.i.t.length - b.i.t.length)
+            .slice(0, 8)
+            .map((x) => x.i)
+        : [];
+      render();
+    });
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (!results.length) return;
+        active = (active + (e.key === 'ArrowDown' ? 1 : -1) + results.length) % results.length;
+        render();
+      } else if (e.key === 'Enter') {
+        const pick = results[active >= 0 ? active : 0];
+        if (pick) location.href = pick.h;
+      } else if (e.key === 'Escape') {
+        input.value = '';
+        results = [];
+        render();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!root.contains(e.target as Node)) list.hidden = true;
+    });
+    input.addEventListener('focus', () => {
+      if (input.value.trim()) list.hidden = false;
+    });
+  }
+</script>
