@@ -17,6 +17,18 @@ npm run dev
 
 The district names, headquarters and divisions live in `src/data/districts.ts`.
 
+## On phones and offline
+
+The guide can be installed on a phone like an app (Add to Home Screen). The first visit saves every page, so the whole guide works without a connection. The service worker is in `src/pages/sw.js.ts`.
+
+## Search engines and AI assistants
+
+- Every page has its own title, description, canonical link and share image.
+- District pages describe themselves as tourist destinations with coordinates and a list of attractions, using schema.org data.
+- Each page ends with Quick answers, short questions with direct answers, also published as FAQ data.
+- `/sitemap.xml`, `/robots.txt` and `/llms.txt` (a plain text summary for AI tools) are generated at build time.
+- The site address is set in `astro.config.mjs`.
+
 ## The map
 
 The map is drawn from district boundaries in `data/odisha-districts.geojson`. After changing that file, run `npm run map` to rebuild `src/data/map.json`.

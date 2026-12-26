@@ -1,0 +1,24 @@
+---
+// Short questions with direct answers. Written out on the page so readers can see
+// them, and repeated as FAQPage data so search engines and AI assistants can quote them.
+import type { QA } from '../data/faq';
+
+interface Props {
+  items: QA[];
+  title?: string;
+}
+
+const { items, title = 'Quick answers' } = Astro.props;
+---
+
+<section class="faq" id="quick-answers" aria-labelledby="faq-title">
+  <h2 id="faq-title">{title}</h2>
+  <dl>
+    {items.map((i) => (
+      <div>
+        <dt>{i.q}</dt>
+        <dd>{i.a}</dd>
+      </div>
+    ))}
+  </dl>
+</section>

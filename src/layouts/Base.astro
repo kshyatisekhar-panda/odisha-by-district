@@ -8,9 +8,13 @@ interface Props {
   tone?: string;
   /** Structured data for search engines. */
   jsonLd?: object;
+  /** Keep this page out of search results. */
+  noindex?: boolean;
 }
 
-const { title, description, tone = 'home', jsonLd } = Astro.props;
+const { title, description, tone = 'home', jsonLd, noindex = false } = Astro.props;
+const ogImage = Astro.site ? new URL('/og.png', Astro.site).href : '/og.png';
+const themeColor = { northern: '#3d6b45', central: '#b04a26', southern: '#2e5c84' }[tone] ?? '#8c2f1d';
 const site = 'Odisha, district by district';
 const fullTitle = title ?? site;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
@@ -20,15 +24,26 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content={themeColor} />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Odisha guide" />
+    <meta name="mobile-web-app-capable" content="yes" />
     {canonical && <link rel="canonical" href={canonical} />}
     {canonical && <meta property="og:url" content={canonical} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -57,5 +72,12 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
       </p>
       </div>
     </footer>
+    {import.meta.env.PROD && (
+      <script is:inline>
+        if ('serviceWorker' in navigator) {
+          window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js'));
+        }
+      </script>
+    )}
   </body>
 </html>

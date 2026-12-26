@@ -1,0 +1,38 @@
+import type { APIRoute } from 'astro';
+import { getCollection } from 'astro:content';
+import { districts, divisions, districtsIn } from '../data/districts';
+import { homeFaq } from '../data/faq';
+
+// A plain text summary of the whole guide, following the llms.txt convention, so
+// AI assistants can read what the site covers in one request.
+export const GET: APIRoute = async ({ site }) => {
+  const entries = new Map((await getCollection('districts')).map((e) => [e.id, e.data]));
+  const url = (p: string) => new URL(p, site).href;
+
+  const lines = [
+    '# Odisha, district by district',
+    '',
+    '> A travel guide to all 30 districts of Odisha, a state on the east coast of India: the places worth visiting in each district, their history, the best time to go and how to get there.',
+    '',
+    '## Odisha in brief',
+    '',
+    ...homeFaq.map((f) => `- ${f.q} ${f.a}`),
+    '',
+    ...divisions.flatMap((v) => [
+      `## ${v.name} (seat at ${v.seat})`,
+      '',
+      ...districtsIn(v.id).map((d) => {
+        const e = entries.get(d.slug);
+        return `- [${d.name}](${url(`/districts/${d.slug}/`)}): ${e?.intro ?? `District in the ${v.name}.`}`;
+      }),
+      '',
+    ]),
+    '## Pages',
+    '',
+    `- [Home: map of all ${districts.length} districts](${url('/')})`,
+    `- [Sitemap](${url('/sitemap.xml')})`,
+    '',
+  ];
+
+  return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+};

@@ -28,6 +28,18 @@ const HEIGHT = Math.ceil((maxLat - minLat) * scale + PAD * 2);
 const project = ([lon, lat]) => [PAD + (lon - minLon) * k * scale, PAD + (maxLat - lat) * scale];
 const r = (n) => Math.round(n * 10) / 10;
 
+// Drops points closer than MIN_STEP pixels to the last one kept. At this size the
+// map looks the same, and each page gets much lighter.
+const MIN_STEP = 1.5;
+function simplify(pts) {
+  const out = [pts[0]];
+  for (const p of pts.slice(1)) {
+    const q = out[out.length - 1];
+    if (Math.hypot(p[0] - q[0], p[1] - q[1]) >= MIN_STEP) out.push(p);
+  }
+  return out;
+}
+
 // Area weighted centroid of a ring, used to place labels.
 function centroid(ring) {
   let a = 0, cx = 0, cy = 0;
@@ -45,13 +57,16 @@ for (const f of geo.features) {
   let biggest = { area: 0 };
   for (const poly of polygonsOf(f.geometry)) {
     for (const ring of poly) {
-      const pts = ring.map(project);
-      d += 'M' + pts.map(([x, y]) => `${r(x)},${r(y)}`).join('L') + 'Z';
+      const pts = simplify(ring.map(project));
+      if (pts.length < 3) continue;
+      d += 'M' + pts.map(([x, y]) => `${Math.round(x)},${Math.round(y)}`).join('L') + 'Z';
     }
     const c = centroid(poly[0].map(project));
     if (c.area > biggest.area) biggest = c;
   }
-  districts[f.properties.name] = { d, x: r(biggest.x), y: r(biggest.y) };
+  const lon = minLon + (biggest.x - PAD) / (k * scale);
+  const lat = maxLat - (biggest.y - PAD) / scale;
+  districts[f.properties.name] = { d, x: r(biggest.x), y: r(biggest.y), lat: +lat.toFixed(3), lon: +lon.toFixed(3) };
 }
 
 writeFileSync(

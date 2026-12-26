@@ -2,6 +2,9 @@
 import { getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import OdishaMap from '../../components/OdishaMap.astro';
+import Faq from '../../components/Faq.astro';
+import map from '../../data/map.json';
+import { faqLd, listOf, type QA } from '../../data/faq';
 import { districts, divisionOf, districtsIn, type District } from '../../data/districts';
 
 export function getStaticPaths() {
@@ -21,6 +24,20 @@ const places = headings.filter((h) => h.depth === 3).map((h) => h.text);
 const description =
   entry?.data.intro ?? `${district.name} district in the ${division.name} of Odisha, India: places to visit, history and when to go.`;
 
+const centre = (map.districts as Record<string, { lat: number; lon: number }>)[district.boundary];
+
+const faq: QA[] = [
+  {
+    q: `Where is ${district.name} district?`,
+    a: `${district.name} is in the ${division.name} of Odisha, a state on the east coast of India. Its headquarters is ${district.headquarters}.`,
+  },
+];
+if (entry) faq.push({ q: `What is ${district.name} known for?`, a: entry.data.intro });
+if (places.length)
+  faq.push({ q: `What are the main places to visit in ${district.name}?`, a: `The main places to visit are ${listOf(places)}.` });
+if (entry?.data.bestTime) faq.push({ q: `When is the best time to visit ${district.name}?`, a: entry.data.bestTime });
+if (entry?.data.gettingThere) faq.push({ q: `How do I get to ${district.name}?`, a: entry.data.gettingThere });
+
 const page = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -30,9 +47,11 @@ const jsonLd = {
       name: `${district.name} district, Odisha`,
       description,
       url: page,
+      geo: centre && { '@type': 'GeoCoordinates', latitude: centre.lat, longitude: centre.lon },
       containedInPlace: { '@type': 'State', name: 'Odisha', containedInPlace: { '@type': 'Country', name: 'India' } },
       includesAttraction: places.map((name) => ({ '@type': 'TouristAttraction', name })),
     },
+    faqLd(faq),
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
@@ -80,8 +99,8 @@ const jsonLd = {
 
     {content ? (
       <div class="district-body">
-        <aside class="toc" aria-label="On this page">
-          <p class="toc-title">On this page</p>
+        <details class="toc" open>
+          <summary class="toc-title">On this page</summary>
           <ol>
             {entry?.data.bestTime && <li><a href="#plan">Plan your visit</a></li>}
             {headings.map((h) => (
@@ -89,8 +108,9 @@ const jsonLd = {
                 <a href={`#${h.slug}`}>{h.text}</a>
               </li>
             ))}
+            <li><a href="#quick-answers">Quick answers</a></li>
           </ol>
-        </aside>
+        </details>
 
         <div class="district-main">
           {(entry?.data.bestTime || entry?.data.gettingThere) && (
@@ -115,11 +135,17 @@ const jsonLd = {
           <div class="prose">
             <content.Content />
           </div>
+          <Faq items={faq} />
         </div>
       </div>
     ) : (
       <p class="pending">The guide to {district.name} is still being written.</p>
     )}
+
+    <script is:inline>
+      // On phones, fold the contents list away so the guide starts straight after the header.
+      if (matchMedia('(max-width: 860px)').matches) document.querySelector('.toc')?.removeAttribute('open');
+    </script>
 
     <aside class="more">
       <h2>More in the {division.name}</h2>

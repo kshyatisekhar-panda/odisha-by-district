@@ -500,6 +500,34 @@ main, .wrap {
 .prose li { margin-bottom: 6px; }
 .prose strong { font-weight: 600; }
 
+
+/* Quick answers */
+.faq { margin-top: 56px; }
+.faq h2 { font-size: 30px; margin-bottom: 18px; }
+.faq dl { margin: 0; border-top: 1px solid var(--line); }
+.faq dl > div { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.faq dt { font-weight: 600; font-size: 17px; }
+.faq dd { margin: 6px 0 0; color: var(--muted); }
+.home-faq { max-width: 760px; margin-top: 88px; }
+.home-faq .faq { margin-top: 0; }
+.home-faq .faq h2 { font-size: 36px; }
+
+/* The contents list is a <details> so phones can fold it away. */
+.toc summary { list-style: none; cursor: default; }
+.toc summary::-webkit-details-marker { display: none; }
+
+.offline { max-width: 600px; padding: 80px 0; }
+.offline h1 { font-size: 48px; margin-bottom: 16px; }
+.offline a { color: var(--laterite); font-weight: 600; }
+
+/* Keyboard users should always see where they are. */
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--turmeric); outline-offset: 2px; border-radius: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+html { scroll-behavior: smooth; }
+
 @media (max-width: 860px) {
   .facts-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .facts-strip > div,
@@ -508,15 +536,37 @@ main, .wrap {
   .about-text p:first-child { font-size: 21px; }
   .script { aspect-ratio: auto; padding: 32px; font-size: 60px; }
   .map-section { padding: 18px; }
-  .odisha-map .labels text { font-size: 20px; }
-  .odisha-map .neighbours text { font-size: 22px; }
+  .odisha-map .labels text { font-size: 16px; }
+  .odisha-map .neighbours text { font-size: 24px; }
   .divisions { grid-template-columns: 1fr; }
   .district-head { grid-template-columns: 1fr; gap: 32px; }
   .locator { max-width: 220px; justify-self: start; }
-  .district-body { grid-template-columns: 1fr; gap: 24px; }
-  .toc { position: static; }
+  .district-body { grid-template-columns: 1fr; gap: 24px; padding-top: 32px; }
+  .toc {
+    position: static;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px 18px;
+  }
+  .toc summary { cursor: pointer; margin: 0; display: flex; justify-content: space-between; align-items: center; }
+  .toc summary::after { content: '+'; font-size: 20px; color: var(--c); line-height: 1; }
+  .toc[open] summary::after { content: '\2212'; }
+  .toc[open] summary { margin-bottom: 12px; }
+  .toc a { padding-top: 8px; padding-bottom: 8px; }
+  .hero { padding: 32px 0 40px; }
+  .lede { font-size: 18px; }
+  .home-faq { margin-top: 64px; }
+  .home-faq .faq h2 { font-size: 30px; }
 }
 
 /* On the division coloured bands, gold is too weak for small text: use near white. */
 .district-band .facts dt { color: rgba(255, 255, 255, 0.85); }
 .district-band .crumbs { color: rgba(255, 255, 255, 0.9); }
+
+@media (max-width: 600px) {
+  .odisha-map .labels { display: none; }
+  .odisha-map .neighbours text { font-size: 25px; }
+  .odisha-map .neighbours .sea { font-size: 32px; }
+  .map-head p::after { content: ' The lists below name every district.'; }
+}

@@ -1,7 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import OdishaMap from '../components/OdishaMap.astro';
-import { divisions, districtsIn } from '../data/districts';
+import Faq from '../components/Faq.astro';
+import { faqLd, homeFaq } from '../data/faq';
+import { divisions, districts, districtsIn } from '../data/districts';
 
 
 const facts = [
@@ -18,10 +20,28 @@ const facts = [
   title="Odisha, district by district: a travel guide to all 30 districts"
   jsonLd={{
     '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'Odisha, district by district',
-    url: Astro.site?.href,
-    about: { '@type': 'State', name: 'Odisha', containedInPlace: { '@type': 'Country', name: 'India' } },
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        name: 'Odisha, district by district',
+        url: Astro.site?.href,
+        inLanguage: 'en',
+        about: { '@type': 'State', name: 'Odisha' },
+      },
+      {
+        '@type': 'State',
+        name: 'Odisha',
+        alternateName: 'Orissa',
+        containedInPlace: { '@type': 'Country', name: 'India' },
+        geo: { '@type': 'GeoCoordinates', latitude: 20.3, longitude: 84.4 },
+        hasPart: districts.map((d) => ({
+          '@type': 'AdministrativeArea',
+          name: `${d.name} district`,
+          url: Astro.site ? new URL(`/districts/${d.slug}/`, Astro.site).href : undefined,
+        })),
+      },
+      faqLd(homeFaq),
+    ],
   }}
   description="A guide to Odisha and all 30 of its districts: where the state is, its language, and the places worth visiting in every district.">
   <div class="band hero-band">
@@ -130,4 +150,7 @@ const facts = [
       </section>
     ))}
   </section>
+  <div class="home-faq">
+    <Faq items={homeFaq} title="Quick answers about Odisha" />
+  </div>
 </Base>
