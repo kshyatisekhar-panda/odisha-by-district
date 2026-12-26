@@ -14,7 +14,7 @@ interface Props {
 
 const { title, description, tone = 'home', jsonLd, noindex = false } = Astro.props;
 const ogImage = Astro.site ? new URL('/og.png', Astro.site).href : '/og.png';
-const themeColor = { northern: '#3d6b45', central: '#b04a26', southern: '#2e5c84' }[tone] ?? '#8c2f1d';
+const themeColor = { northern: '#3d6b45', central: '#b04a26', southern: '#2e5c84', food: '#e8a93a' }[tone] ?? '#8c2f1d';
 const site = 'Odisha, district by district';
 const fullTitle = title ?? site;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
@@ -60,6 +60,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
         <nav class="site-nav" aria-label="Main">
           <a href="/#start">Places to start</a>
           <a href="/#browse">Districts</a>
+          <a href="/food/">Food</a>
           <a href="/#about">About Odisha</a>
           <a href="/#search-input" class="nav-search" aria-label="Search">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>

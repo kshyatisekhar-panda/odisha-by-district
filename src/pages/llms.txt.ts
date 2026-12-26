@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { districts, divisions, districtsIn } from '../data/districts';
 import { homeFaq } from '../data/faq';
+import { foodGroups } from '../data/food';
 
 // A plain text summary of the whole guide, following the llms.txt convention, so
 // AI assistants can read what the site covers in one request.
@@ -27,6 +28,10 @@ export const GET: APIRoute = async ({ site }) => {
       }),
       '',
     ]),
+    `## Food ([full page](${url('/food/')}))`,
+    '',
+    ...foodGroups.flatMap((g) => g.dishes.map((d) => `- ${d.name} (${g.title.toLowerCase()}): ${d.text}`)),
+    '',
     '## Pages',
     '',
     `- [Home: map of all ${districts.length} districts](${url('/')})`,

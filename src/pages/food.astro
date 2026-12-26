@@ -1,0 +1,158 @@
+---
+import Base from '../layouts/Base.astro';
+import PaperScene from '../components/PaperScene.astro';
+import PaperIcon from '../components/PaperIcon.astro';
+import Faq from '../components/Faq.astro';
+import { foodGroups, allDishes, dishSlug } from '../data/food';
+import { faqLd, type QA } from '../data/faq';
+
+const faq: QA[] = [
+  {
+    q: 'What food is Odisha famous for?',
+    a: 'Odisha is known for pakhala (rice soaked in water), dalma (lentils with vegetables), fish in mustard sauce, chhena sweets such as rasagola and chhena poda, pitha cakes, and Mahaprasad, the food offered at the Jagannath temple in Puri.',
+  },
+  {
+    q: 'What is pakhala?',
+    a: 'Pakhala is cooked rice soaked in water, sometimes fermented overnight, eaten cool with curd, salt, lime and side dishes such as fried vegetables or fish. It is the classic Odia summer meal.',
+  },
+  {
+    q: 'Is Odia food spicy?',
+    a: 'Odia food is usually milder than many other Indian cuisines. It uses mustard, panch phutana (five whole spices), turmeric and a little chilli, with the focus on fresh vegetables, fish and rice.',
+  },
+  {
+    q: 'Is Odia food vegetarian?',
+    a: 'Both. Temple food and many festival dishes are vegetarian, while fish and prawns are an everyday part of meals along the coast.',
+  },
+  {
+    q: 'Where did rasagola come from?',
+    a: 'Odisha has a long tradition of rasagola linked to the Jagannath temple in Puri, and Odisha Rasagola received a geographical indication tag in 2019.',
+  },
+];
+
+const page = Astro.site ? new URL('/food/', Astro.site).href : undefined;
+---
+
+<Base
+  tone="food"
+  title="Odia food: dishes to try in Odisha, from pakhala to rasagola"
+  description="A plain guide to the food of Odisha, India: everyday meals, street food, pitha, chhena sweets, temple food and the foods of the hills, with where to try each dish."
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Article',
+        headline: 'Odia food: dishes to try in Odisha',
+        url: page,
+        inLanguage: 'en',
+        about: { '@type': 'Thing', name: 'Odia cuisine' },
+        mainEntity: {
+          '@type': 'ItemList',
+          name: 'Dishes of Odisha',
+          numberOfItems: allDishes.length,
+          itemListElement: allDishes.map((d, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: d.name,
+            url: page ? `${page}#${dishSlug(d.name)}` : undefined,
+          })),
+        },
+      },
+      faqLd(faq),
+    ],
+  }}
+>
+  <div class="band food-hero-band">
+    <section class="food-hero">
+      <div>
+        <span class="eyebrow">Food</span>
+        <h1>What Odisha eats</h1>
+        <p class="lede">
+          Rice and mustard, fish from the coast, fresh cheese sweets and food offered to the gods. Odia cooking is gentle
+          on spice and big on taste. Here are the dishes to look for, and where to try them.
+        </p>
+        <ul class="food-jump" aria-label="Jump to">
+          {foodGroups.map((g) => (
+            <li><a href={`#${g.id}`}>{g.title}</a></li>
+          ))}
+        </ul>
+      </div>
+      <PaperScene />
+    </section>
+  </div>
+  <div class="band ikat" aria-hidden="true"></div>
+
+  <section class="section food-basics" aria-labelledby="basics-title">
+    <header class="section-head">
+      <span class="eyebrow">The basics</span>
+      <h2 id="basics-title" class="section-title">How Odia food works</h2>
+    </header>
+    <ul class="basics">
+      <li>
+        <strong>Rice first.</strong> A meal is built around rice, with dal, vegetables and, on the coast, fish.
+      </li>
+      <li>
+        <strong>Mustard and five spices.</strong> Ground mustard and panch phutana, a mix of five whole spices, give
+        Odia food its taste.
+      </li>
+      <li>
+        <strong>Gentle heat.</strong> Most dishes are milder than in neighbouring states, so they are a good start for
+        visitors.
+      </li>
+      <li>
+        <strong>Chhena sweets.</strong> Fresh cheese made from milk is the base of the most famous Odia sweets.
+      </li>
+    </ul>
+  </section>
+
+  {foodGroups.map((g) => (
+    <section class="section food-group" id={g.id} aria-labelledby={`${g.id}-title`}>
+      <header class="food-group-head">
+        <PaperIcon name={g.icon} />
+        <div>
+          <h2 id={`${g.id}-title`} class="section-title">{g.title}</h2>
+          <p>{g.intro}</p>
+        </div>
+      </header>
+      <ul class="dish-grid">
+        {g.dishes.map((d) => (
+          <li class="dish fold" id={dishSlug(d.name)}>
+            <h3>{d.name}</h3>
+            <p>{d.text}</p>
+            {d.where && (
+              <a class="dish-where" href={`/districts/${d.where.slug}/`}>
+                Try it in: {d.where.label}
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <div class="section home-faq">
+    <Faq items={faq} title="Quick answers about Odia food" />
+  </div>
+
+  <script>
+    // Cards fold open like paper as they come into view. Without JavaScript they simply show.
+    const cards = document.querySelectorAll('.fold');
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('fold-ready');
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              e.target.classList.add('open');
+              io.unobserve(e.target);
+            }
+          }
+        },
+        { rootMargin: '0px 0px -10% 0px' },
+      );
+      cards.forEach((c, i) => {
+        (c as HTMLElement).style.setProperty('--delay', `${(i % 3) * 90}ms`);
+        io.observe(c);
+      });
+    }
+  </script>
+</Base>

@@ -6,6 +6,7 @@ import Faq from '../components/Faq.astro';
 import { faqLd, homeFaq } from '../data/faq';
 import { divisions, districts, districtsIn } from '../data/districts';
 import { placeNamed } from '../data/places';
+import PaperScene from '../components/PaperScene.astro';
 
 const facts = [
   { label: 'Capital', value: 'Bhubaneswar' },
@@ -121,6 +122,21 @@ const starters = await Promise.all(
       ))}
     </ol>
   </section>
+
+  <div class="band food-teaser-band">
+    <section class="food-teaser" aria-labelledby="food-teaser-title">
+      <div>
+        <span class="eyebrow">Food</span>
+        <h2 id="food-teaser-title" class="section-title">What Odisha eats</h2>
+        <p>
+          Pakhala on a hot afternoon, fish in mustard sauce, dahibara from a Cuttack cart and a warm chhena poda. Odia
+          food is gentle on spice and full of taste.
+        </p>
+        <a class="button" href="/food/">Explore Odia food</a>
+      </div>
+      <PaperScene />
+    </section>
+  </div>
 
   <section class="section" id="browse" aria-labelledby="divisions-title">
     <header class="section-head">

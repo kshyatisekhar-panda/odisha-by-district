@@ -1,6 +1,7 @@
 ---
 import { districts, divisionOf } from '../data/districts';
 import { getPlaces } from '../data/places';
+import { allDishes, dishSlug } from '../data/food';
 
 // A search box that finds districts and places as you type. The list of
 // everything it can find is built at build time and sent with the page.
@@ -35,6 +36,13 @@ const index = [
     k: `${p.name} ${p.district.name} ${p.keywords.join(' ')}`,
     d: p.district.division,
   })),
+  ...allDishes.map((f) => ({
+    t: f.name,
+    s: `Food, ${f.group.title.toLowerCase()}`,
+    h: `/food/#${dishSlug(f.name)}`,
+    k: `${f.name} food dish ${f.group.title} ${f.text.toLowerCase().match(/[a-z]{4,}/g)?.join(' ') ?? ''}`,
+    d: 'food',
+  })),
 ];
 ---
 
@@ -58,7 +66,7 @@ const index = [
     />
     <ul id="search-results" class="search-results" role="listbox" hidden></ul>
   </div>
-  <p class="search-count">{districts.length} districts and {places.length} places</p>
+  <p class="search-count">{districts.length} districts, {places.length} places and {allDishes.length} dishes</p>
   <script type="application/json" data-search-index set:html={JSON.stringify(index)} />
 </div>
 

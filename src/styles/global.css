@@ -735,6 +735,219 @@ a:focus-visible, summary:focus-visible, input:focus-visible {
 .offline h1 { font-size: 48px; margin-bottom: var(--s-4); }
 .offline a { color: var(--laterite); font-weight: 600; }
 
+
+/* ---------------------------------------------------------------
+   Food page
+   --------------------------------------------------------------- */
+
+.food { --c: var(--turmeric); --tint: #f6e2b5; }
+.food .site-header { color: var(--ink); }
+.food .site-nav a { color: rgba(30, 26, 22, 0.82); }
+.food .site-nav a:hover { background: rgba(30, 26, 22, 0.08); color: var(--ink); }
+.food .site-nav .nav-search { border-color: rgba(30, 26, 22, 0.3); }
+
+.food-hero-band { background: var(--turmeric); color: var(--ink); }
+.food-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--s-7);
+  align-items: center;
+  padding: var(--s-5) 0 var(--s-7);
+}
+.food-hero .eyebrow { color: var(--laterite-deep); }
+.food-hero h1 { font-size: clamp(44px, 6vw, 80px); }
+.food-hero .lede { color: #4a3a22; }
+
+.food-jump { display: flex; flex-wrap: wrap; gap: var(--s-2); list-style: none; margin: var(--s-6) 0 0; padding: 0; }
+.food-jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--s-4);
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.55);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.food-jump a:hover { background: var(--card); }
+
+/* The paper scene: every layer drifts a little on its own rhythm. */
+.paper-scene { display: block; width: 100%; height: auto; overflow: visible; }
+.paper-scene g { transform-box: fill-box; transform-origin: center; }
+.p-leaf { animation: p-sway 9s ease-in-out infinite; transform-origin: 10% 80%; }
+.p-bowl { animation: p-bob 6s ease-in-out infinite; }
+.p-sweet { animation: p-bob 7s ease-in-out -2s infinite; }
+.p-pot { animation: p-bob 8s ease-in-out -4s infinite; }
+.p-float-a { animation: p-drift 7s ease-in-out infinite; }
+.p-float-b { animation: p-drift 8s ease-in-out -3s infinite reverse; }
+.p-float-c { animation: p-spin 14s linear infinite; }
+.p-float-d { animation: p-bob 6.5s ease-in-out -1s infinite; }
+.p-steam path { animation: p-steam 4s ease-in-out infinite; opacity: 0; }
+.p-steam path:nth-child(2) { animation-delay: -1.3s; }
+.p-steam path:nth-child(3) { animation-delay: -2.6s; }
+
+@keyframes p-sway { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.2deg); } }
+@keyframes p-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes p-drift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(6px, -10px) rotate(8deg); }
+}
+@keyframes p-spin { to { transform: rotate(360deg); } }
+@keyframes p-steam {
+  0% { opacity: 0; transform: translateY(14px) scaleY(0.8); }
+  30% { opacity: 0.85; }
+  100% { opacity: 0; transform: translateY(-18px) scaleY(1.1); }
+}
+
+.basics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s-4);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.basics li {
+  padding: var(--s-5);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: 16px;
+}
+.basics strong { display: block; color: var(--ink); font-family: var(--serif); font-size: 21px; font-weight: 500; margin-bottom: var(--s-2); }
+
+.food-group-head { display: flex; align-items: center; gap: var(--s-5); margin-bottom: var(--s-6); max-width: 760px; }
+.food-group-head p { margin: var(--s-2) 0 0; color: var(--muted); font-size: 17px; }
+.paper-icon { width: 72px; height: 72px; flex: none; }
+.food-group:hover .paper-icon { animation: p-bob 2.4s ease-in-out infinite; }
+
+.dish-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-4);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  perspective: 1200px;
+}
+.dish {
+  display: flex;
+  flex-direction: column;
+  padding: var(--s-5);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 0 rgba(30, 26, 22, 0.03);
+  scroll-margin-top: var(--s-5);
+}
+.dish h3 { font-size: 24px; margin-bottom: var(--s-2); }
+.dish h3::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: var(--s-3);
+  border-radius: 2px;
+  background: var(--turmeric);
+  transform: rotate(45deg) translateY(-3px);
+}
+.dish p { margin: 0; font-size: 16px; color: #3b352d; }
+.dish-where {
+  margin-top: auto;
+  padding-top: var(--s-4);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--laterite);
+  text-decoration: none;
+}
+.dish-where:hover { text-decoration: underline; }
+.dish-where::after { content: ' \2192'; }
+
+/* Cards fold open like a sheet of paper when they scroll into view. */
+.fold-ready .fold {
+  opacity: 0;
+  transform: rotateX(-18deg) translateY(18px);
+  transform-origin: top center;
+  transition: opacity 0.6s ease var(--delay, 0ms), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay, 0ms);
+}
+.fold-ready .fold.open { opacity: 1; transform: none; }
+
+@media (max-width: 1080px) {
+  .basics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dish-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .food-hero { grid-template-columns: 1fr; gap: var(--s-4); }
+  .food-hero .paper-scene { max-width: 460px; margin: 0 auto; }
+}
+@media (max-width: 600px) {
+  .basics, .dish-grid { grid-template-columns: 1fr; }
+  .paper-icon { width: 56px; height: 56px; }
+  .food-group-head { gap: var(--s-4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .paper-scene *, .paper-icon { animation: none !important; }
+  .p-steam path { opacity: 0.6; }
+}
+
+
+/* Food teaser on the home page */
+.food-teaser-band { background: var(--turmeric); color: var(--ink); margin-top: var(--section); }
+.food-teaser {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--s-7);
+  align-items: center;
+  padding: var(--s-7) 0;
+}
+.food-teaser .eyebrow { color: var(--laterite-deep); }
+.food-teaser p { margin: var(--s-4) 0 0; font-size: 18px; color: #4a3a22; max-width: 520px; }
+.food-teaser .paper-scene { max-width: 520px; justify-self: center; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 48px;
+  margin-top: var(--s-6);
+  padding: 0 var(--s-5);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.15s, background 0.15s;
+}
+.button::after { content: '\2192'; }
+.button:hover { background: var(--laterite-deep); transform: translateY(-1px); }
+
+/* Food to try on a district page */
+.local-food { margin-top: var(--s-8); }
+.local-food h2 { font-size: clamp(28px, 3.2vw, 36px); margin-bottom: var(--s-4); }
+.local-food ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--s-3); list-style: none; margin: 0; padding: 0; }
+.local-food a {
+  display: flex;
+  flex-direction: column;
+  padding: var(--s-4) var(--s-5);
+  background: #fbf0d6;
+  border: 1px solid #efd9a6;
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.local-food a:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.lf-name { font-family: var(--serif); font-size: 21px; }
+.lf-group { font-size: 13px; color: var(--muted); }
+.local-food, .local-food h2 { scroll-margin-top: var(--s-5); }
+
+@media (max-width: 900px) {
+  .food-teaser { grid-template-columns: 1fr; gap: var(--s-5); }
+  .food-teaser .paper-scene { max-width: 420px; }
+}
+
 /* ---------------------------------------------------------------
    Smaller screens
    --------------------------------------------------------------- */

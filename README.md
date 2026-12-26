@@ -17,6 +17,10 @@ npm run dev
 
 The district names, headquarters and divisions live in `src/data/districts.ts`.
 
+## Food
+
+The food page lists dishes from `src/data/food.ts`, grouped into everyday meals, street food, pitha, sweets, temple food and food from the hills. A dish with a `where` district also appears under Food to try here on that district's page. The paper picture at the top is `src/components/PaperScene.astro`, animated with CSS in `global.css`.
+
 ## On phones and offline
 
 The guide can be installed on a phone like an app (Add to Home Screen). The first visit saves every page, so the whole guide works without a connection. The service worker is in `src/pages/sw.js.ts`.
