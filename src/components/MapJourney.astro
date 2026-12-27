@@ -1,9 +1,7 @@
 ---
 // Drawn inside the hero map: a dotted route for a classic first trip
-// (Bhubaneswar, Konark, Puri, Chilika) that draws itself, and two backpackers
-// on the coast (images in public/travellers). She points along the route, he
-// reads his map and looks up now and then. Purely decoration: it ignores the
-// pointer, so every district stays clickable.
+// (Bhubaneswar, Konark, Puri, Chilika) that draws itself, with a marker at each stop.
+// Purely decoration: it ignores the pointer, so every district stays clickable.
 import map from '../data/map.json';
 
 const p = map.points;
@@ -16,29 +14,6 @@ const stops = [
 ];
 
 
-const travellers = `<ellipse cx="692" cy="659" rx="80" ry="5" fill="#4a160b" opacity="0.32"></ellipse>
-
-    <!-- He: body, then his head on a hinge at the neck -->
-    <g transform="translate(607.6 490.7) scale(0.3975)">
-      <image class="breathe" href="/travellers/man.webp" width="213" height="426"></image>
-      <g transform="translate(112.6 46)">
-        <g class="head-b">
-          <g transform="scale(-1 1)">
-            <image href="/travellers/man-head.webp" x="-43.2" y="-62" width="60" height="68"></image>
-          </g>
-        </g>
-      </g>
-    </g>
-
-    <!-- She: body, then her pointing arm on a hinge at the shoulder -->
-    <g transform="translate(717 494.9) scale(0.375)">
-      <image class="breathe breathe-a" href="/travellers/woman.webp" width="143" height="440"></image>
-      <g class="point-arm">
-        <image href="/travellers/woman-arm.webp" x="-81" y="-10" width="50" height="62"></image>
-        <path d="M24 82 C 12 70, -12 50, -34 36 C -40 32, -48 40, -44 48 C -26 62, -2 84, 8 98 Z" fill="#259182"></path>
-        <path d="M6 96 C -4 82, -26 62, -44 48 C -42 54, -36 58, -30 62 C -14 74, 0 88, 8 98 Z" fill="#1d7569"></path>
-      </g>
-    </g>`;
 ---
 
 <g class="journey" aria-hidden="true">
@@ -54,10 +29,4 @@ const travellers = `<ellipse cx="692" cy="659" rx="80" ry="5" fill="#4a160b" opa
     </g>
   ))}
 
-  <!-- Two backpackers on the shore. Each is built from separate pieces so parts can move:
-       he reads the map and looks up now and then, she points the way along the route.
-       Written as raw SVG, because Astro would otherwise turn SVG image tags into HTML ones. -->
-  <g transform="translate(692 658) scale(1.15) translate(-692 -658)">
-    <g class="travellers" set:html={travellers}></g>
-  </g>
 </g>

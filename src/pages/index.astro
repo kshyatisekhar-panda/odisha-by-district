@@ -8,6 +8,7 @@ import { divisions, districts, districtsIn } from '../data/districts';
 import { placeNamed } from '../data/places';
 import { author } from '../data/author';
 import T from '../components/T.astro';
+import TravellersArt from '../components/TravellersArt.astro';
 import { odiaDigits, divisionOdia } from '../data/odia';
 import PaperScene from '../components/PaperScene.astro';
 
@@ -69,6 +70,7 @@ const starters = await Promise.all(
   <div class="band hero-band">
     <section class="hero">
       <div class="hero-text">
+        <TravellersArt />
         <p class="native"><span data-en lang="or">ଓଡ଼ିଶା</span><span data-or>Odisha</span></p>
         <h1><T en="Odisha, district by district" or="ଓଡ଼ିଶାର ପ୍ରତିଟି ଜିଲ୍ଲା" /></h1>
         <p class="lede">

@@ -1,0 +1,14 @@
+---
+// The two backpackers, large and faded behind the hero text. Mirrored, so she
+// points across towards the Odisha map on the right. Decoration only.
+import { travellersSvg, travellersBox as b } from '../data/travellers';
+const cx = b.x + b.width / 2;
+---
+
+<div class="hero-art" aria-hidden="true">
+  <svg viewBox={`${b.x} ${b.y} ${b.width} ${b.height}`} preserveAspectRatio="xMaxYMax meet">
+    <g transform={`translate(${cx} 0) scale(-1 1) translate(${-cx} 0)`}>
+      <g class="travellers" set:html={travellersSvg}></g>
+    </g>
+  </svg>
+</div>
