@@ -1062,21 +1062,24 @@ html[data-lang='or'] .hero-map-hint { font-size: 14px; }
 @keyframes stop-pop { from { transform: scale(0); } }
 .travellers { animation: travellers-in 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s backwards; }
 
-/* The travellers as a faded picture behind the hero text, she pointing towards the map. */
+/* The travellers as a faded picture in the space between the hero text and the map,
+   she pointing towards the map. */
 .hero-text { position: relative; }
 .hero-text > :not(.hero-art) { position: relative; z-index: 1; }
 .hero-art {
   position: absolute;
   z-index: 0;
-  right: -14%;
-  top: 2%;
-  width: 82%;
-  height: 76%;
+  left: 60%;
+  top: 4%;
+  width: 66%;
+  height: 74%;
   opacity: 0.2;
   pointer-events: none;
 }
 .hero-art svg { width: 100%; height: 100%; overflow: visible; }
-@media (max-width: 600px) { .hero-art { right: -2%; top: 14%; width: 74%; height: 62%; } }
+/* One column: no space beside the text, so they stand faded at its right edge. */
+@media (max-width: 900px) { .hero-art { left: auto; right: -2%; top: 10%; width: 60%; height: 66%; } }
+@media (max-width: 600px) { .hero-art { top: 14%; width: 74%; height: 62%; } }
 @keyframes travellers-in { from { opacity: 0; transform: translateX(-40px); } }
 
 /* The travellers' idle life: slow loops, each on its own rhythm. */

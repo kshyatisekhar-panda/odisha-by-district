@@ -6,7 +6,7 @@ const cx = b.x + b.width / 2;
 ---
 
 <div class="hero-art" aria-hidden="true">
-  <svg viewBox={`${b.x} ${b.y} ${b.width} ${b.height}`} preserveAspectRatio="xMaxYMax meet">
+  <svg viewBox={`${b.x} ${b.y} ${b.width} ${b.height}`} preserveAspectRatio="xMidYMax meet">
     <g transform={`translate(${cx} 0) scale(-1 1) translate(${-cx} 0)`}>
       <g class="travellers" set:html={travellersSvg}></g>
     </g>
