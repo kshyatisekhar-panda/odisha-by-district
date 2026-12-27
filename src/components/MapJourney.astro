@@ -1,9 +1,9 @@
 ---
 // Drawn inside the hero map: a dotted route for a classic first trip
 // (Bhubaneswar, Konark, Puri, Chilika) that draws itself, and two backpackers
-// on the coast. She points along the route, he checks his map and looks up now
-// and then. Both breathe and blink. Purely decoration: it ignores the pointer,
-// so every district stays clickable.
+// on the coast (images in public/travellers). She points along the route, he
+// reads his map and looks up now and then. Purely decoration: it ignores the
+// pointer, so every district stays clickable.
 import map from '../data/map.json';
 
 const p = map.points;
@@ -15,12 +15,30 @@ const stops = [
   { name: 'Chilika', ...p.satapada },
 ];
 
-// Colours for the two people.
-const skinA = '#b97b50';
-const skinAShade = '#9a6340';
-const skinB = '#9a6140';
-const skinBShade = '#7d4c31';
-const hair = '#22160f';
+
+const travellers = `<ellipse cx="692" cy="659" rx="80" ry="5" fill="#4a160b" opacity="0.32"></ellipse>
+
+    <!-- He: body, then his head on a hinge at the neck -->
+    <g transform="translate(607.6 490.7) scale(0.3975)">
+      <image class="breathe" href="/travellers/man.webp" width="213" height="426"></image>
+      <g transform="translate(112.6 46)">
+        <g class="head-b">
+          <g transform="scale(-1 1)">
+            <image href="/travellers/man-head.webp" x="-43.2" y="-62" width="60" height="68"></image>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- She: body, then her pointing arm on a hinge at the shoulder -->
+    <g transform="translate(717 494.9) scale(0.375)">
+      <image class="breathe breathe-a" href="/travellers/woman.webp" width="143" height="440"></image>
+      <g class="point-arm">
+        <image href="/travellers/woman-arm.webp" x="-81" y="-10" width="50" height="62"></image>
+        <path d="M24 82 C 12 70, -12 50, -34 36 C -40 32, -48 40, -44 48 C -26 62, -2 84, 8 98 Z" fill="#259182"></path>
+        <path d="M6 96 C -4 82, -26 62, -44 48 C -42 54, -36 58, -30 62 C -14 74, 0 88, 8 98 Z" fill="#1d7569"></path>
+      </g>
+    </g>`;
 ---
 
 <g class="journey" aria-hidden="true">
@@ -36,130 +54,10 @@ const hair = '#22160f';
     </g>
   ))}
 
-  <g transform="translate(622 658)">
-    <g class="travellers">
-      <ellipse cx="44" cy="2" rx="78" ry="6" fill="#4a160b" opacity="0.35"></ellipse>
-
-      <!-- ============ She: points along the route ============ -->
-      <g class="person person-a">
-        <!-- back leg and shoe -->
-        <path d="M1 -92 L 9 -92 L 8 -50 L 6 -7 L -1 -7 L -1 -50 Z" fill="#26364f"></path>
-        <path d="M-3 -8 C -3 -12, 7 -12, 8 -8 L 9 -2 C 6 0, -6 0, -9 -2 Z" fill="#f4efe6"></path>
-        <path d="M-9 -2 C -6 0, 6 0, 9 -2 L 9 0 L -9 0 Z" fill="#cfc6b6"></path>
-        <!-- front leg and shoe -->
-        <path d="M-10 -92 L 0 -92 L -2 -50 L -4 -7 L -11 -7 L -11 -50 Z" fill="#33476a"></path>
-        <path d="M-12 -50 L -11 -7" stroke="#26364f" stroke-width="1.2"></path>
-        <path d="M-13 -8 C -13 -12, -3 -12, -3 -8 L -2 -2 C -6 0, -18 0, -21 -2 Z" fill="#fbf7f0"></path>
-        <path d="M-21 -2 C -18 0, -6 0, -2 -2 L -2 0 L -21 0 Z" fill="#cfc6b6"></path>
-
-        <!-- backpack, behind her -->
-        <rect x="5" y="-147" width="22" height="52" rx="8" fill="#a83c25"></rect>
-        <rect x="9" y="-124" width="15" height="17" rx="4" fill="#8c2f1d"></rect>
-        <path d="M11 -150 C 11 -156, 21 -156, 21 -150" stroke="#8c2f1d" stroke-width="2.4" fill="none"></path>
-
-        <!-- body, with gentle breathing -->
-        <g class="breathe">
-          <!-- kurti -->
-          <path d="M-13 -146 C -8 -149, 8 -149, 13 -146 L 11 -110 C 15 -98, 17 -86, 17 -76 L -17 -76 C -17 -86, -15 -98, -11 -110 Z" fill="#0f766e"></path>
-          <path d="M5 -146 C 9 -147, 12 -147, 13 -146 L 11 -110 C 15 -98, 17 -86, 17 -76 L 8 -76 C 9 -96, 7 -120, 5 -146 Z" fill="#0b5d57"></path>
-          <path d="M-15 -86 L -14 -76 M15 -86 L 14 -76" stroke="#0b5d57" stroke-width="1.4"></path>
-          <!-- scarf, swaying -->
-          <path class="scarf" d="M-9 -147 C -4 -141, 4 -141, 9 -147 C 6 -136, 2 -128, -2 -112 C -5 -110, -8 -111, -8 -113 C -5 -126, -6 -136, -9 -147 Z" fill="#e0a82e"></path>
-          <!-- backpack strap -->
-          <path d="M8 -147 C 9 -136, 8 -122, 7 -108" stroke="#7a2616" stroke-width="3.4" fill="none" stroke-linecap="round"></path>
-          <!-- arm down, holding the strap -->
-          <path d="M11 -143 C 15 -132, 15 -122, 13 -112" stroke="#0f766e" stroke-width="7" stroke-linecap="round" fill="none"></path>
-          <path d="M13.5 -122 C 14 -114, 12 -106, 10 -101" stroke={skinA} stroke-width="5" stroke-linecap="round" fill="none"></path>
-          <ellipse cx="9.5" cy="-100" rx="3.4" ry="4" fill={skinA}></ellipse>
-        </g>
-
-        <!-- pointing arm, raised along the route -->
-        <g class="point-arm">
-          <path d="M-10 -142 C -16 -147, -21 -151, -27 -154" stroke="#0f766e" stroke-width="7" stroke-linecap="round" fill="none"></path>
-          <path d="M-26 -153 C -32 -158, -38 -164, -44 -170" stroke={skinA} stroke-width="5" stroke-linecap="round" fill="none"></path>
-          <ellipse cx="-46" cy="-172" rx="3.6" ry="4.2" fill={skinA} transform="rotate(-48 -46 -172)"></ellipse>
-          <path d="M-48 -174 L -56 -180" stroke={skinA} stroke-width="2.4" stroke-linecap="round"></path>
-        </g>
-
-        <!-- neck and head -->
-        <rect x="-4" y="-156" width="7" height="11" rx="3" fill={skinAShade}></rect>
-        <g class="head-a">
-          <ellipse cx="-1" cy="-165" rx="9.6" ry="11.6" fill={skinA}></ellipse>
-          <ellipse cx="7.6" cy="-164" rx="2.2" ry="3.2" fill={skinAShade}></ellipse>
-          <!-- hair, with a ponytail that sways -->
-          <path d="M-11 -166 C -12 -180, 9 -183, 10 -168 C 7 -173, 1 -175, -4 -172 C -7 -170, -9 -168, -11 -166 Z" fill={hair}></path>
-          <path class="ponytail" d="M7 -174 C 15 -173, 18 -164, 16 -150 C 15 -143, 12 -139, 10 -137 C 12 -146, 12 -158, 6 -168 Z" fill={hair}></path>
-          <circle cx="8" cy="-172" r="2.2" fill="#e0a82e"></circle>
-          <!-- face, looking along the route -->
-          <path d="M-9 -169 Q -7 -171 -4.6 -169.6 M-1.8 -169.8 Q 0.4 -171 2.6 -169.4" stroke={hair} stroke-width="1.1" fill="none" stroke-linecap="round"></path>
-          <g class="blink">
-            <ellipse cx="-6.6" cy="-166" rx="1.2" ry="1.4" fill={hair}></ellipse>
-            <ellipse cx="0.4" cy="-166" rx="1.2" ry="1.4" fill={hair}></ellipse>
-          </g>
-          <path d="M-3.6 -165 L -4.8 -160.6 L -2.8 -160.2" stroke={skinAShade} stroke-width="1" fill="none" stroke-linecap="round"></path>
-          <path d="M-6 -157.4 Q -3.4 -155.6 -1 -157.2" stroke="#7a3a24" stroke-width="1.2" fill="none" stroke-linecap="round"></path>
-        </g>
-      </g>
-
-      <!-- ============ He: checks the map, looks up now and then ============ -->
-      <g class="person person-b" transform="translate(78 0)">
-        <!-- legs in cargo trousers and boots -->
-        <path d="M1 -100 L 11 -100 L 10 -54 L 8 -9 L 0 -9 L 0 -54 Z" fill="#5c4c38"></path>
-        <path d="M-12 -100 L -1 -100 L -3 -54 L -5 -9 L -13 -9 L -12 -54 Z" fill="#6b5a43"></path>
-        <rect x="-13" y="-76" width="8" height="11" rx="1.5" fill="#5c4c38"></rect>
-        <path d="M-15 -10 L -4 -10 L -3 -2 C -8 1, -19 1, -22 -1 L -21 -4 Z" fill="#4a2f1c"></path>
-        <path d="M-1 -10 L 9 -10 L 10 -2 C 6 1, -4 1, -7 -1 L -6 -4 Z" fill="#3c2616"></path>
-        <path d="M-22 -1 L -3 -1 M-7 -1 L 10 -1" stroke="#22150b" stroke-width="2"></path>
-
-        <!-- big pack with a rolled mat on top -->
-        <rect x="5" y="-160" width="27" height="64" rx="9" fill="#4338ca"></rect>
-        <rect x="9" y="-132" width="19" height="20" rx="4" fill="#3730a3"></rect>
-        <rect x="27" y="-146" width="8" height="26" rx="3" fill="#3730a3"></rect>
-        <rect x="2" y="-172" width="33" height="13" rx="6.5" fill="#f2b893"></rect>
-        <path d="M10 -172 V -159 M27 -172 V -159" stroke="#c9845e" stroke-width="2"></path>
-
-        <g class="breathe">
-          <!-- t-shirt -->
-          <path d="M-15 -155 C -9 -159, 9 -159, 15 -155 L 14 -100 L -14 -100 Z" fill="#f6efe2"></path>
-          <path d="M6 -157 C 10 -158, 13 -157, 15 -155 L 14 -100 L 7 -100 C 8 -120, 7 -140, 6 -157 Z" fill="#e4d8c4"></path>
-          <path d="M-14 -101 L 14 -101" stroke="#d8cbb4" stroke-width="2"></path>
-          <!-- pack strap -->
-          <path d="M9 -156 C 10 -142, 9 -126, 8 -110" stroke="#2e2885" stroke-width="4" fill="none" stroke-linecap="round"></path>
-          <!-- arms holding the map in front -->
-          <path d="M-12 -151 C -17 -142, -19 -134, -18 -128" stroke="#f6efe2" stroke-width="8" stroke-linecap="round" fill="none"></path>
-          <path d="M-18 -133 C -20 -126, -24 -122, -29 -121" stroke={skinB} stroke-width="5.4" stroke-linecap="round" fill="none"></path>
-          <path d="M12 -151 C 12 -142, 8 -134, 2 -129" stroke="#e4d8c4" stroke-width="8" stroke-linecap="round" fill="none"></path>
-          <path d="M4 -130 C 0 -126, -4 -123, -8 -122" stroke={skinB} stroke-width="5.4" stroke-linecap="round" fill="none"></path>
-          <!-- the map, rustling a little -->
-          <g class="paper-map">
-            <path d="M-44 -132 L -28 -128 L -14 -131 L 0 -127 L -1 -111 L -15 -115 L -29 -112 L -45 -116 Z" fill="#fbf7ee"></path>
-            <path d="M-28 -128 L -29 -112 M-14 -131 L -15 -115" stroke="#c9b99d" stroke-width="1"></path>
-            <path d="M-41 -120 C -35 -126, -25 -118, -19 -124 S -8 -120, -4 -125" stroke="#0f766e" stroke-width="1.4" fill="none" stroke-dasharray="2 2"></path>
-            <circle cx="-4" cy="-125" r="1.8" fill="#b4432a"></circle>
-          </g>
-          <ellipse cx="-30" cy="-120" rx="3.6" ry="3.2" fill={skinB}></ellipse>
-          <ellipse cx="-8" cy="-121" rx="3.6" ry="3.2" fill={skinB}></ellipse>
-        </g>
-
-        <!-- neck and head, which looks up from the map -->
-        <rect x="-4" y="-166" width="8" height="12" rx="3" fill={skinBShade}></rect>
-        <g class="head-b">
-          <ellipse cx="0" cy="-176" rx="10.2" ry="12.2" fill={skinB}></ellipse>
-          <ellipse cx="9" cy="-175" rx="2.3" ry="3.3" fill={skinBShade}></ellipse>
-          <path d="M-10 -178 C -9 -186, 9 -187, 10 -180 L 10 -172 C 8 -176, 6 -178, 4 -178 Z" fill={hair}></path>
-          <!-- cap with its brim forward -->
-          <path d="M-10 -180 C -10 -192, 10 -193, 11 -181 Z" fill="#0f766e"></path>
-          <path d="M-10 -181 C -15 -181, -20 -179, -21 -177 C -16 -177, -12 -178, -9 -178 Z" fill="#0b5d57"></path>
-          <path d="M-9 -177 Q -7 -178.6 -4.6 -177.4 M-1.6 -177.6 Q 0.6 -178.8 3 -177.4" stroke={hair} stroke-width="1.2" fill="none" stroke-linecap="round"></path>
-          <g class="blink blink-b">
-            <ellipse cx="-6.4" cy="-173.6" rx="1.2" ry="1.3" fill={hair}></ellipse>
-            <ellipse cx="0.6" cy="-173.6" rx="1.2" ry="1.3" fill={hair}></ellipse>
-          </g>
-          <path d="M-3.4 -172.6 L -4.8 -168 L -2.6 -167.6" stroke={skinBShade} stroke-width="1" fill="none" stroke-linecap="round"></path>
-          <path d="M-8.6 -167 C -6 -162, 2 -162, 6 -166 C 4 -160, -6 -159, -8.6 -167 Z" fill={hair} opacity="0.35"></path>
-          <path d="M-5.4 -165 Q -2.8 -163.6 -0.4 -165" stroke="#5a2a18" stroke-width="1.2" fill="none" stroke-linecap="round"></path>
-        </g>
-      </g>
-    </g>
+  <!-- Two backpackers on the shore. Each is built from separate pieces so parts can move:
+       he reads the map and looks up now and then, she points the way along the route.
+       Written as raw SVG, because Astro would otherwise turn SVG image tags into HTML ones. -->
+  <g transform="translate(692 658) scale(1.15) translate(-692 -658)">
+    <g class="travellers" set:html={travellers}></g>
   </g>
 </g>
