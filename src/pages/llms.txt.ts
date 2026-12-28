@@ -41,6 +41,8 @@ export const GET: APIRoute = async ({ site }) => {
     ...[...worldHeritage, ...tentative, ...otherUnesco].map((h) => `- ${h.name} (${h.status}, ${h.year}): ${h.text}`),
     `- Protected monuments: the Archaeological Survey of India lists ${asiEntries} in Odisha, in ${protectedMonuments.length} districts.`,
     '',
+    `## Nature: waterfalls, hills and forests ([full page](${url('/nature/')}))`,
+    '',
     '## Pages',
     '',
     `- [Home: map of all ${districts.length} districts](${url('/')})`,

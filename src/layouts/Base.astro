@@ -18,7 +18,7 @@ interface Props {
 
 const { title, description, tone = 'home', jsonLd, noindex = false, languages = false } = Astro.props;
 const ogImage = Astro.site ? new URL('/og.png', Astro.site).href : '/og.png';
-const themeColor = { northern: '#0f766e', central: '#b4432a', southern: '#4338ca', food: '#1d4d34', heritage: '#4a3b30' }[tone] ?? '#8c2f1d';
+const themeColor = { northern: '#0f766e', central: '#b4432a', southern: '#4338ca', food: '#1d4d34', heritage: '#4a3b30', nature: '#1d4a57' }[tone] ?? '#8c2f1d';
 const site = 'Odisha, district by district';
 const fullTitle = title ?? site;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
@@ -83,11 +83,12 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
           </span>
         </a>
         <nav class="site-nav" aria-label="Main">
-          <a href="/#start">{languages ? <T en="Places to start" or="ଆରମ୍ଭ ପାଇଁ ସ୍ଥାନ" /> : 'Places to start'}</a>
+          <a href="/#start" class="nav-extra">{languages ? <T en="Places to start" or="ଆରମ୍ଭ ପାଇଁ ସ୍ଥାନ" /> : 'Places to start'}</a>
           <a href="/#browse">{languages ? <T en="Districts" or="ଜିଲ୍ଲା" /> : 'Districts'}</a>
           <a href="/food/">{languages ? <T en="Food" or="ଖାଦ୍ୟ" /> : 'Food'}</a>
+          <a href="/nature/">{languages ? <T en="Nature" or="ପ୍ରକୃତି" /> : 'Nature'}</a>
           <a href="/heritage/">{languages ? <T en="Heritage" or="ଐତିହ୍ୟ" /> : 'Heritage'}</a>
-          <a href="/#about">{languages ? <T en="About Odisha" or="ଓଡ଼ିଶା ବିଷୟରେ" /> : 'About Odisha'}</a>
+          <a href="/#about" class="nav-extra">{languages ? <T en="About Odisha" or="ଓଡ଼ିଶା ବିଷୟରେ" /> : 'About Odisha'}</a>
           <a href="/#search-input" class="nav-search" aria-label="Search">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
             <span>{languages ? <T en="Search" or="ଖୋଜନ୍ତୁ" /> : 'Search'}</span>

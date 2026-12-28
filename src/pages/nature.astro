@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import KindIcon from '../components/KindIcon.astro';
+import { natureGroups } from '../data/nature';
+import { placeNamed } from '../data/places';
+import { faqLd, type QA } from '../data/faq';
+
+const groups = await Promise.all(
+  natureGroups.map(async (g) => ({ ...g, places: await Promise.all(g.picks.map((x) => placeNamed(x.d, x.p))) })),
+);
+const total = groups.reduce((n, g) => n + g.places.length, 0);
+
+const faq: QA[] = [
+  {
+    q: 'When is the best time to see waterfalls in Odisha?',
+    a: 'Just after the monsoon, from September to November, when the rivers are full. By April and May many falls are much thinner.',
+  },
+  {
+    q: 'What is the highest peak in Odisha?',
+    a: 'Deomali in Koraput district, in the Eastern Ghats. Mahendragiri in Gajapati district, at about 1,500 m, is another of the highest peaks.',
+  },
+  {
+    q: 'Where can I see tigers and crocodiles in Odisha?',
+    a: 'Similipal National Park in Mayurbhanj is a tiger reserve, and Bhitarkanika National Park in Kendrapara is known for its saltwater crocodiles.',
+  },
+  {
+    q: 'Is it safe to swim at waterfalls?',
+    a: 'Rocks near falls are slippery and pools can be deep, with strong currents after rain. Stay back from the edge, follow local signs and ask locals before going into the water.',
+  },
+];
+
+const page = Astro.site ? new URL('/nature/', Astro.site).href : undefined;
+---
+
+<Base
+  tone="nature"
+  title="Waterfalls, hikes and forests in Odisha: a guide for nature lovers"
+  description={`${total} places for nature lovers in Odisha: waterfalls like Khandadhar and Duduma, hills like Deomali and Mahendragiri, gorges, and national parks such as Similipal and Bhitarkanika.`}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Article',
+        headline: 'Waterfalls, hikes and forests in Odisha',
+        url: page,
+        inLanguage: 'en',
+        mainEntity: {
+          '@type': 'ItemList',
+          name: 'Nature in Odisha',
+          numberOfItems: total,
+          itemListElement: groups
+            .flatMap((g) => g.places)
+            .map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: page ? new URL(p.href, page).href : undefined })),
+        },
+      },
+      faqLd(faq),
+    ],
+  }}
+>
+  <div class="band nature-hero-band">
+    <section class="nature-hero">
+      <h1>Waterfalls, hills and forests</h1>
+      <p class="lede">
+        Away from the coast, Odisha is green hills, sal forest and rivers falling over rocky edges. These are the places
+        for a walk in the forest, a picnic by a fall, or a long look at the view.
+      </p>
+      <ul class="nature-jump" aria-label="Jump to">
+        {groups.map((g) => (
+          <li>
+            <a href={`#${g.id}`}>
+              <KindIcon kind={g.kind} />
+              {g.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+  <div class="band ikat" aria-hidden="true"></div>
+
+  {groups.map((g) => (
+    <section class="section nature-group" id={g.id} aria-labelledby={`${g.id}-title`}>
+      <header class="section-head nature-head">
+        <KindIcon kind={g.kind} class="nature-head-icon" />
+        <div>
+          <h2 id={`${g.id}-title`} class="section-title">{g.title}</h2>
+          <p>{g.intro}</p>
+        </div>
+      </header>
+      <ul class="starter-grid nature-grid">
+        {g.places.map((p) => (
+          <li class={p.district.division}>
+            <a href={p.href}>
+              <span class="starter-name">{p.name}</span>
+              <span class="starter-line">{p.summary}</span>
+              <span class="starter-district">{p.district.name}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <div class="section home-faq">
+    <Faq items={faq} title="Quick answers for nature lovers" />
+  </div>
+</Base>

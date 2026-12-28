@@ -179,6 +179,7 @@ a:focus-visible, summary:focus-visible, input:focus-visible {
 
 .site-nav { display: flex; align-items: center; gap: var(--s-1); font-size: 15px; }
 .site-nav a {
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: var(--s-2);
@@ -783,6 +784,29 @@ a:focus-visible, summary:focus-visible, input:focus-visible {
 }
 .food-jump a:hover { background: #fff; color: var(--ink); }
 
+/* Medium screens: the two home page shortcuts step aside so the menu stays on one line. */
+@media (max-width: 1240px) { .site-nav .nav-extra { display: none; } }
+
+/* Nature page: the colour of a forest river. */
+.nature { --c: #1d4a57; --tint: #dbe9ec; }
+.nature-hero-band { background: var(--c); color: var(--cream); }
+.nature-hero { padding: var(--s-6) 0 var(--s-8); max-width: 860px; }
+.nature-hero h1 { font-size: clamp(44px, 6vw, 80px); color: var(--cream); }
+.nature-hero .lede { color: rgba(251, 244, 230, 0.86); max-width: 60ch; }
+.nature-jump { display: flex; flex-wrap: wrap; gap: var(--s-2); list-style: none; margin: var(--s-6) 0 0; padding: 0; }
+.nature-jump a {
+  display: inline-flex; align-items: center; gap: var(--s-2);
+  min-height: 44px; padding: 0 var(--s-4);
+  border: 1px solid rgba(251, 244, 230, 0.32); border-radius: var(--radius);
+  color: var(--cream); font-size: 15px; font-weight: 600; text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+.nature-jump a:hover { background: var(--cream); color: var(--c); }
+.nature-jump .kind-icon { width: 22px; height: 22px; }
+.nature-head { display: flex; gap: var(--s-4); align-items: flex-start; max-width: 760px; }
+.nature-head .nature-head-icon { width: 44px; height: 44px; color: var(--c); margin-top: 4px; }
+.nature-grid .starter-line { display: block; }
+
 /* Heritage page: the colour of temple stone. */
 .heritage { --c: #4a3b30; --tint: #ece4d8; }
 .heritage-hero-band { background: var(--c); color: var(--cream); }
@@ -1273,4 +1297,11 @@ html[data-lang='or'] .hero-map-hint { font-size: 14px; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Nature page on phones: a plain stacked list, not the swipe row of the home page. */
+@media (max-width: 600px) {
+  .starter-grid.nature-grid { display: grid; grid-template-columns: 1fr; overflow: visible; margin-inline: 0; padding: 0; }
+  .nature-grid li { flex: none; }
+  .nature-grid a { min-height: 0; }
 }

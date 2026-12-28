@@ -9,6 +9,8 @@ export interface Place {
   href: string;
   /** Words from the place's description, so searching "Lingaraj" or "dolphin" finds it. */
   keywords: string[];
+  /** The first paragraph of the place's description, as plain text. */
+  summary: string;
 }
 
 // Common words that would only add noise to a search.
@@ -20,6 +22,16 @@ const STOP = new Set(
 function wordsIn(text: string): string[] {
   const words = text.toLowerCase().match(/[a-z]{4,}/g) ?? [];
   return [...new Set(words.filter((w) => !STOP.has(w)))];
+}
+
+/** The first paragraph of a section, with Markdown links and emphasis removed. */
+function firstParagraph(text: string): string {
+  const para = text.trim().split(/\n\s*\n/)[0] ?? '';
+  return para
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/[*_`]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 /** Splits a district guide into its ### sections, keyed by heading text. */
@@ -55,6 +67,7 @@ export async function getPlaces(): Promise<Place[]> {
           district,
           href: `/districts/${district.slug}/#${h.slug}`,
           keywords: wordsIn(text.get(h.text) ?? ''),
+          summary: firstParagraph(text.get(h.text) ?? ''),
         });
     }
   }

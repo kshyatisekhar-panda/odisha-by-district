@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { districts } from '../data/districts';
 
 export const GET: APIRoute = ({ site }) => {
-  const paths = ['/', '/food/', '/heritage/', ...districts.map((d) => `/districts/${d.slug}/`)];
+  const paths = ['/', '/food/', '/heritage/', '/nature/', ...districts.map((d) => `/districts/${d.slug}/`)];
   const today = new Date().toISOString().slice(0, 10);
   const urls = paths
     .map((p) => `  <url><loc>${new URL(p, site).href}</loc><lastmod>${today}</lastmod></url>`)
