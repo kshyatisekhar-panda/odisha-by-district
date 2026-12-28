@@ -1080,7 +1080,7 @@ html[data-lang='or'] .hero-map-hint { font-size: 14px; }
 /* One column: a faded shadow in the empty space beside "by district",
    so the hero takes no extra room. */
 @media (max-width: 900px) {
-  .hero-art { left: auto; right: 0; top: 34px; width: 44%; height: clamp(150px, 40vw, 250px); opacity: 0.38; }
+  .hero-art { left: auto; right: 0; top: -48px; width: 62%; height: clamp(210px, 60vw, 330px); opacity: 0.38; }
 }
 @keyframes travellers-in { from { opacity: 0; transform: translateX(-40px); } }
 
