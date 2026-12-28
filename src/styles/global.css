@@ -168,12 +168,9 @@ a:focus-visible, summary:focus-visible, input:focus-visible {
   white-space: nowrap;
   min-width: 0;
 }
-/* The mark: the Odia letter ଓ, the first letter of ଓଡ଼ିଶା, drawn as a road with a
-   dashed centre line, ending at a teal stop like the ones on the map. */
+/* The mark: the Odia letter ଓ, the first letter of ଓଡ଼ିଶା, drawn as one clean line. */
 .wm-mark { width: 36px; height: 40px; flex: none; }
-.wm-road { stroke: var(--cream); stroke-width: 30; }
-.wm-lane { stroke: var(--c); stroke-width: 7; stroke-dasharray: 22 18; }
-.wm-stop { fill: var(--teal-bright); stroke: var(--c); stroke-width: 7; }
+.wm-road { stroke: var(--cream); stroke-width: 28; }
 .wm-text { display: flex; flex-direction: column; line-height: 1.1; min-width: 0; }
 .wm-name { font-family: var(--serif); font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
 /* "by district" in a brush script: the logo part of the name. */
