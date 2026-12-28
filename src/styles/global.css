@@ -19,6 +19,7 @@
 
   /* One colour per division: sal forest, laterite, the southern hills. */
   --northern: #0f766e;
+  --teal-bright: #5fd0c0;
   --northern-tint: #cdeae6;
   --central: #b4432a;
   --central-tint: #f5d0c3;
@@ -157,14 +158,20 @@ a:focus-visible, summary:focus-visible, input:focus-visible {
   min-height: 72px;
 }
 
+/* The wordmark: a small round mark, the name, and a personal line under it. */
 .wordmark {
-  font-family: var(--serif);
-  font-size: 20px;
-  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   text-decoration: none;
   white-space: nowrap;
+  min-width: 0;
 }
-.wordmark span { opacity: 0.75; font-weight: 400; }
+.wm-mark { width: 30px; height: 30px; flex: none; }
+.wm-diamond { fill: var(--teal-bright); }
+.wm-text { display: flex; flex-direction: column; line-height: 1.1; min-width: 0; overflow: hidden; }
+.wm-name { font-family: var(--serif); font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
+.wm-tag { font-size: 12.5px; font-weight: 500; opacity: 0.78; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; }
 
 .site-nav { display: flex; align-items: center; gap: var(--s-1); font-size: 15px; }
 .site-nav a {
@@ -1011,7 +1018,6 @@ a:focus-visible, summary:focus-visible, input:focus-visible {
 
 
 /* English and Odia: only the chosen language shows. */
-.wordmark > [data-en], .wordmark > [data-or] { opacity: 1; font-family: var(--serif); font-size: inherit; font-weight: inherit; }
 html:not([data-lang='or']) [data-or] { display: none; }
 html[data-lang='or'] [data-en] { display: none; }
 [lang='or'] { letter-spacing: 0; }
@@ -1044,6 +1050,9 @@ html[data-lang='or'] .hero-map-hint { font-size: 14px; }
 .lang-switch button[aria-pressed='true'] { background: var(--cream); color: var(--laterite); }
 .lang-switch button:focus-visible { outline: 3px solid var(--turmeric); outline-offset: -3px; }
 
+
+/* The smallest phones: the round mark steps aside so the name and the personal line fit. */
+@media (max-width: 359px) { .wm-mark { display: none; } }
 
 /* The first trip route and the two travellers on the hero map. */
 .journey { pointer-events: none; }
@@ -1143,7 +1152,18 @@ html[data-lang='or'] .hero-map-hint { font-size: 14px; }
 
 @media (max-width: 600px) {
   body { font-size: 16.5px; }
-  .wordmark span span { display: none; }
+  .wm-rest { display: none; }
+  .header-row { gap: var(--s-3); }
+  .lang-switch { margin-left: 2px; }
+  .lang-switch button { padding: 0 10px; font-size: 13.5px; }
+  .site-nav .nav-search { padding: 0 11px; }
+  .site-nav { flex: none; }
+  .wm-mark { width: 22px; height: 22px; }
+  .wordmark { gap: 7px; }
+  .wm-name { font-size: 18px; }
+  .wm-tag { font-size: 11px; }
+  /* Search keeps only its icon on phones, to make room for the wordmark. */
+  .nav-search span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .header-row { min-height: 60px; }
   .lede { font-size: 17.5px; }
   .search input { height: 52px; font-size: 16px; }
