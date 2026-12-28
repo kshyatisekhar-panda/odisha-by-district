@@ -391,12 +391,14 @@ a:focus-visible, summary:focus-visible, input:focus-visible {
 }
 .starter-grid a:hover { box-shadow: var(--shadow); border-color: var(--ink); }
 .starter-kind {
-  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: 14px;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
   color: var(--c);
 }
+.kind-icon { width: 30px; height: 30px; flex: none; }
 .starter-name {
   margin-top: var(--s-3);
   font-family: var(--serif);

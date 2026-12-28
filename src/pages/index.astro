@@ -7,6 +7,7 @@ import { faqLd, homeFaq } from '../data/faq';
 import { divisions, districts, districtsIn } from '../data/districts';
 import { placeNamed } from '../data/places';
 import { author } from '../data/author';
+import KindIcon from '../components/KindIcon.astro';
 import T from '../components/T.astro';
 import TravellersArt from '../components/TravellersArt.astro';
 import { odiaDigits, divisionOdia } from '../data/odia';
@@ -129,7 +130,7 @@ const starters = await Promise.all(
       {starters.map((s) => (
         <li class={s.place.district.division}>
           <a href={s.place.href}>
-            <span class="starter-kind">{s.kind}</span>
+            <span class="starter-kind"><KindIcon kind={s.kind} />{s.kind}</span>
             <span class="starter-name">{s.p}</span>
             <span class="starter-line">{s.line}</span>
             <span class="starter-district">{s.place.district.name}</span>
