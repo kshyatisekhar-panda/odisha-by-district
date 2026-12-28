@@ -781,6 +781,65 @@ a:focus-visible, summary:focus-visible, input:focus-visible {
 }
 .food-jump a:hover { background: #fff; color: var(--ink); }
 
+/* Heritage page: the colour of temple stone. */
+.heritage { --c: #4a3b30; --tint: #ece4d8; }
+.heritage-hero-band { background: var(--c); color: var(--cream); }
+.heritage-hero { padding: var(--s-6) 0 var(--s-8); max-width: 820px; }
+.heritage-hero h1 { font-size: clamp(44px, 6vw, 80px); color: var(--cream); }
+.heritage-hero .lede { color: rgba(251, 244, 230, 0.86); max-width: 60ch; }
+.heritage-counts { display: flex; flex-wrap: wrap; gap: var(--s-3); list-style: none; margin: var(--s-6) 0 0; padding: 0; }
+.heritage-counts a {
+  display: flex; align-items: baseline; gap: var(--s-2);
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid rgba(251, 244, 230, 0.3); border-radius: var(--radius);
+  color: var(--cream); text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+.heritage-counts a:hover { background: var(--cream); color: var(--c); }
+.heritage-counts strong { font-family: var(--serif); font-size: 30px; font-weight: 650; line-height: 1; font-variant-numeric: tabular-nums; }
+.heritage-counts span { font-size: 15px; }
+
+.wh-feature {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--s-7);
+  align-items: center; margin-top: var(--s-6);
+  padding: var(--s-7); background: var(--card); box-shadow: var(--shadow); border-radius: var(--radius);
+}
+.wh-feature .wh-year { margin: 0; font-family: var(--serif); font-size: clamp(64px, 9vw, 120px); font-weight: 650; line-height: 0.9; color: var(--c); letter-spacing: -0.04em; }
+.wh-feature .wh-year span { display: block; font-family: var(--sans); font-size: 16px; font-weight: 500; letter-spacing: 0; color: var(--muted); margin-bottom: var(--s-2); }
+.wh-feature h3 { font-size: clamp(28px, 3.4vw, 40px); margin: 0 0 var(--s-3); }
+.wh-feature p { margin: 0 0 var(--s-3); font-size: 18px; max-width: 58ch; }
+
+.u-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); list-style: none; margin: 0; padding: 0; }
+.u-grid-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.u-card { padding: var(--s-6); background: var(--card); box-shadow: var(--shadow); border-radius: var(--radius); display: flex; flex-direction: column; }
+.u-card h3 { font-size: 23px; margin: var(--s-2) 0 var(--s-3); }
+.u-card p { margin: 0 0 var(--s-3); }
+.u-meta { font-size: 14px; font-weight: 600; color: var(--c); }
+.u-where { margin-top: auto !important; display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); font-weight: 600; font-size: 15px; }
+.u-where a { color: var(--ink); text-decoration-color: var(--c); text-underline-offset: 3px; }
+
+.pm-grid { columns: 3 300px; column-gap: var(--s-6); }
+.pm-district { break-inside: avoid; margin-bottom: var(--s-6); padding-top: var(--s-4); border-top: 2px solid var(--ink); }
+.pm-district h3 { display: flex; justify-content: space-between; align-items: baseline; font-size: 22px; margin: 0 0 var(--s-3); }
+.pm-district h3 a { color: var(--ink); text-decoration: none; }
+.pm-district h3 a:hover { text-decoration: underline; text-decoration-color: var(--c); }
+.pm-count { font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pm-district ul { list-style: none; margin: 0; padding: 0; }
+.pm-district li { padding: var(--s-2) 0; border-bottom: 1px solid rgba(30, 26, 22, 0.1); }
+.pm-name { display: block; font-weight: 500; }
+.pm-place { display: block; font-size: 14.5px; color: var(--muted); }
+.pm-note { display: block; font-size: 13.5px; color: var(--muted); font-style: normal; margin-top: 2px; }
+.pm-source { color: var(--muted); font-size: 14.5px; max-width: 70ch; }
+
+/* District pages: the protected monuments in that district. */
+.local-heritage ul { list-style: none; margin: 0 0 var(--s-3); padding: 0; }
+.local-heritage li { padding: var(--s-2) 0; border-bottom: 1px solid rgba(30, 26, 22, 0.1); }
+
+@media (max-width: 900px) {
+  .wh-feature { grid-template-columns: 1fr; gap: var(--s-4); padding: var(--s-6); }
+  .u-grid, .u-grid-two { grid-template-columns: 1fr; }
+}
+
 /* The paper pop-up: layers hinge up from the bottom like a pop-up book, then follow the pointer. */
 .popup {
   background: linear-gradient(#f6e7da, #f1d9c6);

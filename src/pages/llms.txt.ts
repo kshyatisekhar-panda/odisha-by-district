@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import { districts, divisions, districtsIn } from '../data/districts';
 import { homeFaq } from '../data/faq';
 import { foodGroups } from '../data/food';
+import { worldHeritage, tentative, otherUnesco, protectedMonuments, asiEntries } from '../data/heritage';
 import { author } from '../data/author';
 
 // A plain text summary of the whole guide, following the llms.txt convention, so
@@ -34,6 +35,11 @@ export const GET: APIRoute = async ({ site }) => {
     `## Food ([full page](${url('/food/')}))`,
     '',
     ...foodGroups.flatMap((g) => g.dishes.map((d) => `- ${d.name} (${g.title.toLowerCase()}): ${d.text}`)),
+    '',
+    `## Heritage ([full page](${url('/heritage/')}))`,
+    '',
+    ...[...worldHeritage, ...tentative, ...otherUnesco].map((h) => `- ${h.name} (${h.status}, ${h.year}): ${h.text}`),
+    `- Protected monuments: the Archaeological Survey of India lists ${asiEntries} in Odisha, in ${protectedMonuments.length} districts.`,
     '',
     '## Pages',
     '',
