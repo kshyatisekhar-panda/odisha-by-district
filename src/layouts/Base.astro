@@ -19,7 +19,7 @@ interface Props {
 const { title, description, tone = 'home', jsonLd, noindex = false, languages = false } = Astro.props;
 const ogImage = Astro.site ? new URL('/og.png', Astro.site).href : '/og.png';
 const themeColor = { northern: '#0f766e', central: '#b4432a', southern: '#4338ca', food: '#1d4d34', heritage: '#4a3b30', nature: '#1d4a57' }[tone] ?? '#8c2f1d';
-const site = 'Odisha, district by district';
+const site = 'Odisha by district';
 const fullTitle = title ?? site;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 ---
@@ -41,7 +41,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <meta name="theme-color" content={themeColor} />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-    <meta name="apple-mobile-web-app-title" content="Odisha guide" />
+    <meta name="apple-mobile-web-app-title" content="Odisha by district" />
     <meta name="mobile-web-app-capable" content="yes" />
     {canonical && <link rel="canonical" href={canonical} />}
     {canonical && <meta property="og:url" content={canonical} />}

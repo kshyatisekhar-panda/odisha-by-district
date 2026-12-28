@@ -13,7 +13,7 @@ export const GET: APIRoute = async ({ site }) => {
   const url = (p: string) => new URL(p, site).href;
 
   const lines = [
-    '# Odisha, district by district',
+    '# Odisha by district',
     '',
     '> A travel guide to all 30 districts of Odisha, a state on the east coast of India: the places worth visiting in each district, their history, the best time to go and how to get there.',
     '',
