@@ -1077,9 +1077,11 @@ html[data-lang='or'] .hero-map-hint { font-size: 14px; }
   pointer-events: none;
 }
 .hero-art svg { width: 100%; height: 100%; overflow: visible; }
-/* One column: no space beside the text, so they stand faded at its right edge. */
-@media (max-width: 900px) { .hero-art { left: auto; right: -2%; top: 10%; width: 60%; height: 66%; } }
-@media (max-width: 600px) { .hero-art { top: 14%; width: 74%; height: 62%; } }
+/* One column: no space beside the text, so they get their own row under the
+   division links, just above the map, and nothing sits behind the text. */
+@media (max-width: 900px) {
+  .hero-art { position: relative; left: auto; top: auto; width: 100%; height: clamp(210px, 52vw, 290px); margin-top: var(--s-3); opacity: 0.9; }
+}
 @keyframes travellers-in { from { opacity: 0; transform: translateX(-40px); } }
 
 /* The travellers' idle life: slow loops, each on its own rhythm. */
