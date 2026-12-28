@@ -1077,10 +1077,11 @@ html[data-lang='or'] .hero-map-hint { font-size: 14px; }
   pointer-events: none;
 }
 .hero-art svg { width: 100%; height: 100%; overflow: visible; }
-/* One column: no space beside the text, so they get their own row under the
-   division links, just above the map, and nothing sits behind the text. */
+/* One column: no space beside the text, so they stand at the top on the right,
+   beside the small Odia name and just above the title, never behind text. */
 @media (max-width: 900px) {
-  .hero-art { position: relative; left: auto; top: auto; width: 100%; height: clamp(210px, 52vw, 290px); margin-top: var(--s-3); opacity: 0.9; }
+  .hero-art { position: static; float: right; width: 52%; height: clamp(150px, 38vw, 230px); margin: calc(-1 * var(--s-3)) 0 var(--s-2); opacity: 0.9; }
+  .hero-text h1 { clear: both; }
 }
 @keyframes travellers-in { from { opacity: 0; transform: translateX(-40px); } }
 
