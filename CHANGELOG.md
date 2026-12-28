@@ -2,6 +2,24 @@
 
 All notable changes to this site. Versions follow [semantic versioning](https://semver.org).
 
+## 1.1.0 (2026-12-28)
+
+### Added
+
+- Odia on the home page: a switch between English and Odia for the top of the page and the menu.
+- Two travellers in the hero, a faded picture standing between the title and the map, with her pointing at the map.
+- A heritage page: the Konark Sun Temple, the UNESCO tentative list, Chhau dance, Simlipal, and all 81 monuments protected by the Archaeological Survey of India, by district.
+- Protected monuments on each district page.
+- A nature page with waterfalls, temples by falling water, hills and gorges, and forests and wildlife.
+- Line icons for each kind of place on the starter cards.
+- Public domain photos of Gudguda waterfall and the Konark Sun Temple.
+
+### Changed
+
+- A new name and logo: Odisha by district, with the Odia letter ଓ as the mark and "by district" in a brush script. New app icons, favicon and share image.
+- A personal line under the name in the header: a local's travel notes.
+- The menu keeps to one line on smaller laptops.
+
 ## 1.0.0 (2026-12-27)
 
 The first public version of Odisha, district by district.
