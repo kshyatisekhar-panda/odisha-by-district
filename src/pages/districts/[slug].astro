@@ -1,4 +1,5 @@
 ---
+import { monumentsIn } from '../../data/heritage';
 import { getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import OdishaMap from '../../components/OdishaMap.astro';
@@ -29,6 +30,7 @@ const description =
   entry?.data.intro ?? `${district.name} district in the ${division.name} of Odisha, India: places to visit, history and when to go.`;
 
 const localFood = allDishes.filter((f) => f.where?.slug === district.slug);
+const localHeritage = monumentsIn(district.slug);
 const centre = (map.districts as Record<string, { lat: number; lon: number }>)[district.boundary];
 
 const faq: QA[] = [
@@ -115,6 +117,7 @@ const jsonLd = {
                 <a href={`#${h.slug}`}>{h.text}</a>
               </li>
             ))}
+            {localHeritage.length > 0 && <li><a href="#local-heritage-title">Protected monuments</a></li>}
             {localFood.length > 0 && <li><a href="#local-food-title">Food to try here</a></li>}
             <li><a href="#quick-answers">Quick answers</a></li>
           </ol>
@@ -143,6 +146,20 @@ const jsonLd = {
           <div class="prose">
             <content.Content />
           </div>
+          {localHeritage.length > 0 && (
+            <section class="local-heritage" aria-labelledby="local-heritage-title">
+              <h2 id="local-heritage-title">Protected monuments</h2>
+              <ul>
+                {localHeritage.map((m) => (
+                  <li>
+                    <span class="pm-name">{m.name}</span>
+                    {m.place && <span class="pm-place">{m.place}</span>}
+                  </li>
+                ))}
+              </ul>
+              <a class="dish-where" href={`/heritage/#pm-${district.slug}`}>All heritage sites in Odisha</a>
+            </section>
+          )}
           {localFood.length > 0 && (
             <section class="local-food" aria-labelledby="local-food-title">
               <h2 id="local-food-title">Food to try here</h2>

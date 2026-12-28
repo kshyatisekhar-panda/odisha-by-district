@@ -1,0 +1,165 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import { worldHeritage, tentative, otherUnesco, protectedMonuments, asiEntries, monumentCount, type UnescoSite } from '../data/heritage';
+import { faqLd, type QA } from '../data/faq';
+
+const faq: QA[] = [
+  {
+    q: 'How many UNESCO World Heritage Sites are there in Odisha?',
+    a: 'One: the Sun Temple at Konark in Puri district, inscribed in 1984.',
+  },
+  {
+    q: 'Which places in Odisha are on the UNESCO tentative list?',
+    a: 'Ekamra Kshetra, the temple city of Bhubaneswar, and Chilika Lake, both added in 2014, and the Buddhist sites of Ratnagiri, Udayagiri and Lalitgiri, added in 2026. A place on the tentative list can be nominated later, but it is not yet a World Heritage Site.',
+  },
+  {
+    q: 'Is the Jagannath temple in Puri a UNESCO site?',
+    a: 'No. The Jagannath temple and its shrines are protected by the Archaeological Survey of India as a monument of national importance, but the temple is not on a UNESCO list.',
+  },
+  {
+    q: 'How many protected monuments does Odisha have?',
+    a: `The Archaeological Survey of India lists ${asiEntries} centrally protected monuments and sites in Odisha. One of them, the Asurgarh fort in Kalahandi, appears twice in that list, so this page shows ${monumentCount} places, grouped by district.`,
+  },
+];
+
+const page = Astro.site ? new URL('/heritage/', Astro.site).href : undefined;
+const allUnesco = [...worldHeritage, ...tentative, ...otherUnesco];
+---
+
+<Base
+  tone="heritage"
+  title="Heritage sites in Odisha: UNESCO and protected monuments by district"
+  description="Every heritage site in Odisha in one place: the Konark Sun Temple, the UNESCO tentative list, Chhau dance, Simlipal, and all monuments protected by the Archaeological Survey of India, by district."
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Article',
+        headline: 'Heritage sites in Odisha',
+        url: page,
+        inLanguage: 'en',
+        mainEntity: {
+          '@type': 'ItemList',
+          name: 'UNESCO recognition in Odisha',
+          numberOfItems: allUnesco.length,
+          itemListElement: allUnesco.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name })),
+        },
+      },
+      faqLd(faq),
+    ],
+  }}
+>
+  <div class="band heritage-hero-band">
+    <section class="heritage-hero photo-hero">
+      <div>
+      <h1>Heritage of Odisha</h1>
+      <p class="lede">
+        Temples, Buddhist hills, rock edicts and old forts. Here is everything UNESCO and the Archaeological Survey of
+        India recognise in Odisha, with the district each one is in.
+      </p>
+      <ul class="heritage-counts">
+        <li>
+          <a href="#world-heritage"><strong>1</strong><span>World Heritage Site</span></a>
+        </li>
+        <li>
+          <a href="#tentative"><strong>{tentative.length}</strong><span>on UNESCO's tentative list</span></a>
+        </li>
+        <li>
+          <a href="#protected"><strong>{asiEntries}</strong><span>protected monuments</span></a>
+        </li>
+      </ul>
+      </div>
+      <figure class="hero-photo">
+        <img src="/photos/konark-front.webp" width="1400" height="1050" alt="Carved stone pillars of the dance hall at Konark, with the temple's porch hall rising behind" fetchpriority="high" />
+        <figcaption>Sun Temple, Konark</figcaption>
+      </figure>
+    </section>
+  </div>
+  <div class="band ikat" aria-hidden="true"></div>
+
+  <section class="section" id="world-heritage" aria-labelledby="wh-title">
+    <h2 id="wh-title" class="section-title">The World Heritage Site</h2>
+    {worldHeritage.map((s) => (
+      <article class="wh-feature">
+        <img class="wh-photo" src="/photos/konark-wheel.webp" width="715" height="715" alt="One of the carved stone chariot wheels of the Konark Sun Temple" loading="lazy" />
+        <div>
+          <p class="wh-year"><span>Inscribed</span> {s.year}</p>
+          <h3>{s.name}</h3>
+          <p>{s.text}</p>
+          <p class="u-where">{s.where.map((w) => <a href={`/districts/${w.slug}/`}>{w.label}</a>)}</p>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="section" id="tentative" aria-labelledby="tl-title">
+    <header class="section-head">
+      <h2 id="tl-title" class="section-title">On UNESCO's tentative list</h2>
+      <p>Places India has put forward as candidates. They can be nominated later, but they are not World Heritage Sites yet.</p>
+    </header>
+    <ul class="u-grid">
+      {tentative.map((s: UnescoSite) => (
+        <li class="u-card">
+          <p class="u-meta">{s.status}, {s.year}</p>
+          <h3>{s.name}</h3>
+          <p>{s.text}</p>
+          <p class="u-where">{s.where.map((w) => <a href={`/districts/${w.slug}/`}>{w.label}</a>)}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section" id="more-unesco" aria-labelledby="mu-title">
+    <header class="section-head">
+      <h2 id="mu-title" class="section-title">Also recognised by UNESCO</h2>
+    </header>
+    <ul class="u-grid u-grid-two">
+      {otherUnesco.map((s: UnescoSite) => (
+        <li class="u-card">
+          <p class="u-meta">{s.status}, {s.year}</p>
+          <h3>{s.name}</h3>
+          <p>{s.text}</p>
+          <p class="u-where">{s.where.map((w) => <a href={`/districts/${w.slug}/`}>{w.label}</a>)}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section" id="protected" aria-labelledby="pm-title">
+    <header class="section-head">
+      <h2 id="pm-title" class="section-title">Protected monuments, district by district</h2>
+      <p>
+        The Archaeological Survey of India protects {asiEntries} monuments and sites in Odisha as being of national
+        importance. One, the Asurgarh fort, is listed twice, so there are {monumentCount} places below.
+      </p>
+    </header>
+    <div class="pm-grid">
+      {protectedMonuments.map((d) => (
+        <section class="pm-district" aria-labelledby={`pm-${d.slug}`}>
+          <h3 id={`pm-${d.slug}`}>
+            <a href={`/districts/${d.slug}/`}>{d.district}</a>
+            <span class="pm-count">{d.items.length}</span>
+          </h3>
+          <ul>
+            {d.items.map((m) => (
+              <li>
+                <span class="pm-name">{m.name}</span>
+                {m.place && <span class="pm-place">{m.place}</span>}
+                {m.note && <span class="pm-note">{m.note}</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+    <p class="pm-source">
+      Source: the Archaeological Survey of India list of centrally protected monuments (Bhubaneswar and Puri circles).
+      Names are written plainly here.
+    </p>
+  </section>
+
+  <div class="section home-faq">
+    <Faq items={faq} title="Quick answers about heritage in Odisha" />
+  </div>
+</Base>

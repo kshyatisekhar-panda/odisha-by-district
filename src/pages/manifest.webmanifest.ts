@@ -4,8 +4,8 @@ import type { APIRoute } from 'astro';
 export const GET: APIRoute = () =>
   new Response(
     JSON.stringify({
-      name: 'Odisha, district by district',
-      short_name: 'Odisha guide',
+      name: 'Odisha by district',
+      short_name: 'Odisha by district',
       description: 'A travel guide to all 30 districts of Odisha, India: places to visit, history and when to go.',
       lang: 'en',
       start_url: '/',

@@ -19,14 +19,16 @@
 
   /* One colour per division: sal forest, laterite, the southern hills. */
   --northern: #0f766e;
+  --teal-bright: #5fd0c0;
+  --script: 'Yellowtail', 'Brush Script MT', cursive;
   --northern-tint: #cdeae6;
   --central: #b4432a;
   --central-tint: #f5d0c3;
   --southern: #4338ca;
   --southern-tint: #dedcfb;
 
-  --serif: 'Bricolage Grotesque', system-ui, sans-serif;
-  --sans: 'Hanken Grotesk', system-ui, sans-serif;
+  --serif: 'Bricolage Grotesque', 'Noto Sans Oriya', system-ui, sans-serif;
+  --sans: 'Hanken Grotesk', 'Noto Sans Oriya', system-ui, sans-serif;
   --odia: 'Noto Sans Oriya', var(--sans);
 
   /* One spacing scale for the whole site. */
@@ -157,17 +159,27 @@ a:focus-visible, summary:focus-visible, input:focus-visible {
   min-height: 72px;
 }
 
+/* The wordmark: a small round mark, the name, and a personal line under it. */
 .wordmark {
-  font-family: var(--serif);
-  font-size: 20px;
-  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   text-decoration: none;
   white-space: nowrap;
+  min-width: 0;
 }
-.wordmark span { opacity: 0.75; font-weight: 400; }
+/* The mark: the Odia letter ଓ, the first letter of ଓଡ଼ିଶା, drawn as one clean line. */
+.wm-mark { width: 36px; height: 40px; flex: none; }
+.wm-road { stroke: var(--cream); stroke-width: 28; }
+.wm-text { display: flex; flex-direction: column; line-height: 1.1; min-width: 0; }
+.wm-name { font-family: var(--serif); font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
+/* "by district" in a brush script: the logo part of the name. */
+.wm-script { font-family: var(--script); font-weight: 400; font-size: 1.3em; letter-spacing: 0; color: var(--turmeric); margin-left: 0.3em; padding-right: 0.2em; line-height: 0.8; position: relative; top: 0.04em; }
+.wm-tag { font-size: 12.5px; font-weight: 500; opacity: 0.78; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; }
 
 .site-nav { display: flex; align-items: center; gap: var(--s-1); font-size: 15px; }
 .site-nav a {
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: var(--s-2);
@@ -345,7 +357,7 @@ a:focus-visible, summary:focus-visible, input:focus-visible {
   line-height: 1.2;
   color: #fff;
 }
-.facts-strip dd span {
+.facts-strip dd .fact-note {
   display: block;
   font-family: var(--sans);
   font-size: 13px;
@@ -380,12 +392,14 @@ a:focus-visible, summary:focus-visible, input:focus-visible {
 }
 .starter-grid a:hover { box-shadow: var(--shadow); border-color: var(--ink); }
 .starter-kind {
-  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: 14px;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
   color: var(--c);
 }
+.kind-icon { width: 30px; height: 30px; flex: none; }
 .starter-name {
   margin-top: var(--s-3);
   font-family: var(--serif);
@@ -770,6 +784,103 @@ a:focus-visible, summary:focus-visible, input:focus-visible {
 }
 .food-jump a:hover { background: #fff; color: var(--ink); }
 
+/* Medium screens: the two home page shortcuts step aside so the menu stays on one line. */
+@media (max-width: 1240px) { .site-nav .nav-extra { display: none; } }
+
+/* Nature page: the colour of a forest river. */
+.nature { --c: #1d4a57; --tint: #dbe9ec; }
+.nature-hero-band { background: var(--c); color: var(--cream); }
+.nature-hero { padding: var(--s-6) 0 var(--s-8); }
+.nature-hero h1 { font-size: clamp(44px, 6vw, 80px); color: var(--cream); }
+.nature-hero .lede { color: rgba(251, 244, 230, 0.86); max-width: 60ch; }
+.nature-jump { display: flex; flex-wrap: wrap; gap: var(--s-2); list-style: none; margin: var(--s-6) 0 0; padding: 0; }
+.nature-jump a {
+  display: inline-flex; align-items: center; gap: var(--s-2);
+  min-height: 44px; padding: 0 var(--s-4);
+  border: 1px solid rgba(251, 244, 230, 0.32); border-radius: var(--radius);
+  color: var(--cream); font-size: 15px; font-weight: 600; text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+.nature-jump a:hover { background: var(--cream); color: var(--c); }
+.nature-jump .kind-icon { width: 22px; height: 22px; }
+.nature-head { display: flex; gap: var(--s-4); align-items: flex-start; max-width: 760px; }
+.nature-head .nature-head-icon { width: 44px; height: 44px; color: var(--c); margin-top: 4px; }
+.nature-grid .starter-line { display: block; }
+
+/* A hero with a photograph beside the text (heritage and nature pages). */
+.photo-hero { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s-8); align-items: center; }
+.hero-photo { margin: 0; }
+.hero-photo img { display: block; width: 100%; height: auto; max-height: 560px; object-fit: cover; border-radius: var(--radius); box-shadow: 0 0 0 1.5px rgba(251, 244, 230, 0.25); }
+.hero-photo figcaption { margin-top: var(--s-2); font-size: 14px; color: rgba(251, 244, 230, 0.75); }
+.nature-hero .hero-photo img { aspect-ratio: 4 / 5; }
+.heritage-hero .hero-photo img { aspect-ratio: 4 / 3; }
+@media (max-width: 900px) {
+  .photo-hero { grid-template-columns: 1fr; gap: var(--s-6); }
+  .hero-photo img { max-height: 420px; }
+  .nature-hero .hero-photo img { aspect-ratio: 4 / 3; }
+}
+
+/* Heritage page: the colour of temple stone. */
+.heritage { --c: #4a3b30; --tint: #ece4d8; }
+.heritage-hero-band { background: var(--c); color: var(--cream); }
+.heritage-hero { padding: var(--s-6) 0 var(--s-8); }
+.heritage-hero h1 { font-size: clamp(44px, 6vw, 80px); color: var(--cream); }
+.heritage-hero .lede { color: rgba(251, 244, 230, 0.86); max-width: 60ch; }
+.heritage-counts { display: flex; flex-wrap: wrap; gap: var(--s-3); list-style: none; margin: var(--s-6) 0 0; padding: 0; }
+.heritage-counts a {
+  display: flex; align-items: baseline; gap: var(--s-2);
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid rgba(251, 244, 230, 0.3); border-radius: var(--radius);
+  color: var(--cream); text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+.heritage-counts a:hover { background: var(--cream); color: var(--c); }
+.heritage-counts strong { font-family: var(--serif); font-size: 30px; font-weight: 650; line-height: 1; font-variant-numeric: tabular-nums; }
+.heritage-counts span { font-size: 15px; }
+
+.wh-feature {
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--s-7);
+  align-items: center; margin-top: var(--s-6);
+  padding: var(--s-7); background: var(--card); box-shadow: var(--shadow); border-radius: var(--radius);
+}
+.wh-feature .wh-year { margin: 0; font-family: var(--serif); font-size: clamp(64px, 9vw, 120px); font-weight: 650; line-height: 0.9; color: var(--c); letter-spacing: -0.04em; }
+.wh-feature .wh-year span { display: block; font-family: var(--sans); font-size: 16px; font-weight: 500; letter-spacing: 0; color: var(--muted); margin-bottom: var(--s-2); }
+.wh-photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); }
+.wh-feature .wh-year { font-size: clamp(56px, 6vw, 88px); margin-bottom: var(--s-4); }
+.wh-feature h3 { font-size: clamp(28px, 3.4vw, 40px); margin: 0 0 var(--s-3); }
+.wh-feature p { margin: 0 0 var(--s-3); font-size: 18px; max-width: 58ch; }
+
+.u-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); list-style: none; margin: 0; padding: 0; }
+.u-grid-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.u-card { padding: var(--s-6); background: var(--card); box-shadow: var(--shadow); border-radius: var(--radius); display: flex; flex-direction: column; }
+.u-card h3 { font-size: 23px; margin: var(--s-2) 0 var(--s-3); }
+.u-card p { margin: 0 0 var(--s-3); }
+.u-meta { font-size: 14px; font-weight: 600; color: var(--c); }
+.u-where { margin-top: auto !important; display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); font-weight: 600; font-size: 15px; }
+.u-where a { color: var(--ink); text-decoration-color: var(--c); text-underline-offset: 3px; }
+
+.pm-grid { columns: 3 300px; column-gap: var(--s-6); }
+.pm-district { break-inside: avoid; margin-bottom: var(--s-6); padding-top: var(--s-4); border-top: 2px solid var(--ink); }
+.pm-district h3 { display: flex; justify-content: space-between; align-items: baseline; font-size: 22px; margin: 0 0 var(--s-3); }
+.pm-district h3 a { color: var(--ink); text-decoration: none; }
+.pm-district h3 a:hover { text-decoration: underline; text-decoration-color: var(--c); }
+.pm-count { font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pm-district ul { list-style: none; margin: 0; padding: 0; }
+.pm-district li { padding: var(--s-2) 0; border-bottom: 1px solid rgba(30, 26, 22, 0.1); }
+.pm-name { display: block; font-weight: 500; }
+.pm-place { display: block; font-size: 14.5px; color: var(--muted); }
+.pm-note { display: block; font-size: 13.5px; color: var(--muted); font-style: normal; margin-top: 2px; }
+.pm-source { color: var(--muted); font-size: 14.5px; max-width: 70ch; }
+
+/* District pages: the protected monuments in that district. */
+.local-heritage ul { list-style: none; margin: 0 0 var(--s-3); padding: 0; }
+.local-heritage li { padding: var(--s-2) 0; border-bottom: 1px solid rgba(30, 26, 22, 0.1); }
+
+@media (max-width: 900px) {
+  .wh-feature { grid-template-columns: 1fr; gap: var(--s-4); padding: var(--s-6); }
+  .u-grid, .u-grid-two { grid-template-columns: 1fr; }
+}
+
 /* The paper pop-up: layers hinge up from the bottom like a pop-up book, then follow the pointer. */
 .popup {
   background: linear-gradient(#f6e7da, #f1d9c6);
@@ -1009,6 +1120,106 @@ a:focus-visible, summary:focus-visible, input:focus-visible {
 .pager-link:hover .pager-dir::after,
 .pager-link:hover .pager-dir::before { width: 28px; }
 
+
+/* English and Odia: only the chosen language shows. */
+html:not([data-lang='or']) [data-or] { display: none; }
+html[data-lang='or'] [data-en] { display: none; }
+[lang='or'] { letter-spacing: 0; }
+html[data-lang='or'] .hero h1 { line-height: 1.25; font-size: clamp(40px, 4.8vw, 66px); }
+html[data-lang='or'] .lede { line-height: 1.75; }
+/* Odia letters need more size than English capitals at the same setting. */
+html[data-lang='or'] .search-label,
+html[data-lang='or'] .facts-strip dt { font-size: 15px; letter-spacing: 0; text-transform: none; }
+html[data-lang='or'] .facts-strip dd { font-size: 23px; line-height: 1.35; }
+html[data-lang='or'] .search-count,
+html[data-lang='or'] .hero-map-hint { font-size: 14px; }
+
+.lang-switch {
+  display: inline-flex;
+  margin-left: var(--s-2);
+  border: 1px solid rgba(251, 244, 230, 0.4);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.lang-switch button {
+  min-height: 38px;
+  padding: 0 var(--s-3);
+  border: 0;
+  background: transparent;
+  color: rgba(251, 244, 230, 0.85);
+  font: 600 14px var(--sans);
+  cursor: pointer;
+}
+.lang-switch button[lang='or'] { font-family: var(--odia); }
+.lang-switch button[aria-pressed='true'] { background: var(--cream); color: var(--laterite); }
+.lang-switch button:focus-visible { outline: 3px solid var(--turmeric); outline-offset: -3px; }
+
+
+/* Small phones: the language switch shortens to EN so the logo reads in full;
+   on the very smallest the round mark and the personal line step aside. */
+.ls-short { display: none; }
+@media (max-width: 400px) {
+  .wordmark .wm-name { font-size: 18px; }
+  .ls-long { display: none; }
+  .ls-short { display: inline; }
+}
+@media (max-width: 374px) { .wordmark .wm-name { font-size: 16.5px; } .site-header .wordmark { gap: 6px; } }
+@media (max-width: 339px) { .wordmark .wm-mark, .wordmark .wm-tag { display: none; } }
+
+/* The first trip route and the two travellers on the hero map. */
+.journey { pointer-events: none; }
+.route-line {
+  fill: none;
+  stroke: #5e1d10;
+  stroke-width: 4.5;
+  stroke-dasharray: 0.1 9;
+  stroke-linecap: round;
+}
+.route-reveal { stroke-dasharray: 1; stroke-dashoffset: 1; animation: route-draw 2.4s cubic-bezier(0.45, 0, 0.2, 1) 0.5s forwards; }
+@keyframes route-draw { to { stroke-dashoffset: 0; } }
+.route-stop circle { fill: var(--northern); stroke: var(--cream); stroke-width: 2.4; }
+.route-stop { transform-box: fill-box; }
+.route-stop circle { transform-box: fill-box; transform-origin: center; animation: stop-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) backwards; animation-delay: calc(0.6s + var(--i) * 0.6s); }
+@keyframes stop-pop { from { transform: scale(0); } }
+.travellers { animation: travellers-in 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s backwards; }
+
+/* The travellers as a faded picture in the space between the hero text and the map,
+   she pointing towards the map. */
+.hero-text { position: relative; }
+.hero-text > :not(.hero-art) { position: relative; z-index: 1; }
+.hero-art {
+  position: absolute;
+  z-index: 0;
+  left: 56%;
+  top: -4%;
+  width: 80%;
+  height: 90%;
+  opacity: 0.38;
+  pointer-events: none;
+}
+.hero-art svg { width: 100%; height: 100%; overflow: visible; }
+/* One column: a faded shadow in the empty space beside "by district",
+   so the hero takes no extra room. */
+@media (max-width: 900px) {
+  .hero-art { left: auto; right: 0; top: -36px; width: 68%; height: auto; aspect-ratio: 226 / 218; max-width: 360px; opacity: 0.38; }
+}
+@keyframes travellers-in { from { opacity: 0; transform: translateX(-40px); } }
+
+/* The travellers' idle life: slow loops, each on its own rhythm. */
+.point-arm, .head-b, .breathe { transform-box: fill-box; }
+.point-arm { transform-origin: 92% 94%; animation: point 6s ease-in-out 1.4s infinite; }
+@keyframes point { 0%, 100% { transform: rotate(0deg); } 45% { transform: rotate(7deg); } 60% { transform: rotate(-3deg); } }
+.breathe { transform-origin: 50% 100%; animation: breathe 4.6s ease-in-out infinite; }
+.breathe-a { animation-duration: 4.1s; animation-delay: -1.3s; }
+@keyframes breathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.012); } }
+.head-b { transform-origin: 30% 92%; animation: look-up 7s ease-in-out 2s infinite; }
+@keyframes look-up { 0%, 45%, 85%, 100% { transform: rotate(0deg); } 55%, 75% { transform: rotate(-12deg); } }
+.route-key { display: block; margin-top: var(--s-1); opacity: 0.85; }
+@media (prefers-reduced-motion: reduce) {
+  .route-reveal { animation: none; stroke-dashoffset: 0; }
+  .route-stop circle, .travellers, .travellers * { animation: none !important; }
+}
+
 /* ---------------------------------------------------------------
    Smaller screens
    --------------------------------------------------------------- */
@@ -1053,7 +1264,18 @@ a:focus-visible, summary:focus-visible, input:focus-visible {
 
 @media (max-width: 600px) {
   body { font-size: 16.5px; }
-  .wordmark span { display: none; }
+  .header-row { gap: var(--s-3); }
+  .wm-rest [data-or] { display: none; }
+  .lang-switch { margin-left: 2px; }
+  .lang-switch button { padding: 0 10px; font-size: 13.5px; }
+  .site-nav .nav-search { padding: 0 11px; }
+  .site-nav { flex: none; }
+  .wm-mark { width: 27px; height: 30px; }
+  .wordmark { gap: 7px; }
+  .wm-name { font-size: 18px; }
+  .wm-tag { font-size: 11px; }
+  /* Search keeps only its icon on phones, to make room for the wordmark. */
+  .nav-search span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .header-row { min-height: 60px; }
   .lede { font-size: 17.5px; }
   .search input { height: 52px; font-size: 16px; }
@@ -1085,10 +1307,16 @@ a:focus-visible, summary:focus-visible, input:focus-visible {
   /* At phone size the district names on the map are too small to read; the lists below name every district. */
   .odisha-map .labels { display: none; }
   .odisha-map .neighbours text { font-size: 25px; }
-  .odisha-map .neighbours .sea { font-size: 30px; }
-  .hero-map-hint::after { content: ', or use the search above.'; }
+  .odisha-map .neighbours .sea { font-size: 24px; transform: translateY(-28px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Nature page on phones: a plain stacked list, not the swipe row of the home page. */
+@media (max-width: 600px) {
+  .starter-grid.nature-grid { display: grid; grid-template-columns: 1fr; overflow: visible; margin-inline: 0; padding: 0; }
+  .nature-grid li { flex: none; }
+  .nature-grid a { min-height: 0; }
 }

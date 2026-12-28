@@ -1,4 +1,4 @@
-# Odisha, district by district
+# Odisha by district
 
 A guide to all 30 districts of Odisha: the places worth visiting, their history, and when to go. The home page has a map of the districts, coloured by the state's three revenue divisions (Northern, Central and Southern). Every district has its own page.
 
@@ -20,6 +20,14 @@ The district names, headquarters and divisions live in `src/data/districts.ts`.
 ## Food
 
 The food page lists dishes from `src/data/food.ts`, grouped into everyday meals, street food, pitha, sweets, temple food and food from the hills. A dish with a `where` district also appears under Food to try here on that district's page. The paper picture at the top is `src/components/PaperScene.astro`, animated with CSS in `global.css`.
+
+## Heritage and nature
+
+The heritage page lists the UNESCO sites in Odisha and every monument the Archaeological Survey of India protects there, by district, from `src/data/heritage.ts`. District pages show their own protected monuments. The nature page groups waterfalls, hills and forests from `src/data/nature.ts`, which names place headings in the district guides; the build fails if one goes missing.
+
+## Photos
+
+The photos in `public/photos` are public domain or CC0 from Wikimedia Commons, so they need no credit: Gudguda waterfall (CC0), the Konark Sun Temple front view (public domain) and a Konark wheel (CC0).
 
 ## On phones and offline
 

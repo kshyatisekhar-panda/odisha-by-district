@@ -6,7 +6,7 @@ import { districts } from '../data/districts';
 // The cache name changes with every build, so a new version replaces the old one.
 export const GET: APIRoute = () => {
   const version = Date.now().toString(36);
-  const pages = ['/', '/food/', '/offline/', ...districts.map((d) => `/districts/${d.slug}/`)];
+  const pages = ['/', '/food/', '/heritage/', '/nature/', '/offline/', ...districts.map((d) => `/districts/${d.slug}/`)];
 
   const js = `
 const CACHE = 'odisha-guide-${version}';

@@ -1,0 +1,32 @@
+---
+// Drawn inside the hero map: a dotted route for a classic first trip
+// (Bhubaneswar, Konark, Puri, Chilika) that draws itself, with a marker at each stop.
+// Purely decoration: it ignores the pointer, so every district stays clickable.
+import map from '../data/map.json';
+
+const p = map.points;
+const route = `M${p.bhubaneswar.x},${p.bhubaneswar.y} C600,334 616,356 ${p.konark.x},${p.konark.y} S592,390 ${p.puri.x},${p.puri.y} S542,399 ${p.satapada.x},${p.satapada.y}`;
+const stops = [
+  { name: 'Bhubaneswar', ...p.bhubaneswar, start: true },
+  { name: 'Konark', ...p.konark },
+  { name: 'Puri', ...p.puri },
+  { name: 'Chilika', ...p.satapada },
+];
+
+
+---
+
+<g class="journey" aria-hidden="true">
+  <defs>
+    <mask id="route-reveal" maskUnits="userSpaceOnUse">
+      <path class="route-reveal" d={route} pathLength="1" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"></path>
+    </mask>
+  </defs>
+  <path class="route-line" d={route} mask="url(#route-reveal)"></path>
+  {stops.map((s, i) => (
+    <g class="route-stop" style={`--i: ${i}`} transform={`translate(${s.x} ${s.y})`}>
+      <circle r={s.start ? 6.5 : 5}></circle>
+    </g>
+  ))}
+
+</g>

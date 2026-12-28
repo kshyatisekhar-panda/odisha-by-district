@@ -2,6 +2,8 @@
 import { districts, divisionOf } from '../data/districts';
 import { getPlaces } from '../data/places';
 import { allDishes, dishSlug } from '../data/food';
+import T from './T.astro';
+import { odiaDigits } from '../data/odia';
 
 // A search box that finds districts and places as you type. The list of
 // everything it can find is built at build time and sent with the page.
@@ -47,7 +49,7 @@ const index = [
 ---
 
 <div class="search" data-search>
-  <label for="search-input" class="search-label">Find a district or place</label>
+  <label for="search-input" class="search-label"><T en="Find a district or place" or="ଜିଲ୍ଲା ବା ସ୍ଥାନ ଖୋଜନ୍ତୁ" /></label>
   <div class="search-box">
     <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
       <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle>
@@ -57,6 +59,7 @@ const index = [
       id="search-input"
       type="search"
       placeholder="Try Konark, Chilika or waterfall"
+      data-placeholder-or="ଇଂରାଜୀରେ ଲେଖନ୍ତୁ, ଯେପରି Puri"
       autocomplete="off"
       spellcheck="false"
       role="combobox"
@@ -66,7 +69,12 @@ const index = [
     />
     <ul id="search-results" class="search-results" role="listbox" hidden></ul>
   </div>
-  <p class="search-count">{districts.length} districts, {places.length} places and {allDishes.length} dishes</p>
+  <p class="search-count">
+    <T
+      en={`${districts.length} districts, ${places.length} places and ${allDishes.length} dishes`}
+      or={`${odiaDigits(districts.length)}ଟି ଜିଲ୍ଲା, ${odiaDigits(places.length)}ଟି ସ୍ଥାନ ଓ ${odiaDigits(allDishes.length)}ଟି ଖାଦ୍ୟ`}
+    />
+  </p>
   <script type="application/json" data-search-index set:html={JSON.stringify(index)} />
 </div>
 

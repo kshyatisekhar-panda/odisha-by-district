@@ -1,0 +1,10 @@
+---
+// Text in both languages. Only the chosen one is shown (see the language switch in the header).
+interface Props {
+  en: string;
+  or: string;
+}
+const { en, or } = Astro.props;
+---
+
+<span data-en>{en}</span><span data-or lang="or">{or}</span>
