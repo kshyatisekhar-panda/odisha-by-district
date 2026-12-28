@@ -58,7 +58,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Hanken+Grotesk:wght@400;500;600&family=Noto+Sans+Oriya:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Hanken+Grotesk:wght@400;500;600&family=Noto+Sans+Oriya:wght@400;500;600;700&family=Yellowtail&display=swap"
       rel="stylesheet"
     />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
@@ -67,16 +67,16 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <header class="site-header">
       <div class="wrap header-row">
         <a href="/" class="wordmark" aria-label="Odisha by district, home">
-          <svg class="wm-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="3"></circle><path d="M16 11.5 20.5 16 16 20.5 11.5 16Z" class="wm-diamond"></path></svg>
+          <svg class="wm-mark" viewBox="20 22 212 236" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="wm-road" d="M95 36C65 62 41 102 41 148c0 56 43 94 99 94 46 0 68-22 68-50 0-28-20-44-42-45M120 120c-8-28 6-54 36-57 30-3 50 13 50 36 0 22-16 35-38 42l-44 19"/><path class="wm-lane" d="M95 36C65 62 41 102 41 148c0 56 43 94 99 94 46 0 68-22 68-50 0-28-20-44-42-45M120 120c-8-28 6-54 36-57 30-3 50 13 50 36 0 22-16 35-38 42l-44 19"/></g><circle class="wm-stop" cx="124" cy="160" r="19"></circle></svg>
           <span class="wm-text">
             {languages ? (
               <>
-                <span class="wm-name"><T en="Odisha" or="ଓଡ଼ିଶା" /><span class="wm-rest"><T en=" by district" or="ର ପ୍ରତିଟି ଜିଲ୍ଲା" /></span></span>
+                <span class="wm-name"><T en="Odisha" or="ଓଡ଼ିଶା" /><span class="wm-rest"><span data-en class="wm-script">by district</span><span data-or lang="or">ର ପ୍ରତିଟି ଜିଲ୍ଲା</span></span></span>
                 <span class="wm-tag"><T en="a local's travel notes" or="ସ୍ଥାନୀୟଙ୍କ ଭ୍ରମଣ କଥା" /></span>
               </>
             ) : (
               <>
-                <span class="wm-name">Odisha<span class="wm-rest"> by district</span></span>
+                <span class="wm-name">Odisha<span class="wm-rest"><span class="wm-script">by district</span></span></span>
                 <span class="wm-tag">a local's travel notes</span>
               </>
             )}
@@ -93,7 +93,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
           </a>
           {languages && (
             <div class="lang-switch" role="group" aria-label="Language">
-              <button type="button" data-set-lang="en" aria-pressed="true">English</button>
+              <button type="button" data-set-lang="en" aria-pressed="true" aria-label="English"><span class="ls-long">English</span><span class="ls-short" aria-hidden="true">EN</span></button>
               <button type="button" data-set-lang="or" aria-pressed="false" lang="or">ଓଡ଼ିଆ</button>
             </div>
           )}

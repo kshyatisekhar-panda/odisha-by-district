@@ -20,6 +20,7 @@
   /* One colour per division: sal forest, laterite, the southern hills. */
   --northern: #0f766e;
   --teal-bright: #5fd0c0;
+  --script: 'Yellowtail', 'Brush Script MT', cursive;
   --northern-tint: #cdeae6;
   --central: #b4432a;
   --central-tint: #f5d0c3;
@@ -167,10 +168,16 @@ a:focus-visible, summary:focus-visible, input:focus-visible {
   white-space: nowrap;
   min-width: 0;
 }
-.wm-mark { width: 30px; height: 30px; flex: none; }
-.wm-diamond { fill: var(--teal-bright); }
-.wm-text { display: flex; flex-direction: column; line-height: 1.1; min-width: 0; overflow: hidden; }
+/* The mark: the Odia letter ଓ, the first letter of ଓଡ଼ିଶା, drawn as a road with a
+   dashed centre line, ending at a teal stop like the ones on the map. */
+.wm-mark { width: 36px; height: 40px; flex: none; }
+.wm-road { stroke: var(--cream); stroke-width: 30; }
+.wm-lane { stroke: var(--c); stroke-width: 7; stroke-dasharray: 22 18; }
+.wm-stop { fill: var(--teal-bright); stroke: var(--c); stroke-width: 7; }
+.wm-text { display: flex; flex-direction: column; line-height: 1.1; min-width: 0; }
 .wm-name { font-family: var(--serif); font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
+/* "by district" in a brush script: the logo part of the name. */
+.wm-script { font-family: var(--script); font-weight: 400; font-size: 1.3em; letter-spacing: 0; color: var(--turmeric); margin-left: 0.3em; padding-right: 0.2em; line-height: 0.8; position: relative; top: 0.04em; }
 .wm-tag { font-size: 12.5px; font-weight: 500; opacity: 0.78; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; }
 
 .site-nav { display: flex; align-items: center; gap: var(--s-1); font-size: 15px; }
@@ -1051,8 +1058,16 @@ html[data-lang='or'] .hero-map-hint { font-size: 14px; }
 .lang-switch button:focus-visible { outline: 3px solid var(--turmeric); outline-offset: -3px; }
 
 
-/* The smallest phones: the round mark steps aside so the name and the personal line fit. */
-@media (max-width: 359px) { .wm-mark { display: none; } }
+/* Small phones: the language switch shortens to EN so the logo reads in full;
+   on the very smallest the round mark and the personal line step aside. */
+.ls-short { display: none; }
+@media (max-width: 400px) {
+  .wordmark .wm-name { font-size: 18px; }
+  .ls-long { display: none; }
+  .ls-short { display: inline; }
+}
+@media (max-width: 374px) { .wordmark .wm-name { font-size: 16.5px; } .site-header .wordmark { gap: 6px; } }
+@media (max-width: 339px) { .wordmark .wm-mark, .wordmark .wm-tag { display: none; } }
 
 /* The first trip route and the two travellers on the hero map. */
 .journey { pointer-events: none; }
@@ -1152,13 +1167,13 @@ html[data-lang='or'] .hero-map-hint { font-size: 14px; }
 
 @media (max-width: 600px) {
   body { font-size: 16.5px; }
-  .wm-rest { display: none; }
   .header-row { gap: var(--s-3); }
+  .wm-rest [data-or] { display: none; }
   .lang-switch { margin-left: 2px; }
   .lang-switch button { padding: 0 10px; font-size: 13.5px; }
   .site-nav .nav-search { padding: 0 11px; }
   .site-nav { flex: none; }
-  .wm-mark { width: 22px; height: 22px; }
+  .wm-mark { width: 27px; height: 30px; }
   .wordmark { gap: 7px; }
   .wm-name { font-size: 18px; }
   .wm-tag { font-size: 11px; }
