@@ -2,6 +2,12 @@
 
 All notable changes to this site. Versions follow [semantic versioning](https://semver.org).
 
+## 1.1.1 (2026-12-28)
+
+### Changed
+
+- Links and cards point the way with a small hand instead of the line and diamond mark.
+
 ## 1.1.0 (2026-12-28)
 
 ### Added
