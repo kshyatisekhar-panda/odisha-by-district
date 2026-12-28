@@ -59,7 +59,8 @@ const page = Astro.site ? new URL('/nature/', Astro.site).href : undefined;
   }}
 >
   <div class="band nature-hero-band">
-    <section class="nature-hero">
+    <section class="nature-hero photo-hero">
+      <div>
       <h1>Waterfalls, hills and forests</h1>
       <p class="lede">
         Away from the coast, Odisha is green hills, sal forest and rivers falling over rocky edges. These are the places
@@ -75,6 +76,11 @@ const page = Astro.site ? new URL('/nature/', Astro.site).href : undefined;
           </li>
         ))}
       </ul>
+      </div>
+      <figure class="hero-photo">
+        <img src="/photos/gudguda-waterfall.webp" width="780" height="1040" alt="A waterfall dropping into a still pool in a green forest gorge" fetchpriority="high" />
+        <figcaption>Gudguda waterfall</figcaption>
+      </figure>
     </section>
   </div>
   <div class="band ikat" aria-hidden="true"></div>

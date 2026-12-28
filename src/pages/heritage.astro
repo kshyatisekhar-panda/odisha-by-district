@@ -51,7 +51,8 @@ const allUnesco = [...worldHeritage, ...tentative, ...otherUnesco];
   }}
 >
   <div class="band heritage-hero-band">
-    <section class="heritage-hero">
+    <section class="heritage-hero photo-hero">
+      <div>
       <h1>Heritage of Odisha</h1>
       <p class="lede">
         Temples, Buddhist hills, rock edicts and old forts. Here is everything UNESCO and the Archaeological Survey of
@@ -68,6 +69,11 @@ const allUnesco = [...worldHeritage, ...tentative, ...otherUnesco];
           <a href="#protected"><strong>{asiEntries}</strong><span>protected monuments</span></a>
         </li>
       </ul>
+      </div>
+      <figure class="hero-photo">
+        <img src="/photos/konark-front.webp" width="1400" height="1050" alt="Carved stone pillars of the dance hall at Konark, with the temple's porch hall rising behind" fetchpriority="high" />
+        <figcaption>Sun Temple, Konark</figcaption>
+      </figure>
     </section>
   </div>
   <div class="band ikat" aria-hidden="true"></div>
@@ -76,8 +82,9 @@ const allUnesco = [...worldHeritage, ...tentative, ...otherUnesco];
     <h2 id="wh-title" class="section-title">The World Heritage Site</h2>
     {worldHeritage.map((s) => (
       <article class="wh-feature">
-        <p class="wh-year"><span>Inscribed</span> {s.year}</p>
+        <img class="wh-photo" src="/photos/konark-wheel.webp" width="715" height="715" alt="One of the carved stone chariot wheels of the Konark Sun Temple" loading="lazy" />
         <div>
+          <p class="wh-year"><span>Inscribed</span> {s.year}</p>
           <h3>{s.name}</h3>
           <p>{s.text}</p>
           <p class="u-where">{s.where.map((w) => <a href={`/districts/${w.slug}/`}>{w.label}</a>)}</p>
